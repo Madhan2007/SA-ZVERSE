@@ -1,0 +1,282 @@
+"""
+Offline tests for automatic Google Drive organizer copy during registration,
+deduplication of concurrent/repeat copies, safe retry after failure, and
+finalized-evaluation lock preservation.
+
+Zero live Supabase writes, zero live Google Drive calls, zero secret exposure.
+"""
+
+from __future__ import annotations
+
+import uuid
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
+
+import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+
+from app.core.auth import get_current_user
+from app.core.config import Settings, get_settings
+from app.main import app
+from app.routers import participant as participant_router
+
+PART_ID = "11111111-1111-1111-1111-111111111111"
+EVAL_RECORD_ID = "66666666-6666-6666-6666-666666666666"
+DOMAIN_ID = "dddddddd-dddd-dddd-dddd-dddddddddddd"
+HACK_ID = "hhhhhhhh-hhhh-hhhh-hhhh-hhhhhhhhhhhh"
+ORG_FOLDER_ID = "1OrgFolderCopyTest123"
+SOURCE_FILE_ID = "1SourceMp4FileId12345"
+SOURCE_URL = f"https://drive.google.com/file/d/{SOURCE_FILE_ID}/view?usp=sharing"
+COPIED_FILE_ID = "1CopiedMp4FileId99999"
+COPIED_URL = f"https://drive.google.com/file/d/{COPIED_FILE_ID}/view?usp=drivesdk"
+
+
+def _settings() -> Settings:
+    return Settings(
+        environment="development",
+        jwt_secret_key="",
+        auth_mode="supabase",
+        supabase_url="https://mock-copy.supabase.co",
+        supabase_service_role_key="fake-service-role-key",
+        google_oauth_client_id="fake-client-id",
+        google_oauth_client_secret="fake-client-secret",
+        google_oauth_refresh_token="fake-refresh-token",
+        google_drive_organizer_folder_id=ORG_FOLDER_ID,
+    )
+
+
+class _MemQuery:
+    def __init__(self, store: dict[str, list[dict]], table: str) -> None:
+        self.store = store
+        self.table = table
+        self._filters: list[tuple[str, object]] = []
+        self._limit: int | None = None
+        self._op = "select"
+        self._payload = None
+
+    def select(self, *_a, **_k):
+        self._op = "select"
+        return self
+
+    def insert(self, payload: dict):
+        self._op = "insert"
+        self._payload = payload
+        return self
+
+    def update(self, payload: dict):
+        self._op = "update"
+        self._payload = payload
+        return self
+
+    def delete(self):
+        self._op = "delete"
+        return self
+
+    def eq(self, col: str, val):
+        self._filters.append((col, val))
+        return self
+
+    def order(self, *_a, **_k):
+        return self
+
+    def range(self, start: int, end: int):
+        self._limit = end + 1
+        return self
+
+    def limit(self, n: int):
+        self._limit = n
+        return self
+
+    def execute(self):
+        rows = self.store.setdefault(self.table, [])
+        if self._op == "insert":
+            rec = {"id": self._payload.get("id") or str(uuid.uuid4()), **(self._payload or {})}
+            rows.append(rec)
+            return SimpleNamespace(data=[rec])
+        matched = [r for r in rows if all(str(r.get(c)) == str(v) for c, v in self._filters)]
+        if self._op == "update":
+            for r in matched:
+                r.update(self._payload or {})
+            return SimpleNamespace(data=matched)
+        if self._op == "delete":
+            self.store[self.table] = [r for r in rows if r not in matched]
+            return SimpleNamespace(data=matched)
+        if self._limit is not None:
+            matched = matched[: self._limit]
+        return SimpleNamespace(data=matched)
+
+
+class _MemSB:
+    def __init__(self, store: dict[str, list[dict]]) -> None:
+        self.store = store
+
+    def table(self, name: str) -> _MemQuery:
+        return _MemQuery(self.store, name)
+
+
+def _base_store() -> dict[str, list[dict]]:
+    return {
+        "domains": [{"id": DOMAIN_ID, "name": "Healthcare AI", "description": "AI", "is_active": True}],
+        "hackathons": [{"id": HACK_ID, "hackathon_name": "SA-ZVERSE-AI", "status": "registration_open", "max_team_size": 2}],
+        "profiles": [{"id": PART_ID, "full_name": "Participant One", "account_status": "active", "accepted_terms": True}],
+        "evaluators": [{"id": EVAL_RECORD_ID, "profile_id": "eval-prof", "designation": "Lead Evaluator", "organization": "SAEC"}],
+        "evaluator_assignments": [],
+        "participants": [],
+        "participant_registrations": [],
+        "teams": [],
+        "team_members": [],
+        "projects": [],
+        "project_submissions": [],
+        "project_links": [],
+        "project_documents": [],
+        "evaluations": [],
+    }
+
+
+def _reg_payload() -> dict:
+    return {
+        "team": {
+            "teamName": "Copy Test Team",
+            "teamSize": 1,
+            "collegeName": "SAEC",
+            "department": "CSE",
+            "leaderName": "Participant One",
+            "leaderEmail": "part@sazverse.dev",
+            "leaderPhone": "9999999999",
+            "members": [],
+        },
+        "project": {
+            "projectTitle": "Drive Copy Project",
+            "domain": DOMAIN_ID,
+            "problemStatement": "Automate organizer copy.",
+            "objectives": "Copy safely.",
+            "technologies": "FastAPI, Drive",
+            "githubUrl": "https://github.com/sazverse/demo",
+            "demoVideoUrl": SOURCE_URL,
+        },
+    }
+
+
+def _copied_result() -> dict:
+    return {
+        "copiedFileId": COPIED_FILE_ID,
+        "copiedFileName": "demo_copy.mp4",
+        "copiedFileUrl": COPIED_URL,
+        "organizerFolderId": ORG_FOLDER_ID,
+        "mimeType": "video/mp4",
+        "sizeBytes": 1024000,
+        "copiedAt": "2026-12-28T07:00:00+00:00",
+    }
+
+
+@pytest.fixture
+def copy_env():
+    store = _base_store()
+    sb = _MemSB(store)
+    app.dependency_overrides[get_settings] = _settings
+    app.dependency_overrides[get_current_user] = lambda: {
+        "id": PART_ID,
+        "role": "participant",
+        "roles": ["participant"],
+        "email": "part@sazverse.dev",
+        "full_name": "Participant One",
+    }
+    client = TestClient(app)
+    with patch("app.routers.participant.get_supabase_client", return_value=sb):
+        yield client, store
+    app.dependency_overrides.clear()
+
+
+def test_registration_auto_copies_video_and_deduplicates_repeat_submission(copy_env):
+    client, store = copy_env
+    mock_copy = AsyncMock(return_value=_copied_result())
+
+    with (
+        patch.object(participant_router.drive_playback_service, "is_organizer_copy_configured", return_value=True),
+        patch.object(participant_router.drive_playback_service, "get_organizer_folder_id", return_value=ORG_FOLDER_ID),
+        patch.object(participant_router.drive_playback_service, "copy_file_to_organizer_folder", new=mock_copy),
+    ):
+        reg = client.post("/api/participant/registration", json=_reg_payload())
+        assert reg.status_code == 201, reg.text
+        body = reg.json()
+        assert body["copyStatus"] == "copied"
+        assert body["copiedToOrganizer"] is True
+        assert body["copiedFileId"] == COPIED_FILE_ID
+        assert mock_copy.call_count == 1
+
+        # Repeating POST /api/participant/demo-video with the same Drive file skips copying
+        repeat = client.post(
+            "/api/participant/demo-video",
+            json={"demo_video_url": SOURCE_URL, "team_id": body["teamId"]},
+        )
+        assert repeat.status_code == 200, repeat.text
+        assert repeat.json()["copyStatus"] == "copied"
+        assert repeat.json()["duplicateSkipped"] is True
+        assert mock_copy.call_count == 1  # NO duplicate organizer copy!
+
+    assert store["project_submissions"][0]["copy_status"] == "copied"
+    assert store["project_submissions"][0]["copied_file_id"] == COPIED_FILE_ID
+
+
+def test_registration_succeeds_when_copy_fails_and_retry_recovers(copy_env):
+    client, store = copy_env
+    failing_copy = AsyncMock(side_effect=HTTPException(status_code=422, detail="File not shared with Viewer access."))
+
+    with (
+        patch.object(participant_router.drive_playback_service, "is_organizer_copy_configured", return_value=True),
+        patch.object(participant_router.drive_playback_service, "copy_file_to_organizer_folder", new=failing_copy),
+    ):
+        reg = client.post("/api/participant/registration", json=_reg_payload())
+        assert reg.status_code == 201, reg.text
+        body = reg.json()
+        assert body["copyStatus"] == "failed"
+        assert body["copiedToOrganizer"] is False
+        assert "not shared" in body["demoVideoCopyError"].lower()
+        assert store["project_submissions"][0]["copy_status"] == "failed"
+
+    # Safe retry succeeds after participant fixes sharing permissions
+    success_copy = AsyncMock(return_value=_copied_result())
+    with (
+        patch.object(participant_router.drive_playback_service, "is_organizer_copy_configured", return_value=True),
+        patch.object(participant_router.drive_playback_service, "copy_file_to_organizer_folder", new=success_copy),
+    ):
+        retry = client.post(
+            "/api/participant/demo-video",
+            json={"demo_video_url": SOURCE_URL, "team_id": body["teamId"]},
+        )
+        assert retry.status_code == 200, retry.text
+        assert retry.json()["copyStatus"] == "copied"
+        assert retry.json()["copiedFileId"] == COPIED_FILE_ID
+        assert success_copy.call_count == 1
+
+
+def test_finalized_evaluation_still_blocks_demo_video_retry(copy_env):
+    client, store = copy_env
+    failing_copy = AsyncMock(side_effect=HTTPException(status_code=422, detail="Share error."))
+
+    with (
+        patch.object(participant_router.drive_playback_service, "is_organizer_copy_configured", return_value=True),
+        patch.object(participant_router.drive_playback_service, "copy_file_to_organizer_folder", new=failing_copy),
+    ):
+        reg = client.post("/api/participant/registration", json=_reg_payload())
+        assert reg.status_code == 201
+        team_id = reg.json()["teamId"]
+
+    # Mark the auto-created L1 assignment as finalized
+    l1 = next(a for a in store["evaluator_assignments"] if a["evaluation_level"] == "L1")
+    store["evaluations"].append(
+        {"id": "eval-fin-1", "assignment_id": l1["id"], "evaluation_status": "finalized"}
+    )
+
+    never_called = AsyncMock(return_value=_copied_result())
+    with (
+        patch.object(participant_router.drive_playback_service, "is_organizer_copy_configured", return_value=True),
+        patch.object(participant_router.drive_playback_service, "copy_file_to_organizer_folder", new=never_called),
+    ):
+        blocked = client.post(
+            "/api/participant/demo-video",
+            json={"demo_video_url": SOURCE_URL, "team_id": team_id},
+        )
+        assert blocked.status_code == 409
+        assert never_called.call_count == 0
