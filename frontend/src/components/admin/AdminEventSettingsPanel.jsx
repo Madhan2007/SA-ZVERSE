@@ -110,7 +110,7 @@ function AdminEventSettingsPanel({
           <section aria-labelledby="admin-event-config-heading">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 id="admin-event-config-heading" className="text-sm font-bold text-[#101C36]">
+                <h3 id="admin-event-config-heading" className="text-sm font-bold text-[#150A35]">
                   Event configuration
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
@@ -121,7 +121,7 @@ function AdminEventSettingsPanel({
             {eventEntries.length > 0 ? (
               <dl className="grid gap-3 sm:grid-cols-2">
                 {eventEntries.map(([key, value]) => (
-                  <div key={key} className="rounded-xl border border-[#DBEAFE] bg-gradient-to-br from-white to-[#EAF2FF] p-3">
+                  <div key={key} className="rounded-xl border border-[#E5DCFF] bg-gradient-to-br from-white to-[#F5F7FC] p-3">
                     <dt className="text-xs font-semibold capitalize text-slate-500">
                       {key.replace(/[_-]+/g, ' ')}
                     </dt>
@@ -132,16 +132,16 @@ function AdminEventSettingsPanel({
                 ))}
               </dl>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#BFDBFE] bg-[#EAF2FF] px-4 py-5 text-sm text-slate-600">
+              <div className="rounded-xl border border-dashed border-[#DDD1FF] bg-[#F5F7FC] px-4 py-5 text-sm text-slate-600">
                 Event configuration was not included by the admin service.
               </div>
             )}
           </section>
 
-          <section className="border-t border-[#DBEAFE] pt-5" aria-labelledby="admin-domains-heading">
+          <section className="border-t border-[#E5DCFF] pt-5" aria-labelledby="admin-domains-heading">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 id="admin-domains-heading" className="text-sm font-bold text-[#101C36]">
+                <h3 id="admin-domains-heading" className="text-sm font-bold text-[#150A35]">
                   Project domains
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">Active domains available for participant project registration.</p>
@@ -153,14 +153,14 @@ function AdminEventSettingsPanel({
                   setDomainFeedback({ type: '', message: '' })
                   setShowDomainForm((open) => !open)
                 }}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#BFDBFE] bg-white px-3 text-xs font-semibold text-[#101C36] transition hover:bg-[#EAF2FF] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#150A35] transition hover:bg-[#F5F7FC] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus size={14} aria-hidden="true" />
                 Add domain
               </button>
             </div>
             {showDomainForm && (
-              <form onSubmit={handleAddDomain} className="mb-4 space-y-3 rounded-xl border border-[#BFDBFE] bg-[#F8FBFF] p-4">
+              <form onSubmit={handleAddDomain} className="mb-4 space-y-3 rounded-xl border border-[#DDD1FF] bg-[#F8FBFF] p-4">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="block text-xs font-semibold text-[#334155]">
                     Domain name (required)
@@ -171,7 +171,7 @@ function AdminEventSettingsPanel({
                       value={domainName}
                       onChange={(e) => setDomainName(e.target.value)}
                       disabled={domainBusy}
-                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#101C36]"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#150A35]"
                     />
                   </label>
                   <label className="block text-xs font-semibold text-[#334155]">
@@ -182,7 +182,7 @@ function AdminEventSettingsPanel({
                       value={domainDesc}
                       onChange={(e) => setDomainDesc(e.target.value)}
                       disabled={domainBusy}
-                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#101C36]"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#150A35]"
                     />
                   </label>
                 </div>
@@ -190,7 +190,7 @@ function AdminEventSettingsPanel({
                   <button
                     type="submit"
                     disabled={domainBusy || !domainName.trim()}
-                    className="min-h-9 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                    className="min-h-9 rounded-xl bg-[#7C4DFF] px-4 text-xs font-semibold text-white hover:bg-[#6838E8] disabled:opacity-60"
                   >
                     {domainBusy ? 'Saving…' : 'Save domain'}
                   </button>
@@ -198,7 +198,7 @@ function AdminEventSettingsPanel({
                     type="button"
                     disabled={domainBusy}
                     onClick={() => setShowDomainForm(false)}
-                    className="min-h-9 rounded-xl border border-[#DBEAFE] bg-white px-4 text-xs font-semibold text-[#334155]"
+                    className="min-h-9 rounded-xl border border-[#E5DCFF] bg-white px-4 text-xs font-semibold text-[#334155]"
                   >
                     Cancel
                   </button>
@@ -226,7 +226,7 @@ function AdminEventSettingsPanel({
                 {settings.domains.map((domain, index) => (
                   <li
                     key={`${domain.name || 'domain'}-${index}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#A5F3FC] bg-[#F0FDFF] px-3 py-1.5 text-sm font-medium text-[#164E63]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#D6C2FF] bg-[#F5F2FF] px-3 py-1.5 text-sm font-medium text-[#2B1768]"
                   >
                     {domain.name || 'Domain name not provided'}
                     {domain.status && <AdminStatusBadge status={domain.status} />}
@@ -236,10 +236,10 @@ function AdminEventSettingsPanel({
             )}
           </section>
 
-          <section className="border-t border-[#DBEAFE] pt-5" aria-labelledby="admin-rubric-heading">
+          <section className="border-t border-[#E5DCFF] pt-5" aria-labelledby="admin-rubric-heading">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 id="admin-rubric-heading" className="text-sm font-bold text-[#101C36]">
+                <h3 id="admin-rubric-heading" className="text-sm font-bold text-[#150A35]">
                   Official evaluation rubric
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
@@ -248,7 +248,7 @@ function AdminEventSettingsPanel({
               </div>
             </div>
             {settings.rubric ? (
-              <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#DBEAFE] bg-[#EAF2FF] p-4 text-xs leading-5 text-[#334155]">
+              <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#E5DCFF] bg-[#F5F7FC] p-4 text-xs leading-5 text-[#334155]">
                 {JSON.stringify(settings.rubric, null, 2)}
               </pre>
             ) : (
@@ -256,11 +256,11 @@ function AdminEventSettingsPanel({
             )}
           </section>
 
-          <section className="border-t border-[#DBEAFE] pt-5" aria-labelledby="admin-announcements-heading">
+          <section className="border-t border-[#E5DCFF] pt-5" aria-labelledby="admin-announcements-heading">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Megaphone size={17} className="text-[#06B6D4]" aria-hidden="true" />
-                <h3 id="admin-announcements-heading" className="text-sm font-bold text-[#101C36]">
+                <Megaphone size={17} className="text-[#A577FF]" aria-hidden="true" />
+                <h3 id="admin-announcements-heading" className="text-sm font-bold text-[#150A35]">
                   Announcements
                 </h3>
               </div>
@@ -271,14 +271,14 @@ function AdminEventSettingsPanel({
                   setAnnFeedback({ type: '', message: '' })
                   setShowAnnouncementForm((open) => !open)
                 }}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#BFDBFE] bg-white px-3 text-xs font-semibold text-[#101C36] transition hover:bg-[#EAF2FF] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#150A35] transition hover:bg-[#F5F7FC] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus size={14} aria-hidden="true" />
                 Create announcement
               </button>
             </div>
             {showAnnouncementForm && (
-              <form onSubmit={handleCreateAnnouncement} className="mb-4 space-y-3 rounded-xl border border-[#BFDBFE] bg-[#F8FBFF] p-4">
+              <form onSubmit={handleCreateAnnouncement} className="mb-4 space-y-3 rounded-xl border border-[#DDD1FF] bg-[#F8FBFF] p-4">
                 <label className="block text-xs font-semibold text-[#334155]">
                   Title (required)
                   <input
@@ -288,7 +288,7 @@ function AdminEventSettingsPanel({
                     value={annTitle}
                     onChange={(e) => setAnnTitle(e.target.value)}
                     disabled={annBusy}
-                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#101C36]"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#150A35]"
                   />
                 </label>
                 <label className="block text-xs font-semibold text-[#334155]">
@@ -300,7 +300,7 @@ function AdminEventSettingsPanel({
                     value={annMessage}
                     onChange={(e) => setAnnMessage(e.target.value)}
                     disabled={annBusy}
-                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#101C36]"
+                    className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#150A35]"
                   />
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -310,7 +310,7 @@ function AdminEventSettingsPanel({
                       value={annAudience}
                       onChange={(e) => setAnnAudience(e.target.value)}
                       disabled={annBusy}
-                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#101C36]"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#150A35]"
                     >
                       <option value="all">All</option>
                       <option value="participants">Participants</option>
@@ -324,7 +324,7 @@ function AdminEventSettingsPanel({
                       value={annStatus}
                       onChange={(e) => setAnnStatus(e.target.value)}
                       disabled={annBusy}
-                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#101C36]"
+                      className="mt-1 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#150A35]"
                     >
                       <option value="published">Published</option>
                       <option value="draft">Draft</option>
@@ -335,7 +335,7 @@ function AdminEventSettingsPanel({
                   <button
                     type="submit"
                     disabled={annBusy || !annTitle.trim() || !annMessage.trim()}
-                    className="min-h-9 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60"
+                    className="min-h-9 rounded-xl bg-[#7C4DFF] px-4 text-xs font-semibold text-white hover:bg-[#6838E8] disabled:opacity-60"
                   >
                     {annBusy ? 'Saving…' : 'Save announcement'}
                   </button>
@@ -343,7 +343,7 @@ function AdminEventSettingsPanel({
                     type="button"
                     disabled={annBusy}
                     onClick={() => setShowAnnouncementForm(false)}
-                    className="min-h-9 rounded-xl border border-[#DBEAFE] bg-white px-4 text-xs font-semibold text-[#334155]"
+                    className="min-h-9 rounded-xl border border-[#E5DCFF] bg-white px-4 text-xs font-semibold text-[#334155]"
                   >
                     Cancel
                   </button>
@@ -371,10 +371,10 @@ function AdminEventSettingsPanel({
                 {settings.announcements.map((announcement, index) => (
                   <li
                     key={`${announcement.title || 'announcement'}-${announcement.createdAt || index}`}
-                    className="rounded-xl border border-[#DBEAFE] bg-gradient-to-r from-white to-[#F0FDFF] p-4 shadow-sm"
+                    className="rounded-xl border border-[#E5DCFF] bg-gradient-to-r from-white to-[#F5F2FF] p-4 shadow-sm"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <p className="text-sm font-semibold text-[#101C36]">
+                      <p className="text-sm font-semibold text-[#150A35]">
                         {announcement.title || 'Title not provided'}
                       </p>
                       <AdminStatusBadge status={announcement.status} />
@@ -400,8 +400,8 @@ function AdminEventSettingsPanel({
 
 function EmptySettings({ loadState }) {
   return (
-    <div className="rounded-xl border border-dashed border-[#BFDBFE] bg-gradient-to-br from-[#EAF2FF] to-[#F0FDFF] px-5 py-8 text-center">
-      <p className="text-sm font-semibold text-[#101C36]">
+    <div className="rounded-xl border border-dashed border-[#DDD1FF] bg-gradient-to-br from-[#F5F7FC] to-[#F5F2FF] px-5 py-8 text-center">
+      <p className="text-sm font-semibold text-[#150A35]">
         {loadState === 'loading' ? 'Loading event settings…' : 'Event settings unavailable'}
       </p>
       <p className="mt-1 text-xs leading-5 text-slate-500">

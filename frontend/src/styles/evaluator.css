@@ -6,11 +6,11 @@
 }
 
 .evaluator-app .app-backdrop {
-  background-color: #040814;
+  background-color: #0e0624;
   background-image:
-    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(37, 99, 235, 0.17), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 95% 10%, rgba(34, 211, 238, 0.09), transparent 65%),
-    linear-gradient(180deg, #060c1c 0%, #040814 60%, #03060f 100%);
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(165, 119, 255, 0.2), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 95% 10%, rgba(124, 77, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, #150a35 0%, #0e0624 60%, #090418 100%);
 }
 
 .evaluator-app .app-grid::before {
@@ -19,18 +19,18 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(96, 165, 250, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(96, 165, 250, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(165, 119, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 119, 255, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 80%);
 }
 
 .evaluator-app .glass-panel {
-  background: linear-gradient(145deg, rgba(15, 25, 48, 0.86), rgba(8, 14, 30, 0.9));
-  border: 1px solid rgba(96, 165, 250, 0.14);
+  background: linear-gradient(145deg, rgba(28, 15, 69, 0.88), rgba(16, 8, 42, 0.92));
+  border: 1px solid rgba(165, 119, 255, 0.18);
   box-shadow:
     0 18px 48px -24px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 rgba(245, 247, 252, 0.06);
   backdrop-filter: blur(16px);
 }
 
@@ -39,11 +39,11 @@
 }
 
 .evaluator-app .glass-panel-hover:hover {
-  border-color: rgba(34, 211, 238, 0.32);
+  border-color: rgba(165, 119, 255, 0.42);
   box-shadow:
     0 20px 50px -22px rgba(0, 0, 0, 0.9),
-    0 0 24px -12px rgba(34, 211, 238, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 0 24px -12px rgba(165, 119, 255, 0.35),
+    inset 0 1px 0 rgba(245, 247, 252, 0.08);
 }
 
 .evaluator-app .glow-edge {
@@ -57,16 +57,16 @@
   left: 12%;
   right: 12%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(165, 119, 255, 0.7), transparent);
   pointer-events: none;
 }
 
 .evaluator-app .input-field {
   width: 100%;
-  background: rgba(5, 11, 24, 0.85);
-  border: 1px solid rgba(96, 165, 250, 0.18);
+  background: rgba(14, 6, 36, 0.88);
+  border: 1px solid rgba(165, 119, 255, 0.22);
   border-radius: 0.65rem;
-  color: #e2e8f0;
+  color: #f5f7fc;
   padding: 0.65rem 0.85rem;
   font-size: 0.875rem;
   outline: none;
@@ -74,13 +74,13 @@
 }
 
 .evaluator-app .input-field::placeholder {
-  color: #64748b;
+  color: #8b7fb8;
 }
 
 .evaluator-app .input-field:focus {
-  border-color: rgba(34, 211, 238, 0.6);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
-  background: rgba(7, 14, 30, 0.95);
+  border-color: rgba(165, 119, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(165, 119, 255, 0.16);
+  background: rgba(21, 10, 53, 0.95);
 }
 
 .evaluator-app .input-field:disabled {
@@ -106,19 +106,19 @@
 }
 
 .evaluator-app .btn-primary {
-  border: 1px solid rgba(125, 211, 252, 0.35);
+  border: 1px solid rgba(196, 163, 255, 0.4);
   border-radius: 0.65rem;
   padding: 0.65rem 1.05rem;
-  color: #f8fafc;
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
-  box-shadow: 0 8px 26px -10px rgba(37, 99, 235, 0.8);
+  color: #f5f7fc;
+  background: linear-gradient(135deg, #7c4dff, #a577ff);
+  box-shadow: 0 8px 26px -10px rgba(165, 119, 255, 0.75);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .evaluator-app .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.12);
-  box-shadow: 0 10px 30px -8px rgba(14, 165, 233, 0.75);
+  filter: brightness(1.1);
+  box-shadow: 0 10px 30px -8px rgba(165, 119, 255, 0.85);
   transform: translateY(-1px);
 }
 
@@ -128,19 +128,19 @@
 }
 
 .evaluator-app .btn-secondary {
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  border: 1px solid rgba(165, 119, 255, 0.24);
   border-radius: 0.65rem;
   padding: 0.65rem 1.05rem;
-  color: #cbd5e1;
-  background: rgba(15, 25, 48, 0.75);
+  color: #e6e0f8;
+  background: rgba(28, 15, 69, 0.78);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .evaluator-app .btn-secondary:hover:not(:disabled) {
-  color: #f8fafc;
-  border-color: rgba(34, 211, 238, 0.45);
-  background: rgba(20, 34, 62, 0.85);
+  color: #f5f7fc;
+  border-color: rgba(165, 119, 255, 0.5);
+  background: rgba(39, 22, 92, 0.88);
 }
 
 .evaluator-app .btn-secondary:disabled {
@@ -152,16 +152,16 @@
   border: 1px solid transparent;
   border-radius: 0.55rem;
   padding: 0.45rem 0.7rem;
-  color: #93c5fd;
+  color: #c4a3ff;
   background: transparent;
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
 .evaluator-app .btn-ghost:hover:not(:disabled) {
-  border-color: rgba(96, 165, 250, 0.25);
-  color: #e0f2fe;
-  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(165, 119, 255, 0.3);
+  color: #f5f7fc;
+  background: rgba(165, 119, 255, 0.14);
 }
 
 .evaluator-app .btn-ghost:disabled {
@@ -170,7 +170,7 @@
 }
 
 .evaluator-app .section-label {
-  color: #67e8f9;
+  color: #c4a3ff;
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -181,7 +181,7 @@
   width: 100%;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(96, 165, 250, 0.28) transparent;
+  scrollbar-color: rgba(165, 119, 255, 0.32) transparent;
 }
 
 .evaluator-app .table-wrap::-webkit-scrollbar {
@@ -191,7 +191,7 @@
 
 .evaluator-app .table-wrap::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(96, 165, 250, 0.28);
+  background: rgba(165, 119, 255, 0.32);
 }
 
 .evaluator-app .data-table {
@@ -205,9 +205,9 @@
 
 .evaluator-app .data-table thead th {
   padding: 0.85rem 1rem;
-  color: #94a3b8;
-  background: rgba(8, 15, 32, 0.85);
-  border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+  color: #b7aadf;
+  background: rgba(16, 8, 42, 0.88);
+  border-bottom: 1px solid rgba(165, 119, 255, 0.18);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.09em;
@@ -217,8 +217,8 @@
 
 .evaluator-app .data-table tbody td {
   padding: 0.9rem 1rem;
-  color: #cbd5e1;
-  border-bottom: 1px solid rgba(96, 165, 250, 0.08);
+  color: #e6e0f8;
+  border-bottom: 1px solid rgba(165, 119, 255, 0.1);
   vertical-align: middle;
 }
 
@@ -227,7 +227,7 @@
 }
 
 .evaluator-app .data-table tbody tr:hover {
-  background: rgba(37, 99, 235, 0.06);
+  background: rgba(165, 119, 255, 0.08);
 }
 
 .evaluator-app .data-table tbody tr:last-child td {
@@ -248,7 +248,7 @@
 
 .evaluator-app .sort-button:hover,
 .evaluator-app .sort-button[data-active="true"] {
-  color: #67e8f9;
+  color: #c4a3ff;
 }
 
 @keyframes evaluator-fade-slide-in {
@@ -276,7 +276,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 0.5rem;
-  background: rgba(30, 45, 78, 0.55);
+  background: rgba(39, 22, 92, 0.55);
 }
 
 .evaluator-app .skeleton::after {
@@ -284,6 +284,6 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.11), transparent);
+  background: linear-gradient(90deg, transparent, rgba(165, 119, 255, 0.14), transparent);
   animation: evaluator-shimmer 1.5s infinite;
 }

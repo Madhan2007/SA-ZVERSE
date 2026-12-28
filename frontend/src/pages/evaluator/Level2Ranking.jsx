@@ -217,13 +217,13 @@ export default function Level2Ranking() {
             <div className="mt-6 rounded-xl border border-blue-400/15 bg-[#060d1e]/80 p-4 text-left">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-300">Level 1 Finalization Progress</span>
-                <span className="font-mono text-cyan-300">
+                <span className="font-mono text-violet-300">
                   {stage?.finalizedCount ?? 0} / {stage?.requiredFinalizations ?? 0}
                 </span>
               </div>
               <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-800">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-purple-400 transition-all duration-500"
                   style={{ width: `${Math.min(100, progress)}%` }}
                 />
               </div>
@@ -241,13 +241,13 @@ export default function Level2Ranking() {
                       key={team.id}
                       type="button"
                       onClick={() => navigate(`/evaluator/level1/${team.id}`)}
-                      className="flex w-full items-center justify-between gap-3 rounded-lg border border-blue-400/10 bg-[#081226] px-3 py-2 text-xs transition hover:border-cyan-400/35"
+                      className="flex w-full items-center justify-between gap-3 rounded-lg border border-blue-400/10 bg-[#081226] px-3 py-2 text-xs transition hover:border-purple-400/35"
                     >
                       <span className="truncate text-slate-200">
-                        <span className="mr-2 font-mono text-cyan-300">{team.id}</span>
+                        <span className="mr-2 font-mono text-violet-300">{team.id}</span>
                         {team.name}
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-purple-400" />
                     </button>
                   ))}
                 </div>
@@ -417,7 +417,7 @@ export default function Level2Ranking() {
       <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
         <div className="glass-panel rounded-xl p-4 sm:p-5">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <Scale className="h-4 w-4 text-cyan-400" />
+            <Scale className="h-4 w-4 text-purple-400" />
             Ranking Summary
           </p>
           <div className="grid grid-cols-2 gap-3 text-xs">
@@ -445,13 +445,13 @@ export default function Level2Ranking() {
 
         <div className="glass-panel rounded-xl p-4 sm:p-5">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <ShieldAlert className="h-4 w-4 text-cyan-400" />
+            <ShieldAlert className="h-4 w-4 text-purple-400" />
             Backend Tie-Breaking Rules
           </p>
           <ol className="space-y-2">
             {(rankingData.tieBreakRules || []).map((rule, index) => (
               <li key={index} className="flex gap-2.5 text-xs text-slate-300">
-                <span className="font-mono text-[10px] text-cyan-400">
+                <span className="font-mono text-[10px] text-purple-400">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{rule}</span>
@@ -495,7 +495,7 @@ export default function Level2Ranking() {
       {/* Ranking history */}
       <section className="glass-panel overflow-hidden rounded-xl">
         <div className="flex items-center gap-2 border-b border-blue-400/12 px-4 py-3.5 sm:px-5">
-          <History className="h-4 w-4 text-cyan-400" />
+          <History className="h-4 w-4 text-purple-400" />
           <h2 className="font-display text-sm font-semibold text-white">Ranking History &amp; Audit Log</h2>
           <span className="ml-auto text-[11px] text-slate-500">
             {rankingData.auditHistory.length} events
@@ -525,7 +525,7 @@ export default function Level2Ranking() {
                       </span>
                     )}
                     {entry.fromRank != null && (
-                      <span className="font-mono text-cyan-300">
+                      <span className="font-mono text-violet-300">
                         #{entry.fromRank} → #{entry.toRank}
                       </span>
                     )}

@@ -174,7 +174,7 @@ export default function EvaluatorDashboard() {
           {level2 && (
             <div className="glass-panel flex flex-col gap-3 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
               <div className="flex items-start gap-3">
-                <div className="rounded-lg border border-cyan-400/25 bg-cyan-500/10 p-2 text-cyan-300">
+                <div className="rounded-lg border border-purple-400/25 bg-violet-500/10 p-2 text-violet-300">
                   <ClipboardList className="h-4 w-4" />
                 </div>
                 <div>

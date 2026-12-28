@@ -23,7 +23,7 @@ function RequireEvaluatorAuth() {
   if (loading) {
     return (
       <div className="app-backdrop flex min-h-screen items-center justify-center">
-        <div className="flex items-center gap-2 text-sm text-cyan-300">
+        <div className="flex items-center gap-2 text-sm text-violet-300">
           <Loader2 className="h-5 w-5 animate-spin" />
           Verifying evaluator session...
         </div>

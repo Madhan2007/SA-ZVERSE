@@ -20,17 +20,17 @@ const pillars = [
 
 function AboutSection() {
   return (
-    <section id="about" className="relative overflow-hidden bg-[#070d1b] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+    <section id="about" className="relative overflow-hidden bg-[#150A35] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
-              <span className="h-px w-7 bg-cyan-300" />
+            <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-violet-300">
+              <span className="h-px w-7 bg-violet-300" />
               Beyond the interface
             </p>
             <h2 className="max-w-lg text-4xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-5xl">
               A universe built for the
-              <span className="text-cyan-200"> curious.</span>
+              <span className="text-violet-200"> curious.</span>
             </h2>
           </div>
           <div className="max-w-2xl">
@@ -51,10 +51,10 @@ function AboutSection() {
           {pillars.map(({ icon: Icon, title, copy }, index) => (
             <article
               key={title}
-              className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/25 sm:p-7"
+              className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-violet-200/25 sm:p-7"
             >
               <div className="mb-8 flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-100/15 bg-cyan-300/[0.07] text-cyan-200">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-100/15 bg-violet-300/[0.07] text-violet-200">
                   <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <span className="text-xs font-medium tracking-[0.16em] text-slate-600">
@@ -82,7 +82,7 @@ function AboutSection() {
           </div>
           <a
             href="#contact"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-violet-200 transition hover:text-white"
           >
             Get in touch <ArrowUpRight size={16} aria-hidden="true" />
           </a>

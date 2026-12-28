@@ -169,7 +169,7 @@ function ParticipantDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EAF2FF] text-[#101C36] [color-scheme:light] lg:flex">
+    <div className="min-h-screen bg-[#F5F7FC] text-[#150A35] [color-scheme:light] lg:flex">
       <ParticipantSidebar
         activeSection={activeSection}
         onSelect={setActiveSection}
@@ -177,13 +177,13 @@ function ParticipantDashboardPage() {
       />
 
       <main className="min-w-0 flex-1">
-        <header className="border-b border-[#DBEAFE] bg-white px-5 py-5 sm:px-8 lg:px-10">
+        <header className="border-b border-[#E5DCFF] bg-white px-5 py-5 sm:px-8 lg:px-10">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7C4DFF]">
                 Participant portal
               </p>
-              <h1 className="mt-1 text-xl font-bold tracking-tight text-[#101C36] sm:text-2xl">
+              <h1 className="mt-1 text-xl font-bold tracking-tight text-[#150A35] sm:text-2xl">
                 Dashboard
               </h1>
             </div>
@@ -192,7 +192,7 @@ function ParticipantDashboardPage() {
                 type="button"
                 onClick={handleRefresh}
                 disabled={loadState === 'loading'}
-                className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#1D4ED8] hover:shadow-[0_8px_20px_rgba(37,99,235,0.26)] disabled:cursor-wait disabled:opacity-60 sm:self-auto"
+                className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl bg-[#7C4DFF] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#6838E8] hover:shadow-[0_8px_20px_rgba(37,99,235,0.26)] disabled:cursor-wait disabled:opacity-60 sm:self-auto"
               >
                 <RefreshCw
                   size={15}
@@ -209,9 +209,9 @@ function ParticipantDashboardPage() {
           {loadState === 'loading' && (
             <div
               role="status"
-              className="flex items-center gap-3 rounded-xl border border-[#A5F3FC] bg-[#F0FDFF] px-4 py-3 text-sm text-[#164E63]"
+              className="flex items-center gap-3 rounded-xl border border-[#D6C2FF] bg-[#F5F2FF] px-4 py-3 text-sm text-[#2B1768]"
             >
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#A5F3FC] border-t-[#2563EB]" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#D6C2FF] border-t-[#7C4DFF]" />
               Loading participant dashboard…
             </div>
           )}
@@ -242,7 +242,7 @@ function ParticipantDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveSection('dashboard-overview')}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#BFDBFE] bg-white px-3 text-xs font-semibold text-[#1D4ED8] transition hover:bg-[#EAF2FF]"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#6838E8] transition hover:bg-[#F5F7FC]"
               >
                 ← Back to Dashboard
               </button>
@@ -255,7 +255,7 @@ function ParticipantDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveSection('dashboard-overview')}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#BFDBFE] bg-white px-3 text-xs font-semibold text-[#1D4ED8] transition hover:bg-[#EAF2FF]"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#6838E8] transition hover:bg-[#F5F7FC]"
               >
                 ← Back to Dashboard
               </button>
@@ -267,12 +267,12 @@ function ParticipantDashboardPage() {
             <>
               <section
                 id="dashboard-overview"
-                className="relative isolate scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br from-[#101C36] via-[#172B50] to-[#2563EB] px-5 py-7 text-white shadow-[0_20px_44px_rgba(16,28,54,0.2)] sm:px-8 sm:py-9"
+                className="relative isolate scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br from-[#150A35] via-[#2B1768] to-[#7C4DFF] px-5 py-7 text-white shadow-[0_20px_44px_rgba(16,28,54,0.2)] sm:px-8 sm:py-9"
               >
-                <div className="pointer-events-none absolute -right-16 -top-24 hidden h-80 w-80 rounded-full border border-[#06B6D4]/20 lg:block" />
+                <div className="pointer-events-none absolute -right-16 -top-24 hidden h-80 w-80 rounded-full border border-[#A577FF]/20 lg:block" />
                 <div className="pointer-events-none absolute -right-5 -top-14 hidden h-56 w-56 rounded-full border border-white/10 lg:block" />
                 <div className="relative z-10 max-w-3xl">
-                  <p className="text-sm font-semibold tracking-wide text-[#67E8F9]">
+                  <p className="text-sm font-semibold tracking-wide text-[#C4A3FF]">
                     SA-ZVERSE-AI Participant Portal
                   </p>
                   <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -280,18 +280,18 @@ function ParticipantDashboardPage() {
                   </h2>
                   <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                     {displayUsername && (
-                      <span className="text-[#DBEAFE]">
+                      <span className="text-[#E5DCFF]">
                         Username:{' '}
                         <strong className="font-semibold text-white">{displayUsername}</strong>
                       </span>
                     )}
                     {team?.teamName && (
-                      <span className="text-[#DBEAFE]">
+                      <span className="text-[#E5DCFF]">
                         Team:{' '}
                         <strong className="font-semibold text-white">{team.teamName}</strong>
                       </span>
                     )}
-                    <span className="text-[#DBEAFE]">
+                    <span className="text-[#E5DCFF]">
                       Team ID:{' '}
                       <strong className="font-mono font-semibold text-white">
                         {displayedTeamId || 'Not issued'}
@@ -302,12 +302,12 @@ function ParticipantDashboardPage() {
                     <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white backdrop-blur">
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold">{accountState.headline}</p>
-                        <p className="mt-0.5 text-xs text-[#DBEAFE]">{accountState.description}</p>
+                        <p className="mt-0.5 text-xs text-[#E5DCFF]">{accountState.description}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => navigate('/participant/register')}
-                        className="inline-flex min-h-9 items-center rounded-lg bg-cyan-300 px-3.5 text-xs font-bold text-[#07101d] transition hover:bg-cyan-200"
+                        className="inline-flex min-h-9 items-center rounded-lg bg-violet-300 px-3.5 text-xs font-bold text-[#150A35] transition hover:bg-violet-200"
                       >
                         Register Your Team
                       </button>

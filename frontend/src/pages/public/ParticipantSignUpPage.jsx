@@ -129,26 +129,26 @@ function ParticipantSignUpPage() {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-white/10 bg-[#070d1b] px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15'
+    'w-full rounded-xl border border-white/10 bg-[#150A35] px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-violet-300/60 focus:ring-2 focus:ring-violet-300/15'
   const fieldErrorClass = 'mt-1.5 text-sm text-rose-200'
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#070d1b] px-4 py-10 text-white sm:px-6">
+    <main className="flex min-h-screen items-center justify-center bg-[#150A35] px-4 py-10 text-white sm:px-6">
       <div className="w-full max-w-lg">
         <Link to="/" className="mb-8 inline-flex items-center gap-3" aria-label="Back to sign in">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/[0.08]">
-            <span className="h-2.5 w-2.5 rounded-full bg-cyan-300" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-300/[0.08]">
+            <span className="h-2.5 w-2.5 rounded-full bg-violet-300" />
           </span>
           <span className="text-sm font-bold tracking-[0.17em]">
-            SA-ZVERSE<span className="text-cyan-300">-AI</span>
+            SA-ZVERSE<span className="text-violet-300">-AI</span>
           </span>
         </Link>
 
-        <section className="rounded-2xl border border-white/10 bg-[#0b1327] p-6 shadow-2xl sm:p-8">
-          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/[0.08] text-cyan-200">
+        <section className="rounded-2xl border border-white/10 bg-[#1D1046] p-6 shadow-2xl sm:p-8">
+          <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-300/[0.08] text-violet-200">
             <UserPlus size={21} aria-hidden="true" />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
             Participant access
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Create Participant Account</h1>
@@ -188,7 +188,7 @@ function ParticipantSignUpPage() {
               </p>
               <Link
                 to="/"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-[#07101d] transition hover:bg-cyan-200"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-300 px-5 py-3 text-sm font-bold text-[#150A35] transition hover:bg-violet-200"
               >
                 <ArrowLeft size={17} aria-hidden="true" />
                 Return to Login
@@ -290,7 +290,7 @@ function ParticipantSignUpPage() {
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center text-slate-400 transition hover:text-cyan-200"
+                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center text-slate-400 transition hover:text-violet-200"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -326,7 +326,7 @@ function ParticipantSignUpPage() {
                     type="button"
                     onClick={() => setShowConfirmPassword((visible) => !visible)}
                     aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center text-slate-400 transition hover:text-cyan-200"
+                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center text-slate-400 transition hover:text-violet-200"
                   >
                     {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -348,7 +348,7 @@ function ParticipantSignUpPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-[#07101d] transition hover:bg-cyan-200 disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-300 px-5 py-3 text-sm font-bold text-[#150A35] transition hover:bg-violet-200 disabled:cursor-wait disabled:opacity-60"
               >
                 <UserPlus size={17} aria-hidden="true" />
                 {isSubmitting ? 'Creating account…' : 'Create Participant Account'}
@@ -359,7 +359,7 @@ function ParticipantSignUpPage() {
           {!created && (
             <p className="mt-5 text-center text-sm text-slate-400">
               Already have an account?{' '}
-              <Link to="/" className="font-semibold text-cyan-200 transition hover:text-white">
+              <Link to="/" className="font-semibold text-violet-200 transition hover:text-white">
                 Return to Login
               </Link>
             </p>

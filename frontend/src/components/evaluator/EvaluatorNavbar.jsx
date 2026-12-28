@@ -133,9 +133,9 @@ export default function EvaluatorNavbar({ onOpenSidebar, notifications = [], sta
           </button>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-cyan-400 lg:hidden" />
+              <ShieldCheck className="h-4 w-4 text-purple-400 lg:hidden" />
               <span className="font-display truncate text-sm font-bold tracking-wide text-white">
-                SA-ZVERSE<span className="text-cyan-400">-AI</span>
+                SA-ZVERSE<span className="text-purple-400">-AI</span>
               </span>
               <span className="hidden text-slate-600 sm:inline">/</span>
               <span className="hidden truncate text-xs font-medium text-slate-400 sm:inline">
@@ -165,12 +165,12 @@ export default function EvaluatorNavbar({ onOpenSidebar, notifications = [], sta
                 setNotificationsOpen((v) => !v);
                 setProfileOpen(false);
               }}
-              className="relative rounded-lg border border-blue-400/15 bg-white/[0.02] p-2 text-slate-300 transition hover:border-cyan-400/35 hover:text-white"
+              className="relative rounded-lg border border-blue-400/15 bg-white/[0.02] p-2 text-slate-300 transition hover:border-purple-400/35 hover:text-white"
               aria-label="Notifications"
             >
               <Bell className="h-4 w-4" />
               {notifications.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[9px] font-bold text-slate-950">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-purple-400 px-1 text-[9px] font-bold text-slate-950">
                   {notifications.length}
                 </span>
               )}
@@ -198,7 +198,7 @@ export default function EvaluatorNavbar({ onOpenSidebar, notifications = [], sta
                                 ? "bg-emerald-400"
                                 : item.tone === "warning"
                                   ? "bg-amber-400"
-                                  : "bg-cyan-400"
+                                  : "bg-purple-400"
                             }`}
                           />
                         </div>
@@ -220,9 +220,9 @@ export default function EvaluatorNavbar({ onOpenSidebar, notifications = [], sta
                 setProfileOpen((v) => !v);
                 setNotificationsOpen(false);
               }}
-              className="flex items-center gap-2 rounded-lg border border-blue-400/15 bg-white/[0.02] py-1.5 pl-1.5 pr-2 text-left transition hover:border-cyan-400/35"
+              className="flex items-center gap-2 rounded-lg border border-blue-400/15 bg-white/[0.02] py-1.5 pl-1.5 pr-2 text-left transition hover:border-purple-400/35"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-full border border-cyan-400/30 bg-blue-600/25 text-[11px] font-semibold text-cyan-200">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full border border-purple-400/30 bg-blue-600/25 text-[11px] font-semibold text-violet-200">
                 {evaluator?.initials || "EV"}
               </div>
               <div className="hidden sm:block">
@@ -243,7 +243,7 @@ export default function EvaluatorNavbar({ onOpenSidebar, notifications = [], sta
                     {(evaluator?.accessLevels || []).map((level) => (
                       <span
                         key={level}
-                        className="rounded border border-cyan-400/25 bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300"
+                        className="rounded border border-purple-400/25 bg-violet-500/10 px-1.5 py-0.5 text-[10px] font-medium text-violet-300"
                       >
                         {level.replace("_", " ")}
                       </span>

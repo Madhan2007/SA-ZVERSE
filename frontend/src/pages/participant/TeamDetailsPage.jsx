@@ -163,7 +163,7 @@ function TeamDetailsPage() {
       {checkingExisting ? (
         <div
           role="status"
-          className="rounded-xl border border-[#A5F3FC] bg-[#F0FDFF] px-4 py-4 text-sm text-[#164E63]"
+          className="rounded-xl border border-[#D6C2FF] bg-[#F5F2FF] px-4 py-4 text-sm text-[#2B1768]"
         >
           Checking for an existing team registration…
         </div>
@@ -256,7 +256,7 @@ function TeamDetailsPage() {
 
         <section
           aria-labelledby="team-leader-heading"
-          className="rounded-2xl border border-[#E0F7FA] bg-gradient-to-br from-white to-[#F0FDFF]/70 p-5 shadow-sm sm:p-6"
+          className="rounded-2xl border border-[#E0F7FA] bg-gradient-to-br from-white to-[#F5F2FF]/70 p-5 shadow-sm sm:p-6"
         >
           <div className="mb-5">
             <h2 id="team-leader-heading" className="text-base font-bold text-[#312E81]">
@@ -411,13 +411,13 @@ function TeamDetailsPage() {
           </Link>
           <button
             type="submit"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF]"
           >
             Continue to project details
             <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
-        <p className="rounded-xl border border-[#E0F7FA] bg-[#F0FDFF] px-4 py-3 text-xs leading-5 text-[#475569]">
+        <p className="rounded-xl border border-[#E0F7FA] bg-[#F5F2FF] px-4 py-3 text-xs leading-5 text-[#475569]">
           Your details stay in this browser while you complete the two steps. They are not sent or
           saved to a server until the registration backend is connected.
         </p>

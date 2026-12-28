@@ -25,8 +25,8 @@ const TONE_STYLES = {
     icon: null,
   },
   cyan: {
-    badge: "bg-cyan-500/10 text-cyan-300 border-cyan-400/25",
-    dot: "bg-cyan-400",
+    badge: "bg-violet-500/10 text-violet-300 border-purple-400/25",
+    dot: "bg-purple-400",
     icon: null,
   },
   warning: {
@@ -79,12 +79,12 @@ export function SectionHeader({ eyebrow, title, subtitle, actions, className }) 
 
 export function StatCard({ label, value, sublabel, icon: Icon, tone = "blue", onClick }) {
   const accent = {
-    blue: "from-blue-500/20 to-cyan-400/5 text-blue-300 border-blue-400/25",
-    cyan: "from-cyan-500/20 to-sky-400/5 text-cyan-300 border-cyan-400/25",
+    blue: "from-blue-500/20 to-purple-400/5 text-blue-300 border-blue-400/25",
+    cyan: "from-violet-500/20 to-sky-400/5 text-violet-300 border-purple-400/25",
     emerald: "from-emerald-500/20 to-teal-400/5 text-emerald-300 border-emerald-400/25",
     amber: "from-amber-500/20 to-orange-400/5 text-amber-300 border-amber-400/25",
     violet: "from-violet-500/20 to-indigo-400/5 text-violet-300 border-violet-400/25",
-  }[tone] || "from-blue-500/20 to-cyan-400/5 text-blue-300 border-blue-400/25";
+  }[tone] || "from-blue-500/20 to-purple-400/5 text-blue-300 border-blue-400/25";
 
   const Wrapper = onClick ? "button" : "div";
   return (
@@ -117,7 +117,7 @@ export function StatCard({ label, value, sublabel, icon: Icon, tone = "blue", on
 export function LoadingState({ label = "Loading data...", rows = 4 }) {
   return (
     <div className="space-y-3 p-6" role="status" aria-label={label}>
-      <div className="flex items-center gap-2 text-xs text-cyan-300">
+      <div className="flex items-center gap-2 text-xs text-violet-300">
         <Loader2 className="h-4 w-4 animate-spin" />
         <span>{label}</span>
       </div>
@@ -269,7 +269,7 @@ export function InlineAlert({ tone = "info", title, children, className }) {
     warning: "border-amber-400/25 bg-amber-500/10 text-amber-200",
     danger: "border-rose-400/25 bg-rose-500/10 text-rose-200",
     success: "border-emerald-400/25 bg-emerald-500/10 text-emerald-200",
-    cyan: "border-cyan-400/25 bg-cyan-500/10 text-cyan-100",
+    cyan: "border-purple-400/25 bg-violet-500/10 text-violet-100",
   }[tone] || "border-blue-400/25 bg-blue-500/10 text-blue-200";
 
   return (

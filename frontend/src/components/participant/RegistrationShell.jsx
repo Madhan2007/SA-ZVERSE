@@ -13,12 +13,12 @@ function RegistrationShell({ step, title, description, children }) {
       style={{ colorScheme: 'light' }}
     >
       <div className="pointer-events-none absolute -left-40 top-28 h-96 w-96 rounded-full bg-[#F0ABFC]/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 top-[34rem] h-96 w-96 rounded-full bg-[#06B6D4]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 top-[34rem] h-96 w-96 rounded-full bg-[#A577FF]/10 blur-3xl" />
 
       <header className="relative z-10 border-b border-[#E0F7FA] bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <Link to="/home" className="inline-flex min-w-0 items-center gap-3" aria-label="SA-ZVERSE-AI homepage">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#312E81] via-[#7C3AED] to-[#06B6D4] text-white shadow-[0_8px_20px_rgba(124,58,237,0.22)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#312E81] via-[#7C3AED] to-[#A577FF] text-white shadow-[0_8px_20px_rgba(124,58,237,0.22)]">
               <Atom size={21} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <span className="truncate text-sm font-bold tracking-[0.12em] text-[#312E81] sm:text-base">
@@ -40,7 +40,7 @@ function RegistrationShell({ step, title, description, children }) {
       </header>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
-        <section className="relative isolate mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#312E81] via-[#5B21B6] to-[#06B6D4] px-5 py-6 text-white shadow-[0_20px_48px_rgba(49,46,129,0.2)] sm:px-8 sm:py-8">
+        <section className="relative isolate mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#312E81] via-[#5B21B6] to-[#A577FF] px-5 py-6 text-white shadow-[0_20px_48px_rgba(49,46,129,0.2)] sm:px-8 sm:py-8">
           <div className="pointer-events-none absolute -right-12 -top-24 hidden h-72 w-72 rounded-full border border-white/15 sm:block" />
           <div className="pointer-events-none absolute -right-2 -top-14 hidden h-52 w-52 rounded-full border border-[#F0ABFC]/25 sm:block" />
           <div className="pointer-events-none absolute right-8 top-6 hidden h-2 w-2 rounded-full bg-[#F0ABFC] shadow-[0_0_18px_6px_rgba(240,171,252,0.45)] sm:block" />
@@ -86,16 +86,16 @@ function RegistrationShell({ step, title, description, children }) {
                       isCurrent
                         ? 'border-[#C4B5FD] bg-white shadow-[0_8px_20px_rgba(124,58,237,0.1)]'
                         : isComplete
-                          ? 'border-[#A5F3FC] bg-[#F0FDFF]'
+                          ? 'border-[#D6C2FF] bg-[#F5F2FF]'
                           : 'border-[#E0F7FA] bg-white/70'
                     }`}
                   >
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300 ${
                         isCurrent
-                          ? 'bg-gradient-to-br from-[#7C3AED] to-[#06B6D4] text-white shadow-[0_5px_14px_rgba(124,58,237,0.24)]'
+                          ? 'bg-gradient-to-br from-[#7C3AED] to-[#A577FF] text-white shadow-[0_5px_14px_rgba(124,58,237,0.24)]'
                           : isComplete
-                            ? 'bg-[#06B6D4] text-white'
+                            ? 'bg-[#A577FF] text-white'
                             : 'border border-[#C7D2FE] bg-white text-[#6B7280]'
                       }`}
                     >
@@ -114,7 +114,7 @@ function RegistrationShell({ step, title, description, children }) {
             </ol>
             <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#E0F7FA]">
               <div
-                className={`h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#06B6D4] transition-[width] duration-500 ${
+                className={`h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#A577FF] transition-[width] duration-500 ${
                   step === 1 ? 'w-1/2' : 'w-full'
                 }`}
               />

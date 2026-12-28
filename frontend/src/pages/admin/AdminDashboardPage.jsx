@@ -89,17 +89,17 @@ function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EAF2FF] text-[#101C36] [color-scheme:light] lg:flex">
+    <div className="min-h-screen bg-[#F5F7FC] text-[#150A35] [color-scheme:light] lg:flex">
       <AdminSidebar activeSection={activeSection} onSelect={setActiveSection} />
 
       <main className="min-w-0 flex-1">
-        <header className="border-b border-[#DBEAFE] bg-white px-5 py-5 sm:px-8 lg:px-10">
+        <header className="border-b border-[#E5DCFF] bg-white px-5 py-5 sm:px-8 lg:px-10">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7C4DFF]">
                 Administrator console
               </p>
-              <h1 className="mt-1 text-xl font-bold tracking-tight text-[#101C36] sm:text-2xl">
+              <h1 className="mt-1 text-xl font-bold tracking-tight text-[#150A35] sm:text-2xl">
                 Dashboard overview
               </h1>
               <p className="mt-1 text-sm text-slate-600">
@@ -114,7 +114,7 @@ function AdminDashboardPage() {
                   type="button"
                   onClick={handleRefresh}
                   disabled={loadState === 'loading'}
-                  className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#1D4ED8] hover:shadow-[0_8px_20px_rgba(37,99,235,0.26)] disabled:cursor-wait disabled:opacity-60 sm:self-auto"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl bg-[#7C4DFF] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#6838E8] hover:shadow-[0_8px_20px_rgba(37,99,235,0.26)] disabled:cursor-wait disabled:opacity-60 sm:self-auto"
                 >
                   <RefreshCw
                     size={15}
@@ -127,7 +127,7 @@ function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#DBEAFE] bg-white px-4 text-sm font-semibold text-[#101C36] transition hover:border-[#06B6D4] hover:bg-[#F0FDFF]"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#E5DCFF] bg-white px-4 text-sm font-semibold text-[#150A35] transition hover:border-[#A577FF] hover:bg-[#F5F2FF]"
               >
                 <LogOut size={15} aria-hidden="true" />
                 Log out
@@ -140,9 +140,9 @@ function AdminDashboardPage() {
           {loadState === 'loading' && (
             <div
               role="status"
-              className="flex items-center gap-3 rounded-xl border border-[#A5F3FC] bg-[#F0FDFF] px-4 py-3 text-sm text-[#164E63]"
+              className="flex items-center gap-3 rounded-xl border border-[#D6C2FF] bg-[#F5F2FF] px-4 py-3 text-sm text-[#2B1768]"
             >
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#A5F3FC] border-t-[#2563EB]" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#D6C2FF] border-t-[#7C4DFF]" />
               Loading admin dashboard data…
             </div>
           )}
@@ -170,17 +170,17 @@ function AdminDashboardPage() {
 
           <section
             id="admin-overview"
-            className="relative isolate scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br from-[#101C36] via-[#172B50] to-[#2563EB] px-5 py-7 text-white shadow-[0_20px_44px_rgba(16,28,54,0.2)] sm:px-7 sm:py-8"
+            className="relative isolate scroll-mt-24 overflow-hidden rounded-2xl bg-gradient-to-br from-[#150A35] via-[#2B1768] to-[#7C4DFF] px-5 py-7 text-white shadow-[0_20px_44px_rgba(16,28,54,0.2)] sm:px-7 sm:py-8"
           >
-            <div className="pointer-events-none absolute -right-16 -top-24 hidden h-80 w-80 rounded-full border border-[#06B6D4]/20 lg:block" />
+            <div className="pointer-events-none absolute -right-16 -top-24 hidden h-80 w-80 rounded-full border border-[#A577FF]/20 lg:block" />
             <div className="pointer-events-none absolute -right-5 -top-14 hidden h-56 w-56 rounded-full border border-white/10 lg:block" />
             <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-semibold tracking-wide text-[#67E8F9]">Event operations</p>
+                <p className="text-sm font-semibold tracking-wide text-[#C4A3FF]">Event operations</p>
                 <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Admin dashboard
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#DBEAFE]">
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-[#E5DCFF]">
                   Monitor registrations, submissions and event progress from backend-reported
                   information.
                 </p>

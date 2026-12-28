@@ -1,7 +1,7 @@
 function DashboardStatusBadge({ status = 'pending', children }) {
   const styles = {
     completed: 'border-[#99F6E4] bg-[#CCFBF1] text-[#0F766E]',
-    in_progress: 'border-[#BFDBFE] bg-[#DBEAFE] text-[#1D4ED8]',
+    in_progress: 'border-[#DDD1FF] bg-[#E5DCFF] text-[#6838E8]',
     pending: 'border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]',
   }
   const labels = {

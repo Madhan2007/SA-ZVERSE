@@ -96,7 +96,7 @@ export default function RankingTable({
     <div className="glass-panel overflow-hidden rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-400/12 px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-cyan-400" />
+          <SlidersHorizontal className="h-3.5 w-3.5 text-purple-400" />
           Provisional order computed from finalized Level 1 marks and backend tie-break rules
         </div>
         <span className="text-[11px] text-slate-500">{rows.length} eligible teams</span>
@@ -149,7 +149,7 @@ export default function RankingTable({
               const status = RANKING_TONES[row.rankingStatus] || RANKING_TONES.PROVISIONAL;
               return (
                 <tr key={row.teamId}>
-                  <td className="font-mono text-[11px] font-medium text-cyan-300">{row.teamId}</td>
+                  <td className="font-mono text-[11px] font-medium text-violet-300">{row.teamId}</td>
                   <td className="font-medium text-slate-100">{row.teamName}</td>
                   <td>
                     <p className="max-w-[240px] truncate" title={row.projectTitle}>
@@ -174,7 +174,7 @@ export default function RankingTable({
                   <td>
                     {row.dbFinalRank !== undefined ? (
                       row.dbFinalRank != null ? (
-                        <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2 font-display text-sm font-semibold text-cyan-200">
+                        <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-purple-400/30 bg-violet-500/10 px-2 font-display text-sm font-semibold text-violet-200">
                           #{row.dbFinalRank}
                         </span>
                       ) : (
@@ -183,7 +183,7 @@ export default function RankingTable({
                         </span>
                       )
                     ) : (
-                      <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2 font-display text-sm font-semibold text-cyan-200">
+                      <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-purple-400/30 bg-violet-500/10 px-2 font-display text-sm font-semibold text-violet-200">
                         #{row.finalRank}
                       </span>
                     )}
@@ -254,10 +254,10 @@ export default function RankingTable({
                   #{adjustTarget.finalRank}
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 text-cyan-400" />
+              <ArrowRight className="h-4 w-4 text-purple-400" />
               <div className="text-right">
                 <p className="text-slate-500">Updated rank</p>
-                <p className="font-display mt-0.5 text-lg font-semibold text-cyan-300">
+                <p className="font-display mt-0.5 text-lg font-semibold text-violet-300">
                   #{updatedRank || "—"}
                 </p>
               </div>

@@ -101,7 +101,7 @@ function AuthCallbackPage() {
     <main className="flex min-h-screen items-center justify-center bg-[#0B1220] px-4 py-12 text-slate-100">
       <div className="w-full max-w-md rounded-2xl border border-slate-700/70 bg-slate-900/90 p-7 text-center shadow-2xl">
         {status === 'verifying' && (
-          <LoaderCircle className="mx-auto h-10 w-10 animate-spin text-cyan-400" aria-hidden="true" />
+          <LoaderCircle className="mx-auto h-10 w-10 animate-spin text-purple-400" aria-hidden="true" />
         )}
         {status === 'confirmed' && (
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" aria-hidden="true" />
@@ -122,7 +122,7 @@ function AuthCallbackPage() {
         {status !== 'verifying' && (
           <Link
             to="/"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] px-5 text-sm font-semibold text-white transition hover:opacity-95"
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 text-sm font-semibold text-white transition hover:opacity-95"
           >
             Go to Sign In
           </Link>

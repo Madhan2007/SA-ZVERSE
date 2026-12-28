@@ -19,7 +19,7 @@ const evaluationCriteria = [
 function RulesCard({ title, children }) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-      <h3 className="text-lg font-semibold text-[#101C36]">{title}</h3>
+      <h3 className="text-lg font-semibold text-[#150A35]">{title}</h3>
       <div className="mt-3 space-y-2 text-sm leading-6 text-slate-700">{children}</div>
     </section>
   )
@@ -54,14 +54,14 @@ function BrochureRulesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F4F7FC] text-[#101C36]">
+    <main className="min-h-screen bg-[#F4F7FC] text-[#150A35]">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <Link to="/" className="inline-flex items-center gap-3" aria-label="Back to sign in">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#101C36] text-cyan-300">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#150A35] text-violet-300">
               <ShieldCheck size={20} aria-hidden="true" />
             </span>
-            <span className="text-sm font-bold tracking-wide text-[#101C36]">SA-ZVERSE-AI</span>
+            <span className="text-sm font-bold tracking-wide text-[#150A35]">SA-ZVERSE-AI</span>
           </Link>
           <span className="hidden text-sm text-slate-500 sm:inline">
             Signed in as {session.user.username} · {session.user.role}
@@ -72,7 +72,7 @@ function BrochureRulesPage() {
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
         <section aria-labelledby="brochure-heading" className="space-y-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C4DFF]">
               Step 2 · Review event documents
             </p>
             <h1 id="brochure-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -96,7 +96,7 @@ function BrochureRulesPage() {
               <a
                 href="/images/sazverse-ai-brochure.jpeg"
                 download="SA-ZVERSE-AI-Brochure.jpeg"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 font-semibold text-[#1D4ED8] transition hover:bg-blue-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 font-semibold text-[#6838E8] transition hover:bg-blue-50"
               >
                 <Download size={15} aria-hidden="true" />
                 Download brochure image
@@ -107,7 +107,7 @@ function BrochureRulesPage() {
 
         <section aria-labelledby="rules-heading" className="space-y-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#06B6D4]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#A577FF]">
               Official event information
             </p>
             <h2 id="rules-heading" className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -176,13 +176,13 @@ function BrochureRulesPage() {
 
             <RulesCard title="Development levels">
               <div>
-                <h4 className="font-semibold text-[#101C36]">Level 1 · Prototype video presentation</h4>
+                <h4 className="font-semibold text-[#150A35]">Level 1 · Prototype video presentation</h4>
                 <p className="mt-1">
                   Participants must submit a 3-5 minute prototype demonstration. Projects will be evaluated based on the prototype video presentation. Only shortlisted participants will advance to Level 2.
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold text-[#101C36]">Level 2 · Live presentation</h4>
+                <h4 className="font-semibold text-[#150A35]">Level 2 · Live presentation</h4>
                 <p className="mt-1">
                   Shortlisted participants from Level 1 must present their projects before the judges. They must demonstrate their working prototype and explain their project. (Only for participants selected from Level 1.)
                 </p>
@@ -225,7 +225,7 @@ function BrochureRulesPage() {
                         <td className="py-2.5 text-right tabular-nums text-slate-700">{marks}</td>
                       </tr>
                     ))}
-                    <tr className="font-bold text-[#101C36]">
+                    <tr className="font-bold text-[#150A35]">
                       <th scope="row" className="pt-3 pr-4">Total</th>
                       <td className="pt-3 text-right tabular-nums">100</td>
                     </tr>
@@ -236,10 +236,10 @@ function BrochureRulesPage() {
           </div>
         </section>
 
-        <section aria-labelledby="acceptance-heading" className="rounded-2xl border border-[#BFDBFE] bg-white p-5 shadow-sm sm:p-7">
-          <div className="flex items-center gap-2 text-[#2563EB]">
+        <section aria-labelledby="acceptance-heading" className="rounded-2xl border border-[#DDD1FF] bg-white p-5 shadow-sm sm:p-7">
+          <div className="flex items-center gap-2 text-[#7C4DFF]">
             <FileCheck2 size={19} aria-hidden="true" />
-            <h2 id="acceptance-heading" className="text-lg font-bold text-[#101C36]">
+            <h2 id="acceptance-heading" className="text-lg font-bold text-[#150A35]">
               Mandatory acceptance
             </h2>
           </div>
@@ -260,7 +260,7 @@ function BrochureRulesPage() {
               type="checkbox"
               checked={checked}
               onChange={(event) => setChecked(event.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[#2563EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              className="mt-1 h-4 w-4 shrink-0 accent-[#7C4DFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C4DFF]"
             />
             <span>
               I have read and understood the official SA-ZVERSE-AI brochure, Rules &amp; Regulations and Terms &amp; Conditions, and I agree to follow them.
@@ -281,7 +281,7 @@ function BrochureRulesPage() {
               type="button"
               onClick={handleContinue}
               disabled={!checked || busy}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#7C4DFF] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#6838E8] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
             >
               {busy ? 'Recording acceptance…' : 'Continue to Website'}
               <ArrowRight size={16} aria-hidden="true" />

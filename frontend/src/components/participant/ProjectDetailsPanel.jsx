@@ -67,8 +67,8 @@ function FileList({ title, files, icon: Icon, accessToken }) {
 
   return (
     <div>
-      <h3 className="flex items-center gap-2 text-sm font-bold text-[#101C36]">
-        <Icon size={16} className="text-[#06B6D4]" aria-hidden="true" />
+      <h3 className="flex items-center gap-2 text-sm font-bold text-[#150A35]">
+        <Icon size={16} className="text-[#A577FF]" aria-hidden="true" />
         {title}
       </h3>
       {openError && (
@@ -82,7 +82,7 @@ function FileList({ title, files, icon: Icon, accessToken }) {
           return (
             <li
               key={itemKey}
-              className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#DBEAFE] bg-[#F0FDFF] px-3 py-2.5 transition hover:border-[#06B6D4]"
+              className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#E5DCFF] bg-[#F5F2FF] px-3 py-2.5 transition hover:border-[#A577FF]"
             >
               <span className="min-w-0 truncate text-sm text-slate-700">{file.name}</span>
               {canUseAuthorizedFetch ? (
@@ -90,7 +90,7 @@ function FileList({ title, files, icon: Icon, accessToken }) {
                   type="button"
                   onClick={() => handleOpenAuthorized(file, itemKey)}
                   disabled={openingKey === itemKey}
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#2563EB] transition hover:text-[#06B6D4] disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#7C4DFF] transition hover:text-[#A577FF] disabled:opacity-60"
                   aria-label={`Open ${file.name}`}
                 >
                   {openingKey === itemKey ? (
@@ -106,7 +106,7 @@ function FileList({ title, files, icon: Icon, accessToken }) {
                   href={externalHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#2563EB] transition hover:text-[#06B6D4]"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#7C4DFF] transition hover:text-[#A577FF]"
                   aria-label={`Open ${file.name}`}
                 >
                   Open <ExternalLink size={13} aria-hidden="true" />
@@ -164,17 +164,17 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
       icon={FileText}
     >
       {!project ? (
-        <p className="rounded-2xl border border-dashed border-[#BFDBFE] bg-gradient-to-br from-[#EAF2FF] to-[#F0FDFF] px-4 py-7 text-center text-sm leading-6 text-slate-600">
+        <p className="rounded-2xl border border-dashed border-[#DDD1FF] bg-gradient-to-br from-[#F5F7FC] to-[#F5F2FF] px-4 py-7 text-center text-sm leading-6 text-slate-600">
           Project details will appear here once your project is submitted.
         </p>
       ) : (
         <div className="space-y-6">
           <div>
-            <h3 className="text-xl font-bold tracking-tight text-[#101C36]">
+            <h3 className="text-xl font-bold tracking-tight text-[#150A35]">
               {project.projectTitle || 'Project title not provided'}
             </h3>
             {project.domain && (
-              <span className="mt-3 inline-flex rounded-full border border-[#A5F3FC] bg-[#F0FDFF] px-3 py-1 text-xs font-semibold text-[#155E75]">
+              <span className="mt-3 inline-flex rounded-full border border-[#D6C2FF] bg-[#F5F2FF] px-3 py-1 text-xs font-semibold text-[#155E75]">
                 {project.domain}
               </span>
             )}
@@ -199,7 +199,7 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
             </div>
           </div>
 
-          <div className="grid gap-5 border-t border-[#DBEAFE] pt-5 sm:grid-cols-2">
+          <div className="grid gap-5 border-t border-[#E5DCFF] pt-5 sm:grid-cols-2">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
                 Technologies and tools
@@ -217,7 +217,7 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
                   href={githubHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex max-w-full items-center gap-1.5 break-all text-sm font-semibold text-[#2563EB] transition hover:text-[#06B6D4]"
+                  className="mt-2 inline-flex max-w-full items-center gap-1.5 break-all text-sm font-semibold text-[#7C4DFF] transition hover:text-[#A577FF]"
                 >
                   <span className="truncate">{githubHref}</span>
                   <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
@@ -229,7 +229,7 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
                 <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
                   Demo video status
                 </h4>
-                <p className="mt-1.5 text-sm font-semibold text-[#101C36]">{demoVideoLabel}</p>
+                <p className="mt-1.5 text-sm font-semibold text-[#150A35]">{demoVideoLabel}</p>
               </div>
               {safeWebUrl(project.driveFolderUrl) && (
                 <div className="mt-4">
@@ -240,7 +240,7 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
                     href={safeWebUrl(project.driveFolderUrl)}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1.5 inline-flex max-w-full items-center gap-1.5 break-all text-sm font-semibold text-[#0891B2] transition hover:text-[#2563EB]"
+                    className="mt-1.5 inline-flex max-w-full items-center gap-1.5 break-all text-sm font-semibold text-[#0891B2] transition hover:text-[#7C4DFF]"
                   >
                     <span className="truncate">{project.driveFolderUrl}</span>
                     <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
@@ -253,7 +253,7 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
           {(architectureFiles.length > 0 ||
             documentationFiles.length > 0 ||
             supportingFiles.length > 0) && (
-            <div className="grid gap-5 border-t border-[#DBEAFE] pt-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 border-t border-[#E5DCFF] pt-5 sm:grid-cols-2 lg:grid-cols-3">
               <FileList
                 title="AI architecture"
                 files={architectureFiles}

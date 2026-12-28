@@ -34,12 +34,12 @@ function Navbar() {
           className="group flex items-center gap-3"
           aria-label="SA-ZVERSE-AI home"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/[0.08]">
-            <span className="absolute inset-1 rounded-lg border border-cyan-200/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_16px_4px_rgba(103,232,249,0.65)]" />
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-300/[0.08]">
+            <span className="absolute inset-1 rounded-lg border border-violet-200/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-violet-300 shadow-[0_0_16px_4px_rgba(103,232,249,0.65)]" />
           </span>
           <span className="text-sm font-bold tracking-[0.17em] text-white sm:text-base">
-            SA-ZVERSE<span className="text-cyan-300">-AI</span>
+            SA-ZVERSE<span className="text-violet-300">-AI</span>
           </span>
         </Link>
 
@@ -48,7 +48,7 @@ function Navbar() {
             <Link
               key={link.label}
               to={link.to}
-              className="text-sm text-slate-300 transition-colors hover:text-cyan-200"
+              className="text-sm text-slate-300 transition-colors hover:text-violet-200"
             >
               {link.label}
             </Link>
@@ -58,7 +58,7 @@ function Navbar() {
         <Link
           to={ctaTo}
           onClick={closeMenu}
-          className="hidden items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/[0.08] px-5 py-2.5 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/[0.16] md:inline-flex"
+          className="hidden items-center gap-2 rounded-full border border-violet-300/40 bg-violet-300/[0.08] px-5 py-2.5 text-sm font-semibold text-violet-100 transition hover:border-violet-200 hover:bg-violet-300/[0.16] md:inline-flex"
         >
           {ctaLabel} <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
@@ -69,7 +69,7 @@ function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-100 transition hover:border-cyan-200/40 hover:text-cyan-200 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-100 transition hover:border-violet-200/40 hover:text-violet-200 md:hidden"
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -86,7 +86,7 @@ function Navbar() {
                 key={link.label}
                 to={link.to}
                 onClick={closeMenu}
-                className="rounded-lg px-3 py-3 text-sm text-slate-200 transition hover:bg-white/[0.06] hover:text-cyan-200"
+                className="rounded-lg px-3 py-3 text-sm text-slate-200 transition hover:bg-white/[0.06] hover:text-violet-200"
               >
                 {link.label}
               </Link>
@@ -94,7 +94,7 @@ function Navbar() {
             <Link
               to={ctaTo}
               onClick={closeMenu}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-violet-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-violet-200"
             >
               {ctaLabel} <ArrowUpRight size={16} aria-hidden="true" />
             </Link>

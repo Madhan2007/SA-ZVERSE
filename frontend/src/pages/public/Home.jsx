@@ -5,7 +5,7 @@ import Navbar from '../../components/Navbar.jsx'
 
 function Home() {
   return (
-    <main className="min-h-screen bg-[#070d1b] text-white">
+    <main className="min-h-screen bg-[#150A35] text-white">
       <Navbar />
       <HeroSection />
       <AboutSection />

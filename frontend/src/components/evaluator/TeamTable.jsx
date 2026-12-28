@@ -250,7 +250,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
                 const canReview = team.submissionStatus === "SUBMITTED";
                 return (
                   <tr key={team.id} className={cn(!canReview && "opacity-70")}>
-                    <td className="font-mono text-[11px] font-medium text-cyan-300">{team.id}</td>
+                    <td className="font-mono text-[11px] font-medium text-violet-300">{team.id}</td>
                     <td>
                       <p className="font-medium text-slate-100">{team.name}</p>
                       <p className="mt-0.5 max-w-[190px] truncate text-[11px] text-slate-500">

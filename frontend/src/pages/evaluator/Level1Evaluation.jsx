@@ -54,7 +54,7 @@ function InfoTile({ icon: Icon, label, value }) {
   return (
     <div className="rounded-lg border border-blue-400/12 bg-white/[0.02] p-3">
       <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-        <Icon className="h-3.5 w-3.5 text-cyan-400/80" />
+        <Icon className="h-3.5 w-3.5 text-purple-400/80" />
         {label}
       </div>
 
@@ -503,7 +503,7 @@ export default function Level1Evaluation() {
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs text-cyan-300">
+          <span className="font-mono text-xs text-violet-300">
             {team.id}
           </span>
 
@@ -540,7 +540,7 @@ export default function Level1Evaluation() {
 
         <section className="glass-panel rounded-xl p-4 sm:p-5">
           <div className="mb-4 flex items-center gap-2 border-b border-blue-400/12 pb-3">
-            <Users className="h-4 w-4 text-cyan-400" />
+            <Users className="h-4 w-4 text-purple-400" />
 
             <h2 className="font-display text-sm font-semibold text-white">
               Team Information
@@ -587,7 +587,7 @@ export default function Level1Evaluation() {
 
           <div className="mt-4">
             <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              <UserRound className="h-3.5 w-3.5 text-cyan-400/80" />
+              <UserRound className="h-3.5 w-3.5 text-purple-400/80" />
               Team Members
             </p>
 
@@ -614,7 +614,7 @@ export default function Level1Evaluation() {
 
         <section className="glass-panel rounded-xl p-4 sm:p-5">
           <div className="mb-4 flex items-center gap-2 border-b border-blue-400/12 pb-3">
-            <Target className="h-4 w-4 text-cyan-400" />
+            <Target className="h-4 w-4 text-purple-400" />
 
             <h2 className="font-display text-sm font-semibold text-white">
               Project Information
@@ -657,7 +657,7 @@ export default function Level1Evaluation() {
 
           <div className="mt-4">
             <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              <ListChecks className="h-3.5 w-3.5 text-cyan-400/80" />
+              <ListChecks className="h-3.5 w-3.5 text-purple-400/80" />
               Project Objectives
             </p>
 
@@ -671,7 +671,7 @@ export default function Level1Evaluation() {
                         key={index}
                         className="flex gap-2 text-xs leading-relaxed text-slate-300"
                       >
-                        <span className="mt-0.5 font-mono text-[10px] text-cyan-400">
+                        <span className="mt-0.5 font-mono text-[10px] text-purple-400">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
@@ -699,7 +699,7 @@ export default function Level1Evaluation() {
 
         <section className="glass-panel rounded-xl p-4 sm:p-5">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-            <Cpu className="h-4 w-4 text-cyan-400" />
+            <Cpu className="h-4 w-4 text-purple-400" />
             Technology Stack
           </p>
 
@@ -721,7 +721,7 @@ export default function Level1Evaluation() {
           </div>
 
           <p className="mb-3 mt-5 flex items-center gap-2 text-sm font-semibold text-white">
-            <Cpu className="h-4 w-4 text-cyan-400" />
+            <Cpu className="h-4 w-4 text-purple-400" />
             AI Models &amp; Tools
           </p>
 
@@ -734,7 +734,7 @@ export default function Level1Evaluation() {
               return items.map((item, index) => (
                 <span
                   key={`${item}-${index}`}
-                  className="rounded-md border border-cyan-400/20 bg-cyan-500/8 px-2.5 py-1 text-[11px] font-medium text-cyan-100"
+                  className="rounded-md border border-purple-400/20 bg-violet-500/8 px-2.5 py-1 text-[11px] font-medium text-violet-100"
                 >
                   {item}
                 </span>
@@ -756,10 +756,10 @@ export default function Level1Evaluation() {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 rounded-lg border border-blue-400/12 bg-white/[0.02] p-3 text-xs transition hover:border-cyan-400/35"
+                className="flex items-center justify-between gap-3 rounded-lg border border-blue-400/12 bg-white/[0.02] p-3 text-xs transition hover:border-purple-400/35"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <FolderGit2 className="h-4 w-4 shrink-0 text-cyan-400" />
+                  <FolderGit2 className="h-4 w-4 shrink-0 text-purple-400" />
 
                   <span className="truncate font-medium text-slate-200">
                     GitHub Repository
@@ -778,7 +778,7 @@ export default function Level1Evaluation() {
 
             <div className="flex items-center justify-between gap-3 rounded-lg border border-blue-400/12 bg-white/[0.02] p-3 text-xs">
               <span className="flex min-w-0 items-center gap-2.5">
-                <FileText className="h-4 w-4 shrink-0 text-cyan-400" />
+                <FileText className="h-4 w-4 shrink-0 text-purple-400" />
 
                 <span className="truncate font-medium text-slate-200">
                   {project.documentation?.fileName ||
@@ -811,7 +811,7 @@ export default function Level1Evaluation() {
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <PlayCircle className="h-4 w-4 shrink-0 text-cyan-400" />
+                        <PlayCircle className="h-4 w-4 shrink-0 text-purple-400" />
                         <span className="truncate font-medium text-slate-200">
                           Demo Video ({getDemoVideoStatusLabel(project)})
                         </span>
@@ -840,14 +840,14 @@ export default function Level1Evaluation() {
                     </div>
                     {copiedFileId ? (
                       <>
-                        <p className="truncate font-mono text-[10px] text-cyan-300/90">
+                        <p className="truncate font-mono text-[10px] text-violet-300/90">
                           Private organizer copy · File ID: {copiedFileId}
                         </p>
                         <p className="text-[10px] text-slate-500">
                           Streamed securely via authenticated backend OAuth after assignment verification.
                         </p>
                         {streamLoading && (
-                          <div className="space-y-1.5 rounded-lg border border-cyan-400/20 bg-cyan-500/5 p-2.5 text-[11px] text-cyan-100">
+                          <div className="space-y-1.5 rounded-lg border border-purple-400/20 bg-violet-500/5 p-2.5 text-[11px] text-violet-100">
                             <div className="flex items-center justify-between gap-2">
                               <span>
                                 Streaming demo video…{" "}
@@ -864,7 +864,7 @@ export default function Level1Evaluation() {
                               <button
                                 type="button"
                                 onClick={handleCancelStream}
-                                className="font-semibold text-cyan-200 underline hover:text-white"
+                                className="font-semibold text-violet-200 underline hover:text-white"
                               >
                                 Cancel
                               </button>
@@ -872,7 +872,7 @@ export default function Level1Evaluation() {
                             {streamProgress.totalBytes ? (
                               <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                                 <div
-                                  className="h-full rounded-full bg-cyan-400 transition-all"
+                                  className="h-full rounded-full bg-purple-400 transition-all"
                                   style={{
                                     width: `${Math.min(
                                       100,
@@ -892,7 +892,7 @@ export default function Level1Evaluation() {
                             <button
                               type="button"
                               onClick={() => handleStreamDemoVideo(copiedFileId)}
-                              className="font-semibold text-cyan-300 underline hover:text-cyan-200"
+                              className="font-semibold text-violet-300 underline hover:text-violet-200"
                             >
                               Retry
                             </button>
@@ -908,7 +908,7 @@ export default function Level1Evaluation() {
                       </>
                     ) : fallbackUrl ? (
                       <>
-                        <p className="truncate font-mono text-[10px] text-cyan-300/90" title={fallbackUrl}>
+                        <p className="truncate font-mono text-[10px] text-violet-300/90" title={fallbackUrl}>
                           {safeWebUrl(project.sourceVideoUrl || project.demoVideoUrl) || fallbackUrl}
                         </p>
                         <p className="text-[10px] text-slate-500">

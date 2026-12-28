@@ -370,7 +370,7 @@ export default function EvaluationRubric({
             }
           />
 
-          <span className="rounded-lg border border-cyan-400/20 bg-cyan-500/8 px-2.5 py-1 text-[11px] font-medium text-cyan-200">
+          <span className="rounded-lg border border-purple-400/20 bg-violet-500/8 px-2.5 py-1 text-[11px] font-medium text-violet-200">
             Max: {maxTotal} marks
           </span>
 
@@ -506,7 +506,7 @@ export default function EvaluationRubric({
 
                       <div className="flex items-center gap-2">
 
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-blue-400/20 bg-blue-500/10 text-[10px] font-semibold text-cyan-300">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-blue-400/20 bg-blue-500/10 text-[10px] font-semibold text-violet-300">
                           {index + 1}
                         </span>
 
@@ -607,9 +607,9 @@ export default function EvaluationRubric({
 
         <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
 
-          <div className="rounded-xl border border-cyan-400/25 bg-gradient-to-br from-blue-600/15 to-cyan-500/5 p-4">
+          <div className="rounded-xl border border-purple-400/25 bg-gradient-to-br from-blue-600/15 to-violet-500/5 p-4">
 
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-300">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-violet-300">
               Calculated Level 1 Total
             </p>
 
@@ -628,7 +628,7 @@ export default function EvaluationRubric({
             <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
 
               <div
-                className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-blue-500 to-purple-400 transition-all duration-300"
                 style={{
                   width: `${
                     maxTotal
@@ -817,7 +817,7 @@ export default function EvaluationRubric({
 
           <p>
             Total score:{" "}
-            <span className="font-display font-semibold text-cyan-300">
+            <span className="font-display font-semibold text-violet-300">
               {totalMarks} / {maxTotal}
             </span>{" "}
             across {criteria.length} criteria.

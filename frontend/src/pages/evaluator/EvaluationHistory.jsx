@@ -308,7 +308,7 @@ export default function EvaluationHistory() {
                     const rankTone = RANK_TONES[row.rankingStatus] || RANK_TONES.NOT_ELIGIBLE;
                     return (
                       <tr key={row.teamId}>
-                        <td className="font-mono text-[11px] font-medium text-cyan-300">
+                        <td className="font-mono text-[11px] font-medium text-violet-300">
                           {row.teamId}
                         </td>
                         <td className="font-medium text-slate-100">{row.teamName}</td>
@@ -329,7 +329,7 @@ export default function EvaluationHistory() {
                         <td>
                           <StatusBadge label={rankTone.label} tone={rankTone.tone} />
                         </td>
-                        <td className="font-display font-semibold text-cyan-200">
+                        <td className="font-display font-semibold text-violet-200">
                           {row.finalRank != null ? `#${row.finalRank}` : "—"}
                         </td>
                         <td className="text-right">
@@ -452,11 +452,11 @@ export default function EvaluationHistory() {
                       </tr>
                     ))}
                     <tr className="bg-blue-500/8 font-semibold">
-                      <td className="px-3 py-2.5 text-cyan-200">Total</td>
-                      <td className="px-3 py-2.5 text-right font-mono text-cyan-200">
+                      <td className="px-3 py-2.5 text-violet-200">Total</td>
+                      <td className="px-3 py-2.5 text-right font-mono text-violet-200">
                         {detail.evaluation ? Object.values(detail.evaluation.scores || {}).reduce((a, b) => a + (Number(b) || 0), 0) : "—"}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-cyan-200">
+                      <td className="px-3 py-2.5 text-right font-mono text-violet-200">
                         {(rubric?.criteria || []).reduce((a, c) => a + c.maxMarks, 0)}
                       </td>
                     </tr>
@@ -474,7 +474,7 @@ export default function EvaluationHistory() {
             {/* Ranking history */}
             <div>
               <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-white">
-                <History className="h-4 w-4 text-cyan-400" />
+                <History className="h-4 w-4 text-purple-400" />
                 Ranking History
               </p>
               <div className="space-y-2">

@@ -59,17 +59,17 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
     <div className="space-y-4">
       <section
         aria-labelledby="mandatory-demo-guidelines-heading"
-        className="rounded-2xl border border-[#DBEAFE] bg-gradient-to-br from-[#F8FAFF] to-white p-4 shadow-sm sm:p-5"
+        className="rounded-2xl border border-[#E5DCFF] bg-gradient-to-br from-[#F8FAFF] to-white p-4 shadow-sm sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0E7FF] pb-3">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1D4ED8]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F5F7FC] text-[#6838E8]">
               <Film size={16} aria-hidden="true" />
             </span>
             <div>
               <h3
                 id="mandatory-demo-guidelines-heading"
-                className="text-sm font-bold text-[#101C36]"
+                className="text-sm font-bold text-[#150A35]"
               >
                 Mandatory Demo Video Guidelines
               </h3>
@@ -87,11 +87,11 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
               key={req.title}
               className="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 text-xs leading-5 text-slate-700"
             >
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[10px] font-bold text-[#1D4ED8]">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F7FC] text-[10px] font-bold text-[#6838E8]">
                 {index + 1}
               </span>
               <div className="min-w-0">
-                <span className="font-semibold text-[#101C36]">{req.title}:</span> {req.detail}
+                <span className="font-semibold text-[#150A35]">{req.title}:</span> {req.detail}
               </div>
             </li>
           ))}
@@ -118,8 +118,8 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
           </div>
 
           {showDriveHelp && (
-            <div className="rounded-xl border border-[#BFDBFE] bg-[#EAF2FF]/60 px-3.5 py-3">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8]">
+            <div className="rounded-xl border border-[#DDD1FF] bg-[#F5F7FC]/60 px-3.5 py-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#6838E8]">
                 <Info size={14} className="shrink-0" aria-hidden="true" />
                 Google Drive Upload &amp; Sharing
               </div>
@@ -128,7 +128,7 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
                 <li>
                   Share with <strong>Viewer</strong> access to{' '}
                   {driveShareEmail ? (
-                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#1D4ED8] ring-1 ring-[#BFDBFE]">
+                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#6838E8] ring-1 ring-[#DDD1FF]">
                       {driveShareEmail}
                     </code>
                   ) : (
@@ -149,15 +149,15 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
 
       <section
         aria-labelledby="example-demo-video-heading"
-        className="rounded-2xl border border-[#DBEAFE] bg-gradient-to-br from-[#F8FAFF] to-white p-4 shadow-sm sm:p-5"
+        className="rounded-2xl border border-[#E5DCFF] bg-gradient-to-br from-[#F8FAFF] to-white p-4 shadow-sm sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3
               id="example-demo-video-heading"
-              className="flex items-center gap-2 text-sm font-bold text-[#101C36]"
+              className="flex items-center gap-2 text-sm font-bold text-[#150A35]"
             >
-              <Video size={16} className="text-[#2563EB]" aria-hidden="true" />
+              <Video size={16} className="text-[#7C4DFF]" aria-hidden="true" />
               Example Demo Video
             </h3>
             <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -165,12 +165,12 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
               must record and submit your own project demo video below.
             </p>
           </div>
-          <span className="inline-flex items-center rounded-full border border-[#BFDBFE] bg-[#EAF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8]">
+          <span className="inline-flex items-center rounded-full border border-[#DDD1FF] bg-[#F5F7FC] px-2.5 py-1 text-[11px] font-semibold text-[#6838E8]">
             Reference Only
           </span>
         </div>
 
-        <div className="mt-3 overflow-hidden rounded-xl border border-[#DBEAFE] bg-slate-950 shadow-sm">
+        <div className="mt-3 overflow-hidden rounded-xl border border-[#E5DCFF] bg-slate-950 shadow-sm">
           <video
             controls
             playsInline

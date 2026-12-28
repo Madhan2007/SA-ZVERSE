@@ -84,7 +84,7 @@ export default function EvaluatorLogin() {
   return (
     <div className="app-backdrop app-grid relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:px-6">
       <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-blue-600/12 blur-[110px]" />
-      <div className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-violet-500/10 blur-[110px]" />
 
       <div className="relative grid w-full max-w-5xl overflow-hidden rounded-2xl border border-blue-400/18 bg-[#070e1f]/90 shadow-[0_30px_90px_-30px_rgba(0,0,0,0.95)] lg:grid-cols-[1.05fr_1fr]">
         {/* Institutional brand panel */}
@@ -92,12 +92,12 @@ export default function EvaluatorLogin() {
           <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_25%_20%,rgba(34,211,238,0.14),transparent_45%)]" />
           <div className="relative">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/35 bg-gradient-to-br from-blue-600/35 to-cyan-500/15 text-cyan-300">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/35 bg-gradient-to-br from-blue-600/35 to-violet-500/15 text-violet-300">
                 <ShieldCheck className="h-6 w-6" strokeWidth={1.7} />
               </div>
               <div>
                 <p className="font-display text-base font-bold tracking-wide text-white">
-                  SA-ZVERSE<span className="text-cyan-400">-AI</span>
+                  SA-ZVERSE<span className="text-purple-400">-AI</span>
                 </p>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                   Official Evaluation Portal
@@ -106,7 +106,7 @@ export default function EvaluatorLogin() {
             </div>
 
             <div className="mt-10">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/8 px-3 py-1 text-[11px] font-medium text-cyan-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/25 bg-violet-500/8 px-3 py-1 text-[11px] font-medium text-violet-300">
                 <Sparkles className="h-3.5 w-3.5" />
                 AI Agent Event Management Platform
               </div>
@@ -129,7 +129,7 @@ export default function EvaluatorLogin() {
                   key={title}
                   className="flex items-start gap-3 rounded-xl border border-blue-400/12 bg-white/[0.02] p-3"
                 >
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" strokeWidth={1.8} />
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-purple-400" strokeWidth={1.8} />
                   <div>
                     <p className="text-xs font-semibold text-slate-100">{title}</p>
                     <p className="mt-0.5 text-[11px] text-slate-400">{desc}</p>
@@ -169,7 +169,7 @@ export default function EvaluatorLogin() {
                 <button
                   type="button"
                   onClick={fillDevCredentials}
-                  className="mt-2.5 text-[11px] font-semibold text-cyan-300 underline-offset-2 hover:underline"
+                  className="mt-2.5 text-[11px] font-semibold text-violet-300 underline-offset-2 hover:underline"
                 >
                   Autofill development credentials
                 </button>
@@ -230,7 +230,7 @@ export default function EvaluatorLogin() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 transition hover:text-cyan-300"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 transition hover:text-violet-300"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -258,10 +258,10 @@ export default function EvaluatorLogin() {
 
             {!isMockMode && (
               <div className="mt-6 flex items-start gap-2 rounded-lg border border-blue-400/18 bg-blue-500/8 p-3 text-[11px] text-slate-400">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-purple-400" />
                 <span>
                   Connected to FastAPI mode. Configure the official authentication endpoint in{" "}
-                  <code className="text-cyan-300">src/services/evaluatorService.js</code> before use.
+                  <code className="text-violet-300">src/services/evaluatorService.js</code> before use.
                 </span>
               </div>
             )}

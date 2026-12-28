@@ -201,9 +201,9 @@ function DemoVideoSubmissionCard({
         <div className="space-y-4">
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-xl border border-[#BFDBFE] bg-[#F8FAFF] px-4 py-3 text-xs leading-5 text-slate-700"
+            className="flex items-start gap-2.5 rounded-xl border border-[#DDD1FF] bg-[#F8FAFF] px-4 py-3 text-xs leading-5 text-slate-700"
           >
-            <LockKeyhole size={16} className="mt-0.5 shrink-0 text-[#2563EB]" aria-hidden="true" />
+            <LockKeyhole size={16} className="mt-0.5 shrink-0 text-[#7C4DFF]" aria-hidden="true" />
             <p>
               {demoVideoLockReason ||
                 'Your project submission is finalized and locked. The submitted video link can no longer be modified.'}
@@ -211,12 +211,12 @@ function DemoVideoSubmissionCard({
           </div>
 
           {safeSavedUrl ? (
-            <div className="flex flex-col gap-3 rounded-xl border border-[#DBEAFE] bg-[#F0FDFF] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-[#E5DCFF] bg-[#F5F2FF] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                   Submitted Google Drive Video URL
                 </p>
-                <p className="mt-1 select-all break-all font-mono text-xs text-[#101C36]">
+                <p className="mt-1 select-all break-all font-mono text-xs text-[#150A35]">
                   {safeSavedUrl}
                 </p>
               </div>
@@ -226,7 +226,7 @@ function DemoVideoSubmissionCard({
                     type="button"
                     onClick={handleRetryCopy}
                     disabled={submitting}
-                    className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#2563EB] bg-white px-4 text-xs font-semibold text-[#1D4ED8] transition hover:bg-[#EAF2FF] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#7C4DFF] bg-white px-4 text-xs font-semibold text-[#6838E8] transition hover:bg-[#F5F7FC] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -242,7 +242,7 @@ function DemoVideoSubmissionCard({
                   href={safeSavedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+                  className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#7C4DFF] px-4 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
                 >
                   Open Video <ExternalLink size={13} aria-hidden="true" />
                 </a>
@@ -292,7 +292,7 @@ function DemoVideoSubmissionCard({
       <div className="space-y-5">
         <DemoVideoGuidelines driveShareEmail={driveShareEmail} />
 
-        <div className="rounded-xl border border-[#A5F3FC] bg-gradient-to-br from-[#F0FDFF] to-white px-4 py-3">
+        <div className="rounded-xl border border-[#D6C2FF] bg-gradient-to-br from-[#F5F2FF] to-white px-4 py-3">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0E7490]">
             <ShieldCheck size={15} aria-hidden="true" />
             Access &amp; Permissions Notice
@@ -306,7 +306,7 @@ function DemoVideoSubmissionCard({
 
         <form onSubmit={handleSubmit} className="space-y-3" noValidate>
           <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="demo-video-url" className="block text-sm font-semibold text-[#101C36]">
+            <label htmlFor="demo-video-url" className="block text-sm font-semibold text-[#150A35]">
               Google Drive Demo Video URL{' '}
               <span className="text-rose-600" aria-hidden="true">
                 *
@@ -333,12 +333,12 @@ function DemoVideoSubmissionCard({
                 setConfirmation(null)
               }}
               placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
-              className="min-h-11 flex-1 rounded-xl border border-[#BFDBFE] bg-white px-3.5 py-2.5 text-sm text-[#101C36] placeholder:text-slate-400 transition focus:border-[#2563EB] focus:outline-none focus:ring-4 focus:ring-[#DBEAFE] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+              className="min-h-11 flex-1 rounded-xl border border-[#DDD1FF] bg-white px-3.5 py-2.5 text-sm text-[#150A35] placeholder:text-slate-400 transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
             />
             <button
               type="submit"
               disabled={!canSubmit}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-55"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C4DFF] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-55"
             >
               {submitting ? (
                 <>
@@ -389,10 +389,10 @@ function DemoVideoSubmissionCard({
         )}
 
         {safeSavedUrl && (
-          <div className="space-y-3 rounded-xl border border-[#DBEAFE] bg-[#F0FDFF] px-4 py-3.5 text-xs">
+          <div className="space-y-3 rounded-xl border border-[#E5DCFF] bg-[#F5F2FF] px-4 py-3.5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-semibold text-[#101C36]">
+                <p className="font-semibold text-[#150A35]">
                   Status: {copyStatusLabel}
                 </p>
                 <p className="mt-0.5 break-all text-slate-600">{safeSavedUrl}</p>
@@ -401,7 +401,7 @@ function DemoVideoSubmissionCard({
                 href={safeSavedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
               >
                 Open Video <ExternalLink size={13} aria-hidden="true" />
               </a>

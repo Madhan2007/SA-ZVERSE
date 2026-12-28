@@ -26,16 +26,16 @@ function OfficialResultsCard({ resultsState, loading = false }) {
       }
     >
       {loading ? (
-        <div className="flex items-center gap-3 rounded-xl border border-[#A5F3FC] bg-[#F0FDFF] px-4 py-6 text-sm text-[#164E63]">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#A5F3FC] border-t-[#2563EB]" />
+        <div className="flex items-center gap-3 rounded-xl border border-[#D6C2FF] bg-[#F5F2FF] px-4 py-6 text-sm text-[#2B1768]">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#D6C2FF] border-t-[#7C4DFF]" />
           Checking official results…
         </div>
       ) : !published || items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#BFDBFE] bg-gradient-to-br from-[#EAF2FF] to-[#F0FDFF] px-5 py-8 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#DBEAFE] bg-white text-[#2563EB] shadow-sm">
+        <div className="rounded-2xl border border-dashed border-[#DDD1FF] bg-gradient-to-br from-[#F5F7FC] to-[#F5F2FF] px-5 py-8 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E5DCFF] bg-white text-[#7C4DFF] shadow-sm">
             <Clock3 size={20} aria-hidden="true" />
           </span>
-          <p className="mt-3 text-sm font-semibold text-[#101C36]">
+          <p className="mt-3 text-sm font-semibold text-[#150A35]">
             Results have not yet been officially announced. Please wait for the organizers.
           </p>
         </div>
@@ -43,12 +43,12 @@ function OfficialResultsCard({ resultsState, loading = false }) {
         <div className="space-y-3">
           {publishedAt && (
             <p className="text-xs font-medium text-slate-600">
-              Published on <span className="font-semibold text-[#101C36]">{publishedAt}</span>
+              Published on <span className="font-semibold text-[#150A35]">{publishedAt}</span>
             </p>
           )}
-          <div className="overflow-x-auto rounded-xl border border-[#DBEAFE] bg-white">
-            <table className="min-w-full divide-y divide-[#DBEAFE] text-left text-sm">
-              <thead className="bg-[#EAF2FF]/70 text-xs font-semibold uppercase tracking-wide text-[#334155]">
+          <div className="overflow-x-auto rounded-xl border border-[#E5DCFF] bg-white">
+            <table className="min-w-full divide-y divide-[#E5DCFF] text-left text-sm">
+              <thead className="bg-[#F5F7FC]/70 text-xs font-semibold uppercase tracking-wide text-[#334155]">
                 <tr>
                   <th className="px-4 py-3">Rank</th>
                   <th className="px-4 py-3">Team</th>
@@ -63,13 +63,13 @@ function OfficialResultsCard({ resultsState, loading = false }) {
                 {items.map((row) => (
                   <tr
                     key={`${row.teamId || row.teamName}-${row.rank ?? 'unranked'}`}
-                    className="transition-colors hover:bg-[#F0FDFF]"
+                    className="transition-colors hover:bg-[#F5F2FF]"
                   >
-                    <td className="px-4 py-3 font-bold text-[#101C36]">
+                    <td className="px-4 py-3 font-bold text-[#150A35]">
                       {row.rank ? `#${row.rank}` : '—'}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#101C36]">{row.teamName || '—'}</p>
+                      <p className="font-semibold text-[#150A35]">{row.teamName || '—'}</p>
                       {row.teamId && (
                         <p className="font-mono text-[11px] text-slate-500">{row.teamId}</p>
                       )}
@@ -77,7 +77,7 @@ function OfficialResultsCard({ resultsState, loading = false }) {
                     <td className="px-4 py-3 text-slate-700">{row.college || '—'}</td>
                     <td className="px-4 py-3 text-slate-700">{row.projectTitle || '—'}</td>
                     <td className="px-4 py-3 text-slate-700">{row.domain || '—'}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-[#101C36]">
+                    <td className="px-4 py-3 text-right font-semibold text-[#150A35]">
                       {typeof row.totalScore === 'number' ? row.totalScore.toFixed(1) : '—'}
                     </td>
                     <td className="px-4 py-3">

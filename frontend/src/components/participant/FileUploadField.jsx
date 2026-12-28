@@ -20,7 +20,7 @@ function FileUploadField({
         {label}
         {optional && <span className="ml-2 text-xs font-medium text-slate-500">Optional</span>}
       </label>
-      <div className="mt-2 rounded-2xl border-2 border-dashed border-[#C4B5FD] bg-gradient-to-br from-[#F5F3FF] via-white to-[#E0F7FA]/70 p-4 transition duration-200 hover:border-[#06B6D4] hover:shadow-[0_8px_24px_rgba(6,182,212,0.1)]">
+      <div className="mt-2 rounded-2xl border-2 border-dashed border-[#C4B5FD] bg-gradient-to-br from-[#F5F3FF] via-white to-[#E0F7FA]/70 p-4 transition duration-200 hover:border-[#A577FF] hover:shadow-[0_8px_24px_rgba(6,182,212,0.1)]">
         <div className="mb-3 flex items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C3AED] shadow-sm ring-1 ring-[#DDD6FE]">
             <UploadCloud size={20} aria-hidden="true" />
@@ -49,7 +49,7 @@ function FileUploadField({
       {selectedFiles.length > 0 && (
         <ul className="mt-2 space-y-1">
           {selectedFiles.map((file) => (
-            <li key={`${file.name}-${file.lastModified}`} className="flex items-center gap-2 rounded-lg border border-[#A5F3FC] bg-[#F0FDFF] px-3 py-2 text-xs font-medium text-[#164E63]">
+            <li key={`${file.name}-${file.lastModified}`} className="flex items-center gap-2 rounded-lg border border-[#D6C2FF] bg-[#F5F2FF] px-3 py-2 text-xs font-medium text-[#2B1768]">
               <FileCheck2 size={14} className="shrink-0 text-[#0891B2]" aria-hidden="true" />
               <span className="truncate">{file.name}</span>
             </li>

@@ -109,14 +109,14 @@ function AdminEvaluatorPanel({
       icon={UserRoundCog}
     >
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="rounded-xl border border-[#DBEAFE] bg-gradient-to-br from-[#EAF2FF] to-white p-4">
+        <div className="rounded-xl border border-[#E5DCFF] bg-gradient-to-br from-[#F5F7FC] to-white p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
             Evaluator account
           </p>
           {account ? (
             <div className="mt-4 space-y-3">
               <div>
-                <p className="text-lg font-bold text-[#101C36]">{account.name || 'Name not provided'}</p>
+                <p className="text-lg font-bold text-[#150A35]">{account.name || 'Name not provided'}</p>
                 <p className="mt-1 break-all text-sm text-slate-600">{account.email || 'Email not provided'}</p>
               </div>
               <AdminStatusBadge status={account.status} />
@@ -126,7 +126,7 @@ function AdminEvaluatorPanel({
               Evaluator account details have not been supplied by the admin service.
             </p>
           )}
-          <div className="mt-5 border-t border-[#DBEAFE] pt-4">
+          <div className="mt-5 border-t border-[#E5DCFF] pt-4">
             <p className="text-xs font-medium text-slate-500">Access management permission</p>
             <p className="mt-1 text-sm font-semibold text-slate-800">
               {permissionText(permissions?.canManageEvaluatorAccess)}
@@ -144,13 +144,13 @@ function AdminEvaluatorPanel({
                   ? 'Enable or disable this evaluator account.'
                   : 'Evaluator access changes require an authorized evaluator record.'
               }
-              className="mt-3 min-h-10 rounded-xl border border-[#BFDBFE] bg-white px-3.5 text-sm font-semibold text-[#101C36] transition hover:border-[#2563EB] hover:bg-[#EFF6FF] disabled:cursor-not-allowed disabled:text-[#64748B] disabled:opacity-70"
+              className="mt-3 min-h-10 rounded-xl border border-[#DDD1FF] bg-white px-3.5 text-sm font-semibold text-[#150A35] transition hover:border-[#7C4DFF] hover:bg-[#EFF6FF] disabled:cursor-not-allowed disabled:text-[#64748B] disabled:opacity-70"
             >
               Manage evaluator access
             </button>
             {showAccessConfirm && canManageAccess && (
               <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-slate-800">
-                <p className="font-semibold text-[#101C36]">
+                <p className="font-semibold text-[#150A35]">
                   {isAccountActive
                     ? 'Disable evaluator access?'
                     : 'Re-enable evaluator access?'}
@@ -168,7 +168,7 @@ function AdminEvaluatorPanel({
                     className={`min-h-8 rounded-lg px-3 font-semibold text-white transition disabled:opacity-60 ${
                       isAccountActive
                         ? 'bg-rose-600 hover:bg-rose-700'
-                        : 'bg-[#2563EB] hover:bg-[#1D4ED8]'
+                        : 'bg-[#7C4DFF] hover:bg-[#6838E8]'
                     }`}
                   >
                     {accessBusy
@@ -181,7 +181,7 @@ function AdminEvaluatorPanel({
                     type="button"
                     disabled={accessBusy}
                     onClick={() => setShowAccessConfirm(false)}
-                    className="min-h-8 rounded-lg border border-[#BFDBFE] bg-white px-3 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                    className="min-h-8 rounded-lg border border-[#DDD1FF] bg-white px-3 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
                   >
                     Cancel
                   </button>
@@ -202,7 +202,7 @@ function AdminEvaluatorPanel({
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-[#101C36]">Evaluation progress</h3>
+          <h3 className="text-sm font-bold text-[#150A35]">Evaluation progress</h3>
           <p className="mt-1 text-xs leading-5 text-slate-500">
             Progress values are displayed only when returned by the admin service.
           </p>
@@ -210,17 +210,17 @@ function AdminEvaluatorPanel({
             <ProgressCard label="Level 1" progress={evaluator?.level1Progress} />
             <ProgressCard label="Level 2" progress={evaluator?.level2Progress} />
           </div>
-          <p className="mt-4 rounded-lg border border-[#A5F3FC] bg-[#F0FDFF] px-3 py-2.5 text-xs leading-5 text-[#164E63]">
+          <p className="mt-4 rounded-lg border border-[#D6C2FF] bg-[#F5F2FF] px-3 py-2.5 text-xs leading-5 text-[#2B1768]">
             The same evaluator is responsible for both Level 1 and Level 2. Access changes update
             account status only and preserve all assignments and evaluations.
           </p>
         </div>
       </div>
 
-      <div className="mt-6 border-t border-[#DBEAFE] pt-5">
+      <div className="mt-6 border-t border-[#E5DCFF] pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#101C36]">
+            <h3 className="text-sm font-bold text-[#150A35]">
               Evaluation correction requests ({correctionRequests.length})
             </h3>
             <p className="mt-0.5 text-xs text-slate-500">
@@ -241,7 +241,7 @@ function AdminEvaluatorPanel({
         )}
 
         {correctionRequests.length === 0 ? (
-          <p className="mt-3 rounded-xl border border-[#DBEAFE] bg-[#F8FAFC] px-3.5 py-3 text-xs text-slate-500">
+          <p className="mt-3 rounded-xl border border-[#E5DCFF] bg-[#F8FAFC] px-3.5 py-3 text-xs text-slate-500">
             No pending evaluation correction requests.
           </p>
         ) : (
@@ -253,7 +253,7 @@ function AdminEvaluatorPanel({
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-[#101C36]">
+                    <p className="text-sm font-bold text-[#150A35]">
                       {req.teamName}
                       {req.domain ? ` · ${req.domain}` : ''}
                     </p>
@@ -277,7 +277,7 @@ function AdminEvaluatorPanel({
                       }))
                     }
                     placeholder="Optional admin decision note..."
-                    className="min-h-9 flex-1 rounded-lg border border-[#BFDBFE] bg-white px-3 text-xs text-slate-800"
+                    className="min-h-9 flex-1 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs text-slate-800"
                     disabled={busyTeamId === req.teamId}
                   />
                   <div className="flex flex-wrap gap-2">
@@ -285,7 +285,7 @@ function AdminEvaluatorPanel({
                       type="button"
                       disabled={busyTeamId === req.teamId}
                       onClick={() => handleDecision(req.teamId, true)}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white transition hover:bg-[#1D4ED8] disabled:opacity-60"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 text-xs font-semibold text-white transition hover:bg-[#6838E8] disabled:opacity-60"
                     >
                       <Check size={14} aria-hidden="true" />
                       {busyTeamId === req.teamId ? 'Updating...' : 'Approve & Reopen'}
@@ -294,7 +294,7 @@ function AdminEvaluatorPanel({
                       type="button"
                       disabled={busyTeamId === req.teamId}
                       onClick={() => handleDecision(req.teamId, false)}
-                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#BFDBFE] bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
                     >
                       <X size={14} aria-hidden="true" />
                       Reject Request
@@ -312,12 +312,12 @@ function AdminEvaluatorPanel({
 
 function ProgressCard({ label, progress }) {
   return (
-    <div className="rounded-xl border border-[#DBEAFE] bg-gradient-to-br from-white to-[#F0FDFF] p-4 shadow-sm">
+    <div className="rounded-xl border border-[#E5DCFF] bg-gradient-to-br from-white to-[#F5F2FF] p-4 shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-[#101C36]">{label}</p>
+        <p className="text-sm font-semibold text-[#150A35]">{label}</p>
         {progress?.status && <AdminStatusBadge status={progress.status} />}
       </div>
-      <p className="mt-3 text-xl font-bold text-[#101C36]">{progressText(progress)}</p>
+      <p className="mt-3 text-xl font-bold text-[#150A35]">{progressText(progress)}</p>
       {progress?.pending !== null && progress?.pending !== undefined && (
         <p className="mt-1 text-xs text-[#92400E]">{progress.pending} pending</p>
       )}

@@ -303,7 +303,7 @@ function ProjectDetailsPage() {
       {reviewing ? (
         <div className="space-y-5">
           {teamId && (
-            <div className="flex items-start gap-3 rounded-2xl border border-[#A5F3FC] bg-gradient-to-r from-[#F0FDFF] to-white p-4 text-[#164E63] shadow-sm" role="status">
+            <div className="flex items-start gap-3 rounded-2xl border border-[#D6C2FF] bg-gradient-to-r from-[#F5F2FF] to-white p-4 text-[#2B1768] shadow-sm" role="status">
               <CheckCircle2 size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <p className="font-semibold">Registration submitted successfully.</p>
@@ -323,7 +323,7 @@ function ProjectDetailsPage() {
             <div
               className={`flex items-start gap-3 rounded-xl border p-4 ${
                 registrationConfigured && domains.length > 0
-                  ? 'border-[#A5F3FC] bg-[#F0FDFF] text-[#164E63]'
+                  ? 'border-[#D6C2FF] bg-[#F5F2FF] text-[#2B1768]'
                   : 'border-amber-200 bg-amber-50 text-amber-950'
               }`}
               role="status"
@@ -386,7 +386,7 @@ function ProjectDetailsPage() {
                   type="button"
                   onClick={handleSubmission}
                   disabled={!canSubmit || isSubmitting}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF] disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-slate-300 disabled:bg-none disabled:text-slate-600 disabled:shadow-none"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF] disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-slate-300 disabled:bg-none disabled:text-slate-600 disabled:shadow-none"
                 >
                   {isSubmitting ? (
                     <>
@@ -619,13 +619,13 @@ function ProjectDetailsPage() {
 
           <section
             aria-labelledby="demo-video-section-heading"
-            className="space-y-4 rounded-2xl border border-[#BFDBFE] bg-gradient-to-br from-white to-[#F0F7FF]/60 p-5 shadow-sm sm:p-6"
+            className="space-y-4 rounded-2xl border border-[#DDD1FF] bg-gradient-to-br from-white to-[#F0F7FF]/60 p-5 shadow-sm sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2
                   id="demo-video-section-heading"
-                  className="text-base font-bold text-[#101C36]"
+                  className="text-base font-bold text-[#150A35]"
                 >
                   Demo Video <span className="text-rose-600" aria-hidden="true">*</span> — MANDATORY
                 </h2>
@@ -639,11 +639,11 @@ function ProjectDetailsPage() {
 
             <DemoVideoGuidelines />
 
-            <div className="rounded-2xl border border-[#BFDBFE] bg-white p-4 sm:p-5">
+            <div className="rounded-2xl border border-[#DDD1FF] bg-white p-4 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <label
                   htmlFor="demoVideoUrl"
-                  className="block text-sm font-semibold text-[#101C36]"
+                  className="block text-sm font-semibold text-[#150A35]"
                 >
                   Google Drive Demo Video URL{' '}
                   <span className="text-rose-600" aria-hidden="true">
@@ -696,13 +696,13 @@ function ProjectDetailsPage() {
                 type="button"
                 onClick={handleSaveDraft}
                 disabled={draftSaving || isSubmitting}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#BFDBFE] bg-white px-4 py-2.5 text-sm font-semibold text-[#1E3A8A] transition hover:bg-[#EAF2FF] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#DDD1FF] bg-white px-4 py-2.5 text-sm font-semibold text-[#1E3A8A] transition hover:bg-[#F5F7FC] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {draftSaving ? 'Saving draft…' : 'Save draft'}
               </button>
               <button
                 type="submit"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF]"
               >
                 Review registration
                 <ArrowRight size={16} aria-hidden="true" />
@@ -721,7 +721,7 @@ function ProjectDetailsPage() {
               {draftFeedback.message}
             </p>
           )}
-          <p className="rounded-xl border border-[#E0F7FA] bg-[#F0FDFF] px-4 py-3 text-xs leading-5 text-slate-600">
+          <p className="rounded-xl border border-[#E0F7FA] bg-[#F5F2FF] px-4 py-3 text-xs leading-5 text-slate-600">
             Saving a draft stores your form in your account without submitting registration
             (requires forward migration <code>026_participant_registration_drafts.sql</code>).
           </p>

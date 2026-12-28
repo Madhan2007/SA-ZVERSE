@@ -308,7 +308,7 @@ export default function ProjectPreview({ project }) {
               className={cn(
                 "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition sm:px-3",
                 activeTab === id
-                  ? "bg-blue-600/25 text-cyan-200 ring-1 ring-cyan-400/25"
+                  ? "bg-blue-600/25 text-violet-200 ring-1 ring-purple-400/25"
                   : "text-slate-400 hover:text-slate-100"
               )}
             >
@@ -361,7 +361,7 @@ export default function ProjectPreview({ project }) {
             </div>
             <div className="relative min-h-[240px] overflow-hidden rounded-xl border border-blue-400/15 bg-[#081226]">
               {imageStatus === "loading" && (
-                <div className="absolute inset-0 flex items-center justify-center gap-2 text-xs text-cyan-300">
+                <div className="absolute inset-0 flex items-center justify-center gap-2 text-xs text-violet-300">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Loading architecture diagram...
                 </div>
@@ -434,7 +434,7 @@ export default function ProjectPreview({ project }) {
               </button>
             </div>
             {pdfStatus === "loading" && (
-              <div className="flex min-h-[340px] flex-col items-center justify-center gap-2 rounded-xl border border-blue-400/15 bg-[#081226] text-xs text-cyan-300">
+              <div className="flex min-h-[340px] flex-col items-center justify-center gap-2 rounded-xl border border-blue-400/15 bg-[#081226] text-xs text-violet-300">
                 <Loader2 className="h-5 w-5 animate-spin" />
                 Requesting authorized document...
               </div>
@@ -493,7 +493,7 @@ export default function ProjectPreview({ project }) {
               )}
             </div>
             {pptStatus === "loading" && (
-              <div className="flex min-h-[340px] flex-col items-center justify-center gap-2 rounded-xl border border-blue-400/15 bg-[#081226] text-xs text-cyan-300">
+              <div className="flex min-h-[340px] flex-col items-center justify-center gap-2 rounded-xl border border-blue-400/15 bg-[#081226] text-xs text-violet-300">
                 <Loader2 className="h-5 w-5 animate-spin" />
                 Requesting authorized presentation...
               </div>
@@ -547,7 +547,7 @@ export default function ProjectPreview({ project }) {
                   </p>
                   {externalDemoUrl && (
                     <p
-                      className="mt-1 truncate font-mono text-[11px] text-cyan-300/90"
+                      className="mt-1 truncate font-mono text-[11px] text-violet-300/90"
                       title={externalDemoUrl}
                     >
                       {safeWebUrl(project?.demoVideoUrl) || externalDemoUrl}
@@ -589,7 +589,7 @@ export default function ProjectPreview({ project }) {
 
               <div className="relative overflow-hidden rounded-xl border border-blue-400/15 bg-black">
                 {videoStatus === "loading" && (
-                  <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-[#050a16]/85 text-xs text-cyan-300">
+                  <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-[#050a16]/85 text-xs text-violet-300">
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Preparing authorized video preview...
                   </div>

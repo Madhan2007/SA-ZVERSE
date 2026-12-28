@@ -74,7 +74,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
   return (
     <div className="space-y-4">
       <div>
-        <h4 className="text-sm font-bold text-[#101C36]">
+        <h4 className="text-sm font-bold text-[#150A35]">
           {project.projectTitle || 'Project title not provided'}
         </h4>
         <p className="mt-1 text-xs font-semibold text-[#0891B2]">
@@ -89,7 +89,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
           <dt className="text-xs font-medium text-slate-500">GitHub repository</dt>
           <dd className="mt-1 break-all text-sm text-slate-800">
             {repositoryUrl ? (
-              <a href={repositoryUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#2563EB] hover:underline">
+              <a href={repositoryUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#7C4DFF] hover:underline">
                 {project.githubUrl}
               </a>
             ) : (
@@ -99,15 +99,15 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
         </div>
         <div className="min-w-0 sm:col-span-2">
           <dt className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-            <Video size={14} className="text-[#06B6D4]" aria-hidden="true" />
+            <Video size={14} className="text-[#A577FF]" aria-hidden="true" />
             <span>Demo video (Google Drive)</span>
             <AdminStatusBadge status={demoVideoStatus} />
           </dt>
-          <dd className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DBEAFE] bg-white px-3.5 py-2.5 text-xs">
+          <dd className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5DCFF] bg-white px-3.5 py-2.5 text-xs">
             <div className="min-w-0 flex-1">
               {copiedFileId ? (
                 <>
-                  <p className="font-mono text-[11px] font-medium text-[#101C36]">
+                  <p className="font-mono text-[11px] font-medium text-[#150A35]">
                     Organizer Copy File ID: {copiedFileId}
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-500">
@@ -120,7 +120,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
                     href={demoVideoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block break-all font-medium text-[#2563EB] hover:underline"
+                    className="block break-all font-medium text-[#7C4DFF] hover:underline"
                   >
                     {safeWebUrl(project.sourceVideoUrl || project.demoVideoUrl) || demoVideoUrl}
                   </a>
@@ -136,7 +136,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
               <button
                 type="button"
                 onClick={() => onPlayAuthorizedVideo?.({ fileId: copiedFileId, teamId, title: project.projectTitle || 'Demo Video' })}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
               >
                 <PlayCircle size={13} aria-hidden="true" />
                 Play Video
@@ -146,7 +146,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
                 href={demoVideoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
               >
                 Open Video <ExternalLink size={13} aria-hidden="true" />
               </a>
@@ -163,7 +163,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
             {files.map((file, index) => (
               <li
                 key={`${file.name}-${index}`}
-                className="max-w-full truncate rounded-lg bg-[#F0FDFF] px-3 py-2 text-xs text-slate-700 ring-1 ring-[#A5F3FC]"
+                className="max-w-full truncate rounded-lg bg-[#F5F2FF] px-3 py-2 text-xs text-slate-700 ring-1 ring-[#D6C2FF]"
               >
                 {file.name}
               </li>
@@ -199,9 +199,9 @@ function TeamDetails({ team, onPlayAuthorizedVideo }) {
               {team.members.map((member, index) => (
                 <li
                   key={`${member.email || member.name || 'member'}-${index}`}
-                  className="rounded-lg border border-[#DBEAFE] bg-white px-3 py-2"
+                  className="rounded-lg border border-[#E5DCFF] bg-white px-3 py-2"
                 >
-                  <p className="text-sm font-semibold text-[#101C36]">
+                  <p className="text-sm font-semibold text-[#150A35]">
                     {member.name || `Member ${index + 1}`}
                   </p>
                   <p className="mt-0.5 break-all text-xs text-slate-500">
@@ -213,7 +213,7 @@ function TeamDetails({ team, onPlayAuthorizedVideo }) {
           </div>
         )}
       </div>
-      <div className="border-t border-[#DBEAFE] pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+      <div className="border-t border-[#E5DCFF] pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
           Project information
         </h3>
@@ -344,8 +344,8 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
 
   if (teams === null) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#BFDBFE] bg-gradient-to-br from-[#EAF2FF] to-[#F0FDFF] px-5 py-8 text-center">
-        <p className="text-sm font-semibold text-[#101C36]">
+      <div className="rounded-2xl border border-dashed border-[#DDD1FF] bg-gradient-to-br from-[#F5F7FC] to-[#F5F2FF] px-5 py-8 text-center">
+        <p className="text-sm font-semibold text-[#150A35]">
           {loadState === 'loading' ? 'Loading participant records…' : 'Participant records unavailable'}
         </p>
         <p className="mt-1 text-xs leading-5 text-slate-500">
@@ -372,7 +372,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search teams, leaders, projects…"
-            className="min-h-11 w-full rounded-xl border border-[#BFDBFE] bg-white pl-9 pr-3 text-sm text-[#101C36] placeholder:text-slate-400 transition focus:border-[#2563EB] focus:outline-none focus:ring-4 focus:ring-[#DBEAFE]"
+            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white pl-9 pr-3 text-sm text-[#150A35] placeholder:text-slate-400 transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF]"
           />
         </label>
         <label className="flex items-center gap-2">
@@ -380,7 +380,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
           <select
             value={registrationFilter}
             onChange={(event) => setRegistrationFilter(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[#BFDBFE] bg-white px-3 text-sm text-[#334155] transition focus:border-[#2563EB] focus:outline-none focus:ring-4 focus:ring-[#DBEAFE] md:w-48"
+            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white px-3 text-sm text-[#334155] transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] md:w-48"
           >
             <option value="">All registration statuses</option>
             {registrationStatuses.map((status) => (
@@ -393,7 +393,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
           <select
             value={submissionFilter}
             onChange={(event) => setSubmissionFilter(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[#BFDBFE] bg-white px-3 text-sm text-[#334155] transition focus:border-[#2563EB] focus:outline-none focus:ring-4 focus:ring-[#DBEAFE] md:w-48"
+            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white px-3 text-sm text-[#334155] transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] md:w-48"
           >
             <option value="">All project statuses</option>
             {submissionStatuses.map((status) => (
@@ -403,10 +403,10 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
         </label>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#DBEAFE] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#E5DCFF] bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="min-w-[900px] w-full border-collapse text-left text-sm">
-            <thead className="bg-[#101C36] text-xs font-semibold uppercase tracking-wide text-[#EAF2FF]">
+            <thead className="bg-[#150A35] text-xs font-semibold uppercase tracking-wide text-[#F5F7FC]">
               <tr>
                 <th scope="col" className="px-4 py-3">Team</th>
                 <th scope="col" className="px-4 py-3">Team leader</th>
@@ -417,7 +417,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
                 <th scope="col" className="px-4 py-3"><span className="sr-only">Details</span></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EAF2FF] bg-white">
+            <tbody className="divide-y divide-[#F5F7FC] bg-white">
               {filteredTeams.map((team, index) => {
                 const rowId = team.teamId || `record-${index}`
                 const expanded = expandedTeam === rowId
@@ -435,7 +435,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
           </table>
         </div>
         {filteredTeams.length === 0 && (
-          <p className="bg-gradient-to-br from-white to-[#EAF2FF] px-4 py-8 text-center text-sm text-slate-600">
+          <p className="bg-gradient-to-br from-white to-[#F5F7FC] px-4 py-8 text-center text-sm text-slate-600">
             {registeredTeams.length === 0
               ? 'The service returned no registered teams.'
               : 'No teams match these search and filter values.'}
@@ -451,12 +451,12 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
           role="dialog"
           aria-modal="true"
           aria-label={`Authorized video player: ${videoModal.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#101C36]/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#150A35]/75 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-3xl rounded-2xl border border-[#DBEAFE] bg-white p-5 shadow-2xl">
+          <div className="w-full max-w-3xl rounded-2xl border border-[#E5DCFF] bg-white p-5 shadow-2xl">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="truncate text-base font-bold text-[#101C36]">
+                <h3 className="truncate text-base font-bold text-[#150A35]">
                   {videoModal.title}
                 </h3>
                 <p className="truncate font-mono text-xs text-slate-500">
@@ -475,7 +475,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
             {videoLoading && (
               <div
                 role="status"
-                className="flex flex-col items-center justify-center gap-3 rounded-xl bg-[#EAF2FF] px-6 py-14 text-sm text-[#1D4ED8]"
+                className="flex flex-col items-center justify-center gap-3 rounded-xl bg-[#F5F7FC] px-6 py-14 text-sm text-[#6838E8]"
               >
                 <div className="flex items-center gap-2 font-medium">
                   <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />
@@ -489,9 +489,9 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
                   </span>
                 </div>
                 {videoProgress.totalBytes > 0 && (
-                  <div className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-[#BFDBFE]">
+                  <div className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-[#DDD1FF]">
                     <div
-                      className="h-full rounded-full bg-[#2563EB] transition-all duration-150"
+                      className="h-full rounded-full bg-[#7C4DFF] transition-all duration-150"
                       style={{
                         width: `${Math.min(100, Math.round((videoProgress.loadedBytes / videoProgress.totalBytes) * 100))}%`,
                       }}
@@ -539,18 +539,18 @@ function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
 
   return (
     <>
-      <tr className="align-top transition-colors hover:bg-[#F0FDFF]">
+      <tr className="align-top transition-colors hover:bg-[#F5F2FF]">
         <td className="px-4 py-4">
-          <p className="font-semibold text-[#101C36]">{team.teamName || 'Team name not provided'}</p>
+          <p className="font-semibold text-[#150A35]">{team.teamName || 'Team name not provided'}</p>
           <p className="mt-1 text-xs text-slate-500">{team.teamId || 'Team ID not provided'}</p>
           {team.collegeName && <p className="mt-1 text-xs text-slate-500">{team.collegeName}</p>}
         </td>
         <td className="px-4 py-4">
-          <p className="font-medium text-[#101C36]">{team.leaderName || 'Not provided'}</p>
+          <p className="font-medium text-[#150A35]">{team.leaderName || 'Not provided'}</p>
           {team.leaderEmail && <p className="mt-1 text-xs text-slate-500">{team.leaderEmail}</p>}
         </td>
         <td className="px-4 py-4">
-          <p className="font-medium text-[#101C36]">{team.project?.projectTitle || 'Not provided'}</p>
+          <p className="font-medium text-[#150A35]">{team.project?.projectTitle || 'Not provided'}</p>
           <p className="mt-1 text-xs text-slate-500">{team.project?.domain || 'Domain not provided'}</p>
         </td>
         <td className="px-4 py-4"><AdminStatusBadge status={team.registrationStatus} /></td>
@@ -568,7 +568,7 @@ function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
                     title: team.project?.projectTitle || team.teamName || 'Demo Video',
                   })
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#7C4DFF] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
               >
                 <PlayCircle size={12} aria-hidden="true" />
                 Play Video
@@ -578,7 +578,7 @@ function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
                 href={demoVideoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#7C4DFF] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
               >
                 Open Video <ExternalLink size={12} aria-hidden="true" />
               </a>
@@ -590,7 +590,7 @@ function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
             type="button"
             onClick={onToggle}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold text-[#2563EB] transition hover:bg-[#DBEAFE]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold text-[#7C4DFF] transition hover:bg-[#E5DCFF]"
           >
             {expanded ? 'Hide details' : 'View details'}
             {expanded ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
@@ -599,7 +599,7 @@ function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
       </tr>
       {expanded && (
         <tr>
-          <td colSpan={7} className="bg-[#EAF2FF] px-4 py-5">
+          <td colSpan={7} className="bg-[#F5F7FC] px-4 py-5">
             <TeamDetails team={team} onPlayAuthorizedVideo={onPlayAuthorizedVideo} />
           </td>
         </tr>

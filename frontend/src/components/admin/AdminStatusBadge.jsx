@@ -13,11 +13,11 @@ function AdminStatusBadge({ status }) {
     approved: 'border-[#99F6E4] bg-[#CCFBF1] text-[#0F766E]',
     published: 'border-[#99F6E4] bg-[#CCFBF1] text-[#0F766E]',
     registration_open: 'border-[#99F6E4] bg-[#CCFBF1] text-[#0F766E]',
-    in_progress: 'border-[#BFDBFE] bg-[#DBEAFE] text-[#1D4ED8]',
-    under_review: 'border-[#BFDBFE] bg-[#DBEAFE] text-[#1D4ED8]',
+    in_progress: 'border-[#DDD1FF] bg-[#E5DCFF] text-[#6838E8]',
+    under_review: 'border-[#DDD1FF] bg-[#E5DCFF] text-[#6838E8]',
     pending: 'border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]',
     not_submitted: 'border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]',
-    draft: 'border-[#DBEAFE] bg-[#EAF2FF] text-[#334155]',
+    draft: 'border-[#E5DCFF] bg-[#F5F7FC] text-[#334155]',
     rejected: 'border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]',
     registration_closed: 'border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]',
   }
@@ -28,7 +28,7 @@ function AdminStatusBadge({ status }) {
   return (
     <span
       className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold ${
-        styles[normalized] || 'border-[#DBEAFE] bg-[#EAF2FF] text-[#334155]'
+        styles[normalized] || 'border-[#E5DCFF] bg-[#F5F7FC] text-[#334155]'
       }`}
     >
       {label}

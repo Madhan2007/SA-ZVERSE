@@ -35,12 +35,12 @@ export default function EvaluatorSidebar({ open, onClose, stageStatus }) {
       {/* Branding */}
       <div className="flex items-center justify-between gap-3 border-b border-blue-400/12 px-5 py-5">
         <div className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/35 bg-gradient-to-br from-blue-600/35 to-cyan-500/15 text-cyan-300 shadow-[0_0_20px_-6px_rgba(34,211,238,0.55)]">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-purple-400/35 bg-gradient-to-br from-blue-600/35 to-violet-500/15 text-violet-300 shadow-[0_0_20px_-6px_rgba(34,211,238,0.55)]">
             <ShieldCheck className="h-5 w-5" strokeWidth={1.8} />
           </div>
           <div className="min-w-0">
             <div className="font-display text-sm font-bold tracking-wide text-white">
-              SA-ZVERSE<span className="text-cyan-400">-AI</span>
+              SA-ZVERSE<span className="text-purple-400">-AI</span>
             </div>
             <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
               Evaluator Portal
@@ -73,7 +73,7 @@ export default function EvaluatorSidebar({ open, onClose, stageStatus }) {
                 cn(
                   "group relative flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-all",
                   isActive
-                    ? "bg-gradient-to-r from-blue-600/25 to-cyan-500/8 text-white ring-1 ring-cyan-400/25"
+                    ? "bg-gradient-to-r from-blue-600/25 to-violet-500/8 text-white ring-1 ring-purple-400/25"
                     : "text-slate-400 hover:bg-blue-500/8 hover:text-slate-100",
                   locked && "opacity-75"
                 )
@@ -82,7 +82,7 @@ export default function EvaluatorSidebar({ open, onClose, stageStatus }) {
               {({ isActive }) => (
                 <>
                   {isActive && (
-                    <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
+                    <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
                   )}
                   <span className="flex items-center gap-3">
                     <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -116,8 +116,8 @@ export default function EvaluatorSidebar({ open, onClose, stageStatus }) {
           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
             Active Stage
           </p>
-          <p className="mt-1 flex items-center gap-2 text-xs font-semibold text-cyan-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+          <p className="mt-1 flex items-center gap-2 text-xs font-semibold text-violet-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
             {stageStatus?.currentStageLabel || "Level 1 · Technical Evaluation"}
           </p>
           {stageStatus && !stageStatus.level2Unlocked && (
@@ -130,7 +130,7 @@ export default function EvaluatorSidebar({ open, onClose, stageStatus }) {
           )}
         </div>
         <div className="mt-3 flex items-center gap-2.5 px-1">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-cyan-400/25 bg-blue-600/20 text-[11px] font-semibold text-cyan-200">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-purple-400/25 bg-blue-600/20 text-[11px] font-semibold text-violet-200">
             {evaluator?.initials || "EV"}
           </div>
           <div className="min-w-0">

@@ -143,19 +143,19 @@ function DriveFolderSubmissionCard({
       <div className="space-y-5">
         {/* Bilingual English + Telugu Instructions */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[#DBEAFE] bg-gradient-to-br from-[#EAF2FF] to-white p-4">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#1D4ED8]">
+          <div className="rounded-2xl border border-[#E5DCFF] bg-gradient-to-br from-[#F5F7FC] to-white p-4">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#6838E8]">
               <Info size={15} aria-hidden="true" />
               Folder Naming Format · ఫోల్డర్ పేరు నియమం
             </div>
             <p className="mt-2 text-sm text-slate-700">
               Name your Google Drive folder strictly using:
             </p>
-            <p className="mt-1.5 rounded-lg border border-[#BFDBFE] bg-white px-3 py-2 font-mono text-xs font-bold text-[#101C36]">
+            <p className="mt-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 py-2 font-mono text-xs font-bold text-[#150A35]">
               TeamName_LeaderName_Department
             </p>
             <p className="mt-2 text-xs text-slate-600">
-              Example: <code className="font-semibold text-[#1D4ED8]">TeamAlpha_Sruthi_CSE-AIML</code>
+              Example: <code className="font-semibold text-[#6838E8]">TeamAlpha_Sruthi_CSE-AIML</code>
               {team?.teamName ? (
                 <>
                   {' '}
@@ -164,14 +164,14 @@ function DriveFolderSubmissionCard({
                 </>
               ) : null}
             </p>
-            <p className="mt-2.5 border-t border-[#DBEAFE] pt-2.5 text-xs leading-5 text-slate-600">
-              <strong className="text-[#101C36]">తెలుగు సూచన:</strong> మీ Google Drive ఫోల్డర్ పేరును{' '}
+            <p className="mt-2.5 border-t border-[#E5DCFF] pt-2.5 text-xs leading-5 text-slate-600">
+              <strong className="text-[#150A35]">తెలుగు సూచన:</strong> మీ Google Drive ఫోల్డర్ పేరును{' '}
               <code>TeamName_LeaderName_Department</code> ఫార్మాట్‌లో ఉంచండి (ఉదా:{' '}
               <code>TeamAlpha_Sruthi_CSE-AIML</code>).
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#A5F3FC] bg-gradient-to-br from-[#F0FDFF] to-white p-4">
+          <div className="rounded-2xl border border-[#D6C2FF] bg-gradient-to-br from-[#F5F2FF] to-white p-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0E7490]">
               <ShieldCheck size={15} aria-hidden="true" />
               Sharing Permissions · షేరింగ్ అనుమతులు
@@ -182,7 +182,7 @@ function DriveFolderSubmissionCard({
               {driveShareEmail ? (
                 <>
                   :{' '}
-                  <code className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-[#0E7490] ring-1 ring-[#A5F3FC]">
+                  <code className="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-[#0E7490] ring-1 ring-[#D6C2FF]">
                     {driveShareEmail}
                   </code>
                 </>
@@ -192,7 +192,7 @@ function DriveFolderSubmissionCard({
               . Do not expose private credentials.
             </p>
             <p className="mt-2.5 border-t border-[#CFFAFE] pt-2.5 text-xs leading-5 text-slate-600">
-              <strong className="text-[#101C36]">తెలుగు సూచన:</strong> ఫోల్డర్‌ను{' '}
+              <strong className="text-[#150A35]">తెలుగు సూచన:</strong> ఫోల్డర్‌ను{' '}
               <strong>Restricted access</strong> లో ఉంచి, అధికారిక మూల్యాంకన Google ఖాతాకు{' '}
               <strong>Viewer</strong> అనుమతి ఇవ్వండి. అవసరమైతే తప్ప పబ్లిక్ చేయవద్దు.
             </p>
@@ -200,8 +200,8 @@ function DriveFolderSubmissionCard({
         </div>
 
         {/* Required Folder Contents Checklist */}
-        <div className="rounded-2xl border border-[#DBEAFE] bg-white p-4">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#101C36]">
+        <div className="rounded-2xl border border-[#E5DCFF] bg-white p-4">
+          <p className="text-xs font-bold uppercase tracking-wide text-[#150A35]">
             Required Folder Contents · ఫోల్డర్‌లో ఉండాల్సిన ఫైల్స్
           </p>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -213,7 +213,7 @@ function DriveFolderSubmissionCard({
                   className={`flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs ${
                     present === true
                       ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950'
-                      : 'border-[#DBEAFE] bg-[#F8FAFF] text-slate-700'
+                      : 'border-[#E5DCFF] bg-[#F8FAFF] text-slate-700'
                   }`}
                 >
                   <CheckCircle2
@@ -224,16 +224,16 @@ function DriveFolderSubmissionCard({
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-semibold text-[#101C36]">{item.en}</p>
+                    <p className="font-semibold text-[#150A35]">{item.en}</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">{item.te}</p>
                   </div>
                 </div>
               )
             })}
-            <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-[#BFDBFE] bg-[#F8FAFF] px-3 py-2.5 text-xs text-slate-600">
-              <FolderCheck size={15} className="mt-0.5 shrink-0 text-[#06B6D4]" aria-hidden="true" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-[#DDD1FF] bg-[#F8FAFF] px-3 py-2.5 text-xs text-slate-600">
+              <FolderCheck size={15} className="mt-0.5 shrink-0 text-[#A577FF]" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#101C36]">
+                <p className="font-semibold text-[#150A35]">
                   Supporting Files <span className="font-normal text-slate-500">(optional)</span>
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-500">
@@ -249,7 +249,7 @@ function DriveFolderSubmissionCard({
 
         {/* Submission Form */}
         <form onSubmit={handleSubmit} className="space-y-3" noValidate>
-          <label htmlFor="drive-folder-url" className="block text-sm font-semibold text-[#101C36]">
+          <label htmlFor="drive-folder-url" className="block text-sm font-semibold text-[#150A35]">
             Google Drive Folder URL · గూగుల్ డ్రైవ్ ఫోల్డర్ లింక్
           </label>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -264,12 +264,12 @@ function DriveFolderSubmissionCard({
                 setSuccessMessage('')
               }}
               placeholder="https://drive.google.com/drive/folders/..."
-              className="min-h-11 flex-1 rounded-xl border border-[#BFDBFE] bg-white px-3.5 py-2.5 text-sm text-[#101C36] placeholder:text-slate-400 transition focus:border-[#2563EB] focus:outline-none focus:ring-4 focus:ring-[#DBEAFE]"
+              className="min-h-11 flex-1 rounded-xl border border-[#DDD1FF] bg-white px-3.5 py-2.5 text-sm text-[#150A35] placeholder:text-slate-400 transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF]"
             />
             <button
               type="submit"
               disabled={submitting || !team}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-55"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C4DFF] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.2)] transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-55"
             >
               {submitting ? (
                 <>
@@ -322,9 +322,9 @@ function DriveFolderSubmissionCard({
         )}
 
         {savedUrl && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DBEAFE] bg-[#F0FDFF] px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5DCFF] bg-[#F5F2FF] px-4 py-3 text-xs">
             <div className="min-w-0">
-              <p className="font-semibold text-[#101C36]">
+              <p className="font-semibold text-[#150A35]">
                 Submitted Folder: {activeFolder?.folderName || activeFolder?.folderId || 'Linked'}
               </p>
               <p className="mt-0.5 truncate text-slate-600">{savedUrl}</p>
@@ -333,7 +333,7 @@ function DriveFolderSubmissionCard({
               href={savedUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#2563EB] hover:text-[#06B6D4]"
+              className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#7C4DFF] hover:text-[#A577FF]"
             >
               Open Folder <ExternalLink size={13} aria-hidden="true" />
             </a>

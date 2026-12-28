@@ -105,7 +105,7 @@ function AdminRegistrationControlPanel({
         icon={ShieldCheck}
       >
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div className="rounded-xl border border-[#DBEAFE] bg-gradient-to-br from-[#EAF2FF] to-white p-4">
+          <div className="rounded-xl border border-[#E5DCFF] bg-gradient-to-br from-[#F5F7FC] to-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
                 Current registration status
@@ -120,30 +120,30 @@ function AdminRegistrationControlPanel({
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-[#DBEAFE] bg-white p-3">
+              <div className="rounded-lg border border-[#E5DCFF] bg-white p-3">
                 <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                  <CalendarClock size={14} className="text-[#2563EB]" aria-hidden="true" />
+                  <CalendarClock size={14} className="text-[#7C4DFF]" aria-hidden="true" />
                   Registration start
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#101C36]">
+                <p className="mt-1 text-sm font-medium text-[#150A35]">
                   {formatRegistrationDate(registrationStart)}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#DBEAFE] bg-white p-3">
+              <div className="rounded-lg border border-[#E5DCFF] bg-white p-3">
                 <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                  <CalendarClock size={14} className="text-[#06B6D4]" aria-hidden="true" />
+                  <CalendarClock size={14} className="text-[#A577FF]" aria-hidden="true" />
                   Registration end
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#101C36]">
+                <p className="mt-1 text-sm font-medium text-[#150A35]">
                   {formatRegistrationDate(registrationEnd)}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-[#A5F3FC] bg-gradient-to-br from-[#F0FDFF] to-white p-4">
+          <div className="flex flex-col justify-between rounded-xl border border-[#D6C2FF] bg-gradient-to-br from-[#F5F2FF] to-white p-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#164E63]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#2B1768]">
                 Admin controls
               </p>
               <p className="mt-2 text-xs leading-5 text-slate-600">
@@ -161,7 +161,7 @@ function AdminRegistrationControlPanel({
                   setFeedback('')
                   setConfirmTarget('registration_open')
                 }}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#7C4DFF] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#6838E8] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <DoorOpen size={16} aria-hidden="true" />
                 Open Registration
@@ -217,12 +217,12 @@ function AdminRegistrationControlPanel({
           role="dialog"
           aria-modal="true"
           aria-labelledby="registration-confirm-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#101C36]/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#150A35]/60 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#DBEAFE] bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#E5DCFF] bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 id="registration-confirm-title" className="text-lg font-bold text-[#101C36]">
+                <h3 id="registration-confirm-title" className="text-lg font-bold text-[#150A35]">
                   {confirmTarget === 'registration_open'
                     ? 'Open hackathon registration?'
                     : 'Close hackathon registration?'}
@@ -249,7 +249,7 @@ function AdminRegistrationControlPanel({
                 type="button"
                 disabled={busy}
                 onClick={() => setConfirmTarget(null)}
-                className="min-h-10 rounded-xl border border-[#DBEAFE] bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="min-h-10 rounded-xl border border-[#E5DCFF] bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -259,7 +259,7 @@ function AdminRegistrationControlPanel({
                 onClick={handleConfirmChange}
                 className={`min-h-10 rounded-xl px-4 text-sm font-semibold text-white transition disabled:cursor-wait disabled:opacity-60 ${
                   confirmTarget === 'registration_open'
-                    ? 'bg-[#2563EB] hover:bg-[#1D4ED8]'
+                    ? 'bg-[#7C4DFF] hover:bg-[#6838E8]'
                     : 'bg-rose-600 hover:bg-rose-700'
                 }`}
               >

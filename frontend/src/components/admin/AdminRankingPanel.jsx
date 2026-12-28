@@ -84,15 +84,15 @@ function AdminRankingPanel({
       icon={Trophy}
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-[#DBEAFE] bg-gradient-to-br from-[#EAF2FF] to-white p-4">
+        <div className="rounded-xl border border-[#E5DCFF] bg-gradient-to-br from-[#F5F7FC] to-white p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
             Level 1 evaluation completion
           </p>
-          <p className="mt-2 text-lg font-bold text-[#101C36]">
+          <p className="mt-2 text-lg font-bold text-[#150A35]">
             {progressValue(ranking?.level1Completion)}
           </p>
         </div>
-        <div className="rounded-xl border border-[#A5F3FC] bg-gradient-to-br from-[#F0FDFF] to-white p-4">
+        <div className="rounded-xl border border-[#D6C2FF] bg-gradient-to-br from-[#F5F2FF] to-white p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
             Results publication status
           </p>
@@ -105,7 +105,7 @@ function AdminRankingPanel({
       <section className="mt-6" aria-labelledby="admin-recommendations-heading">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h3 id="admin-recommendations-heading" className="text-sm font-bold text-[#101C36]">
+            <h3 id="admin-recommendations-heading" className="text-sm font-bold text-[#150A35]">
               Level 2 ranking recommendations
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -128,9 +128,9 @@ function AdminRankingPanel({
             message="The configured service returned an empty Level 2 recommendation list."
           />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-[#DBEAFE] shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-[#E5DCFF] shadow-sm">
             <table className="min-w-[700px] w-full border-collapse text-left text-sm">
-              <thead className="bg-[#101C36] text-xs font-semibold uppercase tracking-wide text-[#EAF2FF]">
+              <thead className="bg-[#150A35] text-xs font-semibold uppercase tracking-wide text-[#F5F7FC]">
                 <tr>
                   <th scope="col" className="px-4 py-3">Team</th>
                   <th scope="col" className="px-4 py-3">Recommended rank</th>
@@ -138,17 +138,17 @@ function AdminRankingPanel({
                   <th scope="col" className="px-4 py-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EAF2FF] bg-white">
+              <tbody className="divide-y divide-[#F5F7FC] bg-white">
                 {recommendations.map((item, index) => (
                   <tr
                     key={`${item.teamId || item.teamName || 'recommendation'}-${index}`}
-                    className="transition-colors hover:bg-[#F0FDFF]"
+                    className="transition-colors hover:bg-[#F5F2FF]"
                   >
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#101C36]">{item.teamName || 'Team not provided'}</p>
+                      <p className="font-semibold text-[#150A35]">{item.teamName || 'Team not provided'}</p>
                       <p className="mt-1 text-xs text-slate-500">{item.teamId || 'Team ID not provided'}</p>
                     </td>
-                    <td className="px-4 py-3 font-semibold text-[#101C36]">
+                    <td className="px-4 py-3 font-semibold text-[#150A35]">
                       {item.recommendedRank || 'Not provided'}
                     </td>
                     <td className="max-w-sm whitespace-pre-wrap px-4 py-3 text-slate-600">
@@ -164,12 +164,12 @@ function AdminRankingPanel({
       </section>
 
       <section
-        className="mt-6 rounded-xl border border-[#DBEAFE] bg-gradient-to-r from-[#EAF2FF] to-[#F0FDFF] p-4"
+        className="mt-6 rounded-xl border border-[#E5DCFF] bg-gradient-to-r from-[#F5F7FC] to-[#F5F2FF] p-4"
         aria-labelledby="publication-actions-heading"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h3 id="publication-actions-heading" className="text-sm font-bold text-[#101C36]">
+            <h3 id="publication-actions-heading" className="text-sm font-bold text-[#150A35]">
               Publication decision
             </h3>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-600">
@@ -189,7 +189,7 @@ function AdminRankingPanel({
                 setActionNote('')
                 setPendingAction('publish')
               }}
-              className="min-h-10 rounded-xl bg-[#2563EB] px-4 text-xs font-semibold text-white transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-10 rounded-xl bg-[#7C4DFF] px-4 text-xs font-semibold text-white transition hover:bg-[#6838E8] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPublished ? 'Official Results Published' : 'Publish results'}
             </button>
@@ -197,8 +197,8 @@ function AdminRankingPanel({
         </div>
 
         {pendingAction && (
-          <div className="mt-4 rounded-xl border border-[#BFDBFE] bg-white p-4 shadow-sm">
-            <p className="text-sm font-semibold text-[#101C36]">
+          <div className="mt-4 rounded-xl border border-[#DDD1FF] bg-white p-4 shadow-sm">
+            <p className="text-sm font-semibold text-[#150A35]">
               Confirm official publication of the Evaluator-submitted ranking
             </p>
             <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -218,7 +218,7 @@ function AdminRankingPanel({
                     ? 'Explain why rankings are being returned to the evaluator…'
                     : 'Optional audit note…'
                 }
-                className="mt-1.5 w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-sm text-[#101C36] focus:border-[#2563EB] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#CBD5E1] px-3 py-2 text-sm text-[#150A35] focus:border-[#7C4DFF] focus:outline-none"
               />
             </label>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ function AdminRankingPanel({
                   pendingAction === 'reject'
                     ? 'bg-rose-600 hover:bg-rose-700'
                     : pendingAction === 'publish'
-                      ? 'bg-[#2563EB] hover:bg-[#1D4ED8]'
+                      ? 'bg-[#7C4DFF] hover:bg-[#6838E8]'
                       : 'bg-emerald-600 hover:bg-emerald-700'
                 }`}
               >
@@ -246,7 +246,7 @@ function AdminRankingPanel({
                 type="button"
                 disabled={busy}
                 onClick={resetPrompt}
-                className="min-h-9 rounded-xl border border-[#DBEAFE] bg-white px-4 text-xs font-semibold text-[#334155] hover:bg-[#EAF2FF] disabled:opacity-50"
+                className="min-h-9 rounded-xl border border-[#E5DCFF] bg-white px-4 text-xs font-semibold text-[#334155] hover:bg-[#F5F7FC] disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -270,8 +270,8 @@ function AdminRankingPanel({
 
       <section className="mt-6" aria-labelledby="ranking-history-heading">
         <div className="mb-3 flex items-center gap-2">
-          <History size={17} className="text-cyan-800" aria-hidden="true" />
-          <h3 id="ranking-history-heading" className="text-sm font-bold text-[#101C36]">
+          <History size={17} className="text-purple-800" aria-hidden="true" />
+          <h3 id="ranking-history-heading" className="text-sm font-bold text-[#150A35]">
             Ranking and publication history
           </h3>
         </div>
@@ -285,9 +285,9 @@ function AdminRankingPanel({
         ) : (
           <ol className="space-y-3">
             {history.map((entry) => (
-              <li key={entry.id} className="rounded-xl border border-[#DBEAFE] bg-gradient-to-r from-white to-[#EAF2FF] p-4 shadow-sm">
+              <li key={entry.id} className="rounded-xl border border-[#E5DCFF] bg-gradient-to-r from-white to-[#F5F7FC] p-4 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#101C36]">
+                  <p className="text-sm font-semibold text-[#150A35]">
                     {entry.action || 'Action not provided'}
                   </p>
                   {entry.createdAt && (
@@ -315,8 +315,8 @@ function AdminRankingPanel({
 
 function EmptyMessage({ title, message }) {
   return (
-    <div className="rounded-xl border border-dashed border-[#BFDBFE] bg-gradient-to-r from-[#EAF2FF] to-[#F0FDFF] px-4 py-5">
-      <p className="text-sm font-semibold text-[#101C36]">{title}</p>
+    <div className="rounded-xl border border-dashed border-[#DDD1FF] bg-gradient-to-r from-[#F5F7FC] to-[#F5F2FF] px-4 py-5">
+      <p className="text-sm font-semibold text-[#150A35]">{title}</p>
       <p className="mt-1 text-xs leading-5 text-slate-600">{message}</p>
     </div>
   )

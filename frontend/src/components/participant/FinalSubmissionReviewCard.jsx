@@ -94,13 +94,13 @@ function FinalSubmissionReviewCard({
   }
 
   return (
-    <div className="mt-6 rounded-2xl border border-[#DBEAFE] bg-[#F8FAFF] p-5">
+    <div className="mt-6 rounded-2xl border border-[#E5DCFF] bg-[#F8FAFF] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7C4DFF]">
             Final Submission Review
           </p>
-          <h3 className="mt-1 text-base font-bold text-[#101C36]">
+          <h3 className="mt-1 text-base font-bold text-[#150A35]">
             {alreadySubmitted
               ? 'Submission Submitted Successfully'
               : 'Review & Submit Your Project'}
@@ -186,13 +186,13 @@ function FinalSubmissionReviewCard({
                 setError('')
                 setConfirmOpen(true)
               }}
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 disabled:shadow-none"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#7C4DFF] px-4 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.2)] transition hover:bg-[#6838E8] disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600 disabled:shadow-none"
             >
               <Send size={15} aria-hidden="true" />
               Submit Project
             </button>
           ) : (
-            <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-[#BFDBFE] bg-white px-4 py-3">
+            <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDD1FF] bg-white px-4 py-3">
               <p className="text-xs font-medium text-slate-700">
                 Confirm final submission? Once submitted, your project is marked ready for Level 1 evaluation.
               </p>
