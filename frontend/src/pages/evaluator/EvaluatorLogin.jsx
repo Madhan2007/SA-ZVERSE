@@ -122,7 +122,7 @@ export default function EvaluatorLogin() {
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {[
                 { icon: ShieldCheck, title: "Unified Evaluator Identity", desc: "One account across Level 1 and Level 2" },
-                { icon: LockKeyhole, title: "Backend-Authorized Access", desc: "Authentication delegated to FastAPI" },
+                { icon: LockKeyhole, title: "Authorized Access", desc: "Verified evaluator authentication" },
                 { icon: Sparkles, title: "Dynamic Rubric & Audit Trail", desc: "Criteria and tie-break rules from backend" },
               ].map(({ icon: Icon, title, desc }) => (
                 <div
@@ -160,7 +160,7 @@ export default function EvaluatorLogin() {
                   {mockConfig.MOCK_MODE_LABEL} · Development Access
                 </div>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-amber-100/75">
-                  {mockConfig.MOCK_MODE_NOTICE} Production authentication is handled exclusively by FastAPI.
+                  {mockConfig.MOCK_MODE_NOTICE}
                 </p>
                 <div className="mt-2.5 rounded-lg border border-amber-400/20 bg-black/25 px-2.5 py-2 font-mono text-[11px] text-amber-100">
                   <div>ID: {mockConfig.MOCK_DEV_ACCOUNT.identifier}</div>
@@ -260,8 +260,8 @@ export default function EvaluatorLogin() {
               <div className="mt-6 flex items-start gap-2 rounded-lg border border-blue-400/18 bg-blue-500/8 p-3 text-[11px] text-slate-400">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-purple-400" />
                 <span>
-                  Connected to FastAPI mode. Configure the official authentication endpoint in{" "}
-                  <code className="text-violet-300">src/services/evaluatorService.js</code> before use.
+                  Evaluator authentication is currently unavailable. Please sign in from the main
+                  portal or contact the organizers.
                 </span>
               </div>
             )}

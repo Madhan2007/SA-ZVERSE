@@ -405,7 +405,7 @@ function EmptySettings({ loadState }) {
         {loadState === 'loading' ? 'Loading event settings…' : 'Event settings unavailable'}
       </p>
       <p className="mt-1 text-xs leading-5 text-slate-500">
-        Settings will appear here when the configured admin service returns them.
+        Settings will appear here once event configuration is loaded.
       </p>
     </div>
   )

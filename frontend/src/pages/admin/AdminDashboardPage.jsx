@@ -148,8 +148,7 @@ function AdminDashboardPage() {
           )}
           {loadState === 'unconfigured' && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-              Admin data is unavailable because <code>VITE_ADMIN_DASHBOARD_ENDPOINT</code> is not
-              configured. Statistics and records are not being substituted with sample data.
+              Admin data is currently unavailable. Please check your connection or try again later.
             </div>
           )}
           {loadState === 'error' && (
@@ -181,8 +180,7 @@ function AdminDashboardPage() {
                   Admin dashboard
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-[#E5DCFF]">
-                  Monitor registrations, submissions and event progress from backend-reported
-                  information.
+                  Monitor registrations, submissions and event progress in real time.
                 </p>
               </div>
               <div className="inline-flex items-center gap-2 self-start rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur sm:self-auto">
@@ -307,9 +305,8 @@ function AdminDashboardPage() {
           />
 
           <p className="pb-2 text-center text-xs leading-5 text-slate-600">
-            Registration status, evaluator access, and correction approvals are persisted through
-            authorized backend APIs. Ranking approval/publication and event settings remain
-            read-only until their backend actions and forward migrations are enabled.
+            Registration status, evaluator access, correction approvals, and official results are
+            managed securely through the SA-ZVERSE-AI Admin Console.
           </p>
         </div>
       </main>

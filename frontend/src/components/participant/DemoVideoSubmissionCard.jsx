@@ -112,12 +112,12 @@ function DemoVideoSubmissionCard({
     const extractedId = extractGoogleDriveFileId(cleaned)
     if (!extractedId) {
       setErrorMessage(
-        'Enter a valid Google Drive file link (for example https://drive.google.com/file/d/<FILE_ID>/view or https://drive.google.com/open?id=<FILE_ID>). Folder links are not accepted here.',
+        'Please enter a direct Google Drive video file link (not a folder link).',
       )
       return
     }
     if (!endpointReady) {
-      setErrorMessage('Demo video submission endpoint is not configured.')
+      setErrorMessage('Demo video submission is currently unavailable. Please try again later.')
       return
     }
 
@@ -315,8 +315,8 @@ function DemoVideoSubmissionCard({
             <MandatoryBadge />
           </div>
           <p className="text-xs text-slate-600">
-            Required. Paste a shareable Google Drive file link to your MP4 demo video (max 100 MB)
-            with Viewer access enabled for the evaluation team.
+            Required. Paste a direct Google Drive file link to your MP4 demo video (less than
+            100 MB) with <strong>Anyone with the link</strong> set to <strong>Viewer</strong>.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <input

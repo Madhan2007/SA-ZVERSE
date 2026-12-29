@@ -80,7 +80,7 @@ function AdminRankingPanel({
     <AdminCard
       id="admin-ranking"
       title="Ranking and results"
-      description="Review backend-supplied Level 1 completion, Level 2 recommendations and publication history."
+      description="Review Level 1 completion, Level 2 recommendations and publication history."
       icon={Trophy}
     >
       <div className="grid gap-3 sm:grid-cols-2">

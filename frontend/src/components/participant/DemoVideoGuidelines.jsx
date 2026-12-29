@@ -118,30 +118,47 @@ function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
           </div>
 
           {showDriveHelp && (
-            <div className="rounded-xl border border-[#DDD1FF] bg-[#F5F7FC]/60 px-3.5 py-3">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#6838E8]">
-                <Info size={14} className="shrink-0" aria-hidden="true" />
-                Google Drive Upload &amp; Sharing
+            <div className="rounded-xl border border-[#DDD1FF] bg-[#F5F7FC]/70 px-3.5 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#6838E8]">
+                  <Info size={14} className="shrink-0" aria-hidden="true" />
+                  Google Drive Upload &amp; Sharing
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center rounded-full border border-[#DDD1FF] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#6838E8]">
+                    Max 100 MB · MP4
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-[#DDD1FF] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#6838E8]">
+                    Anyone with the link
+                  </span>
+                </div>
               </div>
-              <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-xs leading-5 text-slate-700">
-                <li>Upload your MP4 video (max 100 MB) to your own Google Drive.</li>
+              <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-5 text-slate-700">
                 <li>
-                  Share with <strong>Viewer</strong> access to{' '}
-                  {driveShareEmail ? (
-                    <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#6838E8] ring-1 ring-[#DDD1FF]">
-                      {driveShareEmail}
-                    </code>
-                  ) : (
-                    'the evaluation team'
-                  )}{' '}
-                  (or enable link sharing).
+                  Convert your video into <strong>MP4 format</strong> and ensure the file size is{' '}
+                  <strong>less than 100 MB</strong>.
                 </li>
-                <li>Keep <strong>download/copy enabled</strong> so organizer copying succeeds.</li>
+                <li>Open Google Drive and upload your MP4 video.</li>
                 <li>
-                  Paste a valid file link (<code>/file/d/&lt;FILE_ID&gt;/view</code> or{' '}
-                  <code>/open?id=&lt;FILE_ID&gt;</code>). Folder links are rejected.
+                  Once uploaded, right-click the video and select <strong>Share</strong>.
+                </li>
+                <li>
+                  Under <strong>General access</strong>, change the setting from{' '}
+                  <strong>Restricted</strong> to <strong>Anyone with the link</strong>.
+                </li>
+                <li>
+                  Make sure the access permission is set to <strong>Viewer</strong>.
+                </li>
+                <li>
+                  Click <strong>Copy link</strong> and paste the link into the submission form.
                 </li>
               </ol>
+              <div className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] leading-5 text-amber-950">
+                <strong>Important:</strong> Your Google Drive link MUST be set to{' '}
+                <strong>Anyone with the link</strong>. The evaluation team should be able to access
+                and view your video without requesting permission. Submit a direct video file link,
+                not a Google Drive folder link.
+              </div>
             </div>
           )}
         </div>

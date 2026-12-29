@@ -582,8 +582,7 @@ export default function ProjectPreview({ project }) {
 
               {IS_MOCK_MODE && (
                 <p className="mb-2.5 text-[11px] text-amber-200/80">
-                  Development mock uses a public CC0 sample clip to exercise the embedded player and
-                  controls. In FastAPI mode this player uses an authorized backend stream.
+                  Preview mode uses a sample video clip to demonstrate the embedded player.
                 </p>
               )}
 

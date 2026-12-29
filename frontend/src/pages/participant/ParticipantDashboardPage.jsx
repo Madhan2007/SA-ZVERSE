@@ -217,8 +217,8 @@ function ParticipantDashboardPage() {
           )}
           {loadState === 'unconfigured' && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
-              The dashboard API is not configured. Any details shown below are from this browser
-              session only.
+              Live dashboard updates are currently unavailable. Any details shown below are from this
+              browser session.
             </div>
           )}
           {loadState === 'error' && (

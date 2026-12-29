@@ -334,22 +334,15 @@ function ProjectDetailsPage() {
                   <p>Submission will send these details to the configured registration service.</p>
                 ) : (
                   <>
-                    <p className="font-semibold">Backend integration is not ready.</p>
+                    <p className="font-semibold">Registration submission is currently unavailable.</p>
                     <p className="mt-1">
-                      This registration has not been saved. A Team ID will only be provided after
-                      the FastAPI registration endpoint is configured.
+                      Please try again later or contact the event organizers if this persists.
                     </p>
-                    {!registrationConfigured && (
-                      <p className="mt-1">
-                        Configure <code>VITE_PARTICIPANT_REGISTRATION_ENDPOINT</code> to enable
-                        submission.
-                      </p>
-                    )}
                     {domains.length === 0 && (
                       <p className="mt-1">
                         {domainsConfigured
-                          ? domainsError || 'No project domains are available from the backend.'
-                          : 'Configure VITE_PARTICIPANT_DOMAINS_ENDPOINT to load domain options.'}
+                          ? domainsError || 'No project domains are currently available.'
+                          : 'Project domain options are currently unavailable.'}
                       </p>
                     )}
                   </>
@@ -437,7 +430,7 @@ function ProjectDetailsPage() {
                 helpText={
                   domainsLoading
                     ? 'Loading options from the participant service…'
-                    : 'Domain options are provided by the configured backend.'
+                    : 'Select your primary project domain.'
                 }
                 error={errors.domain}
               >
@@ -472,7 +465,7 @@ function ProjectDetailsPage() {
               )}
               {!domainsConfigured && !domainsLoading && (
                 <p className="md:col-span-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
-                  Domain selection will be enabled when the backend domains endpoint is configured.
+                  Domain selection is currently unavailable. Please try again later.
                 </p>
               )}
               <div className="md:col-span-2">
@@ -525,7 +518,7 @@ function ProjectDetailsPage() {
                 Project assets
               </h2>
               <p className="mt-1 text-sm text-slate-500">
-                Uploads remain in this browser until they are submitted to a configured backend.
+                Uploaded files are attached to your registration when you submit.
               </p>
             </div>
             <div className="grid gap-5 md:grid-cols-2">

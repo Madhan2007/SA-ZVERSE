@@ -182,13 +182,12 @@ function AdminRegistrationControlPanel({
             </div>
             {!endpointConfigured && (
               <p className="mt-3 text-xs text-amber-800">
-                Configure <code>VITE_API_BASE_URL</code> or <code>VITE_ADMIN_DASHBOARD_ENDPOINT</code>{' '}
-                to enable registration controls.
+                Registration controls are currently unavailable.
               </p>
             )}
             {endpointConfigured && !hackathonId && loadState === 'loaded' && (
               <p className="mt-3 text-xs text-amber-800">
-                No hackathon ID was returned by the admin service.
+                Event details are not available yet.
               </p>
             )}
           </div>

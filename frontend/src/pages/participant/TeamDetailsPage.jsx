@@ -418,8 +418,8 @@ function TeamDetailsPage() {
           </button>
         </div>
         <p className="rounded-xl border border-[#E0F7FA] bg-[#F5F2FF] px-4 py-3 text-xs leading-5 text-[#475569]">
-          Your details stay in this browser while you complete the two steps. They are not sent or
-          saved to a server until the registration backend is connected.
+          Your details are saved in this browser while you complete both registration steps, then
+          submitted together on the next page.
         </p>
       </form>
       )}

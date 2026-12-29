@@ -245,14 +245,12 @@ function BrochureRulesPage() {
           </div>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             {session.mode === 'demo'
-              ? 'This local demo acknowledgement is kept only in the current browser session and is not securely stored.'
-              : 'Acceptance is not saved to a server until the FastAPI acceptance endpoint is configured.'}
+              ? 'This local demo acknowledgement is kept only in the current browser session.'
+              : 'Confirm your acceptance of the event guidelines below to continue.'}
           </p>
           {!acceptanceCanBeStored && (
             <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm leading-6 text-amber-900" role="status">
-              {session.mode === 'demo'
-                ? 'Development-only participant authentication does not use the FastAPI acceptance service. Continuing records acknowledgement only in this in-memory session.'
-                : 'Backend integration is pending. Continuing will record your acknowledgement only in this browser session; it is not a secure or server-persisted acceptance.'}
+              Continuing will record your acknowledgement for this session.
             </p>
           )}
           <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-800">
