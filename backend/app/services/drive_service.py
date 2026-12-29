@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 import jwt
 from fastapi import HTTPException, status
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 
 from app.core.config import Settings, get_settings
 
@@ -960,7 +960,32 @@ async def serve_authorized_project_file(
     mode: str | None = None,
     playback_service: GoogleDrivePlaybackService | None = None,
 ) -> Any:
-    """Serve an authorized local upload or Google Drive file for a verified project."""
+    """Serve an authorized local upload, Supabase Storage object, or Google Drive file for a verified project."""
+    if file_id.startswith("sb-"):
+        if "/" in file_id or "\\" in file_id or ".." in file_id:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid file identifier.")
+        from app.services.supabase_client import get_supabase_client
+
+        sb = get_supabase_client()
+        try:
+            data = sb.storage.from_("project-documents").download(file_id)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Uploaded document not found.",
+            ) from exc
+        raw_name = file_id.split("_", 1)[-1] if "_" in file_id else file_id
+        media_type = (
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            if raw_name.lower().endswith(".docx")
+            else "application/octet-stream"
+        )
+        return Response(
+            content=data,
+            media_type=media_type,
+            headers={"Content-Disposition": f'attachment; filename="{raw_name}"'},
+        )
+
     if file_id.startswith("local-"):
         upload_dir = settings.upload_path.resolve()
         matches = [

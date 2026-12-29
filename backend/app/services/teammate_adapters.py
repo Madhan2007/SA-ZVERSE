@@ -231,16 +231,19 @@ def _serialize_project_document_entry(
 ) -> dict[str, Any]:
     doc_url = str(doc.get("document_url") or "")
     file_id = _extract_file_id_from_url(doc_url)
-    is_local = file_id.startswith("local-")
+    is_local = file_id.startswith("local-") or file_id.startswith("sb-")
     preview_url = (
         build_drive_preview_url(file_id) if file_id and not is_local else ""
     )
     authorized_endpoint = f"{file_route_prefix}/{file_id}" if file_id else ""
+    raw_name = _filename_from_url(doc_url)
+    if (raw_name.startswith("sb-") or raw_name.startswith("local-")) and "_" in raw_name:
+        raw_name = raw_name.split("_", 1)[-1]
     return {
         "id": str(doc["id"]),
         "fileId": file_id,
         "type": doc.get("document_type"),
-        "name": _filename_from_url(doc_url),
+        "name": raw_name,
         "url": doc_url,
         "previewUrl": preview_url,
         "authorizedEndpoint": authorized_endpoint,
@@ -340,6 +343,10 @@ def _build_legacy_compat_project_dict(
         (str(link.get("link_url") or "") for link in links if link.get("link_type") == "github"),
         "",
     )
+    website_url = next(
+        (str(link.get("link_url") or "") for link in links if link.get("link_type") == "website"),
+        "",
+    )
     demo_video = None
     if has_video:
         demo_video = {
@@ -396,6 +403,7 @@ def _build_legacy_compat_project_dict(
         "aiTools": project.get("ai_tools") or [],
         "technologies": ", ".join(project.get("tech_stack") or []),
         "githubUrl": github_url,
+        "websiteUrl": website_url,
         "submissionStatus": str(sub.get("submission_status") or "draft"),
         "demo_video_url": video_url,
         "demoVideoUrl": effective_demo_video_url,
@@ -1033,6 +1041,7 @@ class ParticipantSupabaseAdapter:
         objectives: str,
         technologies: str,
         github_url: str,
+        website_url: str = "",
         demo_video_url: str | None,
         drive_file_id: str | None,
         arch_json: list[dict[str, Any]],
@@ -1240,6 +1249,16 @@ class ParticipantSupabaseAdapter:
                     )
                     if gh_link and gh_link.get("id"):
                         created_link_ids.append(str(gh_link["id"]))
+                if website_url.strip():
+                    web_link = self.db.project_links.create(
+                        {
+                            "project_id": created_project_id,
+                            "link_type": "website",
+                            "link_url": website_url.strip(),
+                        }
+                    )
+                    if web_link and web_link.get("id"):
+                        created_link_ids.append(str(web_link["id"]))
                 if has_drive_video:
                     demo_link = self.db.project_links.create(
                         {

@@ -202,6 +202,14 @@ function normalizeProject(project) {
       firstValue(project, ['technologies', 'tools', 'technologiesAndTools', 'technologies_and_tools']),
     ),
     githubUrl: toText(firstValue(project, ['githubUrl', 'github_url', 'repositoryUrl', 'repository_url'])),
+    websiteUrl: toText(
+      firstValue(project, [
+        'websiteUrl',
+        'website_url',
+        'applicationWebsiteUrl',
+        'application_website_url',
+      ]),
+    ),
     demoVideoUrl: toText(demoVideoUrl),
     sourceVideoUrl: toText(firstValue(project, ['sourceVideoUrl', 'source_video_url'])),
     copiedFileUrl: toText(firstValue(project, ['copiedFileUrl', 'copied_file_url'])),
@@ -497,18 +505,26 @@ export async function submitParticipantRegistration({ teamDetails, projectDetail
   const formData = new FormData()
   const { architectureImage, demoVideo, documentation, supportingFiles, ...projectFields } =
     projectDetails
+  const isUploadedDocMeta =
+    Boolean(documentation) &&
+    typeof documentation === 'object' &&
+    !(documentation instanceof File) &&
+    Boolean(documentation.url || documentation.fileId)
 
   formData.append(
     'registration',
     JSON.stringify({
       team: teamDetails,
-      project: projectFields,
+      project: {
+        ...projectFields,
+        ...(isUploadedDocMeta ? { documentation: [documentation] } : {}),
+      },
     }),
   )
 
   if (architectureImage) formData.append('architecture_image', architectureImage)
   if (demoVideo) formData.append('demo_video', demoVideo)
-  if (documentation) formData.append('documentation', documentation)
+  if (documentation instanceof File) formData.append('documentation', documentation)
   for (const file of supportingFiles || []) {
     formData.append('supporting_files', file)
   }
@@ -577,6 +593,33 @@ export async function fetchParticipantAuthorizedFile(
     kind: 'blob',
     url: URL.createObjectURL(blob),
   }
+}
+
+export async function uploadParticipantDraftDocumentation({ file, accessToken = null }) {
+  if (!(file instanceof File)) {
+    throw new Error('Select a valid .docx documentation file.')
+  }
+  const base = requireEndpoint(
+    apiBaseUrl || registrationEndpoint.replace(/\/registration\/?$/, ''),
+    'VITE_API_BASE_URL',
+  )
+  const participantPrefix = `${base.replace(/\/+$/, '')}${base.includes('/api/participant') ? '' : '/api/participant'}`
+  const formData = new FormData()
+  formData.append('documentation', file)
+
+  const response = await fetch(`${participantPrefix}/registration-draft/documentation`, {
+    method: 'POST',
+    headers: {
+      ...authHeaders(accessToken),
+    },
+    body: formData,
+  })
+  const payload = await readJsonResponse(response)
+  if (!response.ok) {
+    notifyUnauthorized(response)
+    throw new Error(payload?.detail || payload?.message || 'Could not upload documentation.')
+  }
+  return payload?.file || null
 }
 
 export async function addParticipantTeamMember({ teamId, member, accessToken = null }) {

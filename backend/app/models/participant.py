@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import urlparse
 
 from pydantic import (
     AliasChoices,
@@ -132,6 +133,17 @@ class ProjectInput(BaseModel):
         default="",
         validation_alias=AliasChoices("github_url", "githubUrl", "repositoryUrl", "repository_url"),
     )
+    website_url: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices(
+            "website_url",
+            "websiteUrl",
+            "application_website_url",
+            "applicationWebsiteUrl",
+            "live_url",
+            "liveUrl",
+        ),
+    )
     demo_video_url: str | None = Field(
         default=None,
         validation_alias=AliasChoices("demo_video_url", "demoVideoUrl"),
@@ -166,6 +178,17 @@ class ProjectInput(BaseModel):
     @classmethod
     def strip_text(cls, value: str) -> str:
         return value.strip()
+
+    @field_validator("website_url")
+    @classmethod
+    def validate_website_url(cls, value: str | None) -> str | None:
+        if value is None or not str(value).strip():
+            return None
+        cleaned = str(value).strip()
+        parsed = urlparse(cleaned)
+        if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("Enter a valid HTTP or HTTPS application website URL.")
+        return cleaned
 
     @field_validator("demo_video_url")
     @classmethod

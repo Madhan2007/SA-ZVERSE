@@ -231,6 +231,14 @@ function normalizeProject(project) {
     githubUrl: toText(
       firstValue(project, ['githubUrl', 'github_url', 'repositoryUrl', 'repository_url']),
     ),
+    websiteUrl: toText(
+      firstValue(project, [
+        'websiteUrl',
+        'website_url',
+        'applicationWebsiteUrl',
+        'application_website_url',
+      ]),
+    ),
     architectureImage: normalizeAttachments(
       firstValue(project, ['architectureImage', 'architecture_image']),
       'architecture image',

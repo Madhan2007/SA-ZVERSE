@@ -544,6 +544,7 @@ def serialize_evaluator_team(
             "techStack": split_text_items(project.get("technologies")),
             "modelsAndTools": [],
             "githubUrl": project.get("github_url", ""),
+            "websiteUrl": project.get("website_url", ""),
             "demoVideoUrl": (
                 copy_record.get("copiedFileUrl")
                 if is_copied and copy_record.get("copiedFileUrl")

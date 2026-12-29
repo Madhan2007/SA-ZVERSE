@@ -751,6 +751,23 @@ export default function Level1Evaluation() {
           </p>
 
           <div className="space-y-2">
+            {project.websiteUrl ? (
+              <a
+                href={project.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 rounded-lg border border-blue-400/12 bg-white/[0.02] p-3 text-xs transition hover:border-purple-400/35"
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <ExternalLink className="h-4 w-4 shrink-0 text-purple-400" />
+                  <span className="truncate font-medium text-slate-200">
+                    Application Website
+                  </span>
+                </span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+              </a>
+            ) : null}
+
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}

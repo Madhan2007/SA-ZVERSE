@@ -97,6 +97,23 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
             )}
           </dd>
         </div>
+        <div className="min-w-0">
+          <dt className="text-xs font-medium text-slate-500">Application website</dt>
+          <dd className="mt-1 break-all text-sm text-slate-800">
+            {normalizeWebUrl(project.websiteUrl) ? (
+              <a
+                href={normalizeWebUrl(project.websiteUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#7C4DFF] hover:underline"
+              >
+                {project.websiteUrl}
+              </a>
+            ) : (
+              project.websiteUrl || 'Not provided'
+            )}
+          </dd>
+        </div>
         <div className="min-w-0 sm:col-span-2">
           <dt className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
             <Video size={14} className="text-[#A577FF]" aria-hidden="true" />

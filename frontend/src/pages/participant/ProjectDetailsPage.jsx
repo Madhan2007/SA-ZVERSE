@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ExternalLink,
+  FileText,
+  Globe,
   LoaderCircle,
+  RefreshCw,
+  Trash2,
   TriangleAlert,
+  Upload,
 } from 'lucide-react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import DemoVideoGuidelines, {
@@ -24,17 +30,44 @@ import {
   isRegistrationEndpointConfigured,
   saveParticipantRegistrationDraft,
   submitParticipantRegistration,
+  uploadParticipantDraftDocumentation,
 } from '../../services/participantService.js'
 import { isValidGoogleDriveFileUrl } from '../../utils/driveUrl.js'
 
 const githubUrlPattern = /^https:\/\/(www\.)?github\.com\/[^/\s]+\/[^/\s]+\/?$/i
+const MAX_DOCX_UPLOAD_BYTES = 15 * 1024 * 1024
 const architectureImageTypes = {
   extensions: ['.png', '.jpg', '.jpeg', '.webp'],
   mimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
 }
-const documentationTypes = { extensions: ['.pdf'], mimeTypes: ['application/pdf'] }
+const documentationTypes = {
+  extensions: ['.docx'],
+  mimeTypes: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+}
 
-function validateProject(project, domains) {
+function getValidWebsiteUrl(value) {
+  const cleaned = String(value || '').trim()
+  if (!cleaned) return ''
+  try {
+    const parsed = new URL(cleaned)
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.hostname) {
+      return parsed.toString()
+    }
+  } catch {
+    return ''
+  }
+  return ''
+}
+
+function formatFileSize(bytes) {
+  const size = Number(bytes)
+  if (!Number.isFinite(size) || size <= 0) return ''
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
+  return `${(size / (1024 * 1024)).toFixed(2)} MB`
+}
+
+function validateProject(project, domains, { docUploading = false } = {}) {
   const errors = {}
   if (!project.projectTitle.trim()) errors.projectTitle = 'Enter a project title.'
   if (domains.length > 0 && !domains.some((domain) => domain.value === project.domain)) {
@@ -47,20 +80,35 @@ function validateProject(project, domains) {
   if (!githubUrlPattern.test(project.githubUrl.trim())) {
     errors.githubUrl = 'Enter a repository URL in the format https://github.com/owner/repository.'
   }
+  if (!project.websiteUrl?.trim()) {
+    errors.websiteUrl = 'Application Website URL is required.'
+  } else if (!getValidWebsiteUrl(project.websiteUrl)) {
+    errors.websiteUrl = 'Enter a valid HTTP or HTTPS website URL (e.g. https://your-application.vercel.app).'
+  }
   if (!project.demoVideoUrl?.trim()) {
     errors.demoVideoUrl =
-      'A Google Drive demo video URL is required. Submit your own MP4 project demo video (max 100 MB).'
+      'A Google Drive demo video URL is required. Submit your own MP4 project demo video (less than 100 MB).'
+  } else if (/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|folderview)/i.test(project.demoVideoUrl.trim())) {
+    errors.demoVideoUrl =
+      'Google Drive folder links are not accepted. Please paste a direct Google Drive video file link.'
   } else if (!isValidGoogleDriveFileUrl(project.demoVideoUrl.trim())) {
     errors.demoVideoUrl =
-      'Enter a valid Google Drive file URL (https://drive.google.com/file/d/<FILE_ID>/view or https://drive.google.com/open?id=<FILE_ID>). Folder links are not accepted.'
+      'Enter a valid Google Drive file URL (https://drive.google.com/file/d/<FILE_ID>/view or https://drive.google.com/open?id=<FILE_ID>).'
   }
   if (project.architectureImage) {
     const error = validateSelectedFile(project.architectureImage, architectureImageTypes, 'image')
     if (error) errors.architectureImage = error
   }
-  if (project.documentation) {
-    const error = validateSelectedFile(project.documentation, documentationTypes, 'PDF')
+  if (docUploading) {
+    errors.documentation = 'Please wait for your DOCX documentation upload to finish.'
+  } else if (!project.documentation) {
+    errors.documentation = 'Application documentation in DOCX format is required.'
+  } else if (project.documentation instanceof File) {
+    const error = validateSelectedFile(project.documentation, documentationTypes, 'DOCX')
     if (error) errors.documentation = error
+    else if (project.documentation.size > MAX_DOCX_UPLOAD_BYTES) {
+      errors.documentation = 'Documentation file must be 15 MB or smaller.'
+    }
   }
 
   return errors
@@ -100,6 +148,8 @@ function ProjectDetailsPage() {
   const [submitError, setSubmitError] = useState('')
   const [draftSaving, setDraftSaving] = useState(false)
   const [draftFeedback, setDraftFeedback] = useState({ type: '', message: '' })
+  const [docUploadStatus, setDocUploadStatus] = useState({ state: 'idle', message: '' })
+  const docInputRef = useRef(null)
 
   useEffect(() => {
     if (!teamDetailsComplete || teamId || !session?.accessToken) return undefined
@@ -116,9 +166,17 @@ function ProjectDetailsPage() {
           objectives: current.objectives || d.objectives || '',
           technologies: current.technologies || d.technologies || '',
           githubUrl: current.githubUrl || d.githubUrl || '',
+          websiteUrl: current.websiteUrl || d.websiteUrl || '',
           demoVideoUrl: current.demoVideoUrl || d.demoVideoUrl || '',
           driveFolderUrl: current.driveFolderUrl || d.driveFolderUrl || '',
+          documentation: current.documentation || d.documentation || null,
         }))
+        if (d.documentation?.name) {
+          setDocUploadStatus({
+            state: 'uploaded',
+            message: 'Uploaded and saved with your draft.',
+          })
+        }
         setDraftFeedback({
           type: 'success',
           message: 'Saved draft restored. Review your details before submitting.',
@@ -137,6 +195,13 @@ function ProjectDetailsPage() {
     setDraftSaving(true)
     setDraftFeedback({ type: '', message: '' })
     try {
+      const persistedDoc =
+        projectDetails.documentation &&
+        !(projectDetails.documentation instanceof File) &&
+        (projectDetails.documentation.url || projectDetails.documentation.fileId)
+          ? projectDetails.documentation
+          : null
+
       await saveParticipantRegistrationDraft(
         {
           projectTitle: projectDetails.projectTitle,
@@ -145,8 +210,10 @@ function ProjectDetailsPage() {
           objectives: projectDetails.objectives,
           technologies: projectDetails.technologies,
           githubUrl: projectDetails.githubUrl,
+          websiteUrl: projectDetails.websiteUrl || '',
           demoVideoUrl: projectDetails.demoVideoUrl || '',
           driveFolderUrl: projectDetails.driveFolderUrl || '',
+          documentation: persistedDoc,
           teamDetails,
         },
         session?.accessToken || null,
@@ -173,7 +240,9 @@ function ProjectDetailsPage() {
         projectDetails.objectives.trim() ||
         projectDetails.technologies.trim() ||
         projectDetails.githubUrl.trim() ||
-        projectDetails.demoVideoUrl?.trim()),
+        projectDetails.websiteUrl?.trim() ||
+        projectDetails.demoVideoUrl?.trim() ||
+        Boolean(projectDetails.documentation)),
   )
 
   useEffect(() => {
@@ -222,9 +291,71 @@ function ProjectDetailsPage() {
     setErrors((current) => ({ ...current, [field]: error || undefined }))
   }
 
+  const handleDocxSelected = async (event) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    const formatError = validateSelectedFile(file, documentationTypes, 'DOCX')
+    if (formatError) {
+      setErrors((current) => ({
+        ...current,
+        documentation: 'Unsupported file format. Please upload a .docx file.',
+      }))
+      setDocUploadStatus({ state: 'error', message: 'Only .docx files are accepted.' })
+      return
+    }
+    if (file.size > MAX_DOCX_UPLOAD_BYTES) {
+      setErrors((current) => ({
+        ...current,
+        documentation: 'File size exceeds the 15 MB maximum limit.',
+      }))
+      setDocUploadStatus({ state: 'error', message: 'File exceeds the 15 MB limit.' })
+      return
+    }
+
+    setErrors((current) => ({ ...current, documentation: undefined }))
+    setDocUploadStatus({ state: 'uploading', message: 'Uploading document…' })
+
+    if (!session?.accessToken || !registrationConfigured) {
+      setProjectDetails((current) => ({ ...current, documentation: file }))
+      setDocUploadStatus({ state: 'ready', message: 'Selected and ready to submit.' })
+      return
+    }
+
+    try {
+      const uploaded = await uploadParticipantDraftDocumentation({
+        file,
+        accessToken: session.accessToken,
+      })
+      if (!uploaded) {
+        throw new Error('Document upload did not return file details.')
+      }
+      setProjectDetails((current) => ({ ...current, documentation: uploaded }))
+      setDocUploadStatus({ state: 'uploaded', message: 'Uploaded successfully.' })
+    } catch (error) {
+      setDocUploadStatus({
+        state: 'error',
+        message: error instanceof Error ? error.message : 'Document upload failed.',
+      })
+      setErrors((current) => ({
+        ...current,
+        documentation: error instanceof Error ? error.message : 'Could not upload document.',
+      }))
+    }
+  }
+
+  const handleRemoveDocx = () => {
+    setProjectDetails((current) => ({ ...current, documentation: null }))
+    setDocUploadStatus({ state: 'idle', message: '' })
+    setErrors((current) => ({ ...current, documentation: undefined }))
+  }
+
   const handleReview = (event) => {
     event.preventDefault()
-    const nextErrors = validateProject(projectDetails, domains)
+    const nextErrors = validateProject(projectDetails, domains, {
+      docUploading: docUploadStatus.state === 'uploading',
+    })
     setErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) return
@@ -539,20 +670,13 @@ function ProjectDetailsPage() {
                 error={errors.architectureImage}
               />
               <FileUploadField
-                id="documentation"
-                label="Project documentation"
-                description="Optional. PDF files only."
-                accept=".pdf,application/pdf"
-                files={projectDetails.documentation}
-                onChange={(file) =>
-                  updateProjectFile(
-                    'documentation',
-                    file,
-                    documentationTypes,
-                    'PDF',
-                  )
-                }
-                error={errors.documentation}
+                id="supportingFiles"
+                label="Supporting files"
+                description="Additional project materials."
+                accept="*"
+                multiple
+                files={projectDetails.supportingFiles}
+                onChange={(files) => updateProjectField('supportingFiles', files)}
               />
               <div className="md:col-span-2">
                 <FormField
@@ -596,36 +720,120 @@ function ProjectDetailsPage() {
                   />
                 </FormField>
               </div>
-              <div className="md:col-span-2">
-                <FileUploadField
-                  id="supportingFiles"
-                  label="Supporting files"
-                  description="Additional project materials."
-                  accept="*"
-                  multiple
-                  files={projectDetails.supportingFiles}
-                  onChange={(files) => updateProjectField('supportingFiles', files)}
-                />
-              </div>
             </div>
           </section>
 
+          {/* 01 - Application Website */}
           <section
-            aria-labelledby="demo-video-section-heading"
-            className="space-y-4 rounded-2xl border border-[#DDD1FF] bg-gradient-to-br from-white to-[#F0F7FF]/60 p-5 shadow-sm sm:p-6"
+            aria-labelledby="website-url-section-heading"
+            className="space-y-4 rounded-2xl border border-[#DDD1FF] bg-gradient-to-br from-white to-[#F5F3FF]/70 p-5 shadow-sm sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2
-                  id="demo-video-section-heading"
-                  className="text-base font-bold text-[#150A35]"
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 items-center rounded-lg bg-[#F5F2FF] px-2.5 text-xs font-bold text-[#6838E8] ring-1 ring-[#DDD1FF]">
+                  01
+                </span>
+                <div>
+                  <h2
+                    id="website-url-section-heading"
+                    className="text-base font-bold text-[#150A35]"
+                  >
+                    Application Website
+                  </h2>
+                </div>
+              </div>
+              <MandatoryBadge />
+            </div>
+
+            <div className="rounded-2xl border border-[#E5DCFF] bg-white p-4 sm:p-5">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <label
+                  htmlFor="websiteUrl"
+                  className="flex items-center gap-1.5 text-sm font-semibold text-[#150A35]"
                 >
-                  Demo Video <span className="text-rose-600" aria-hidden="true">*</span> — MANDATORY
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  Every team must submit their own MP4 project demo video (100 MB or less) via
-                  Google Drive before completing registration.
+                  <Globe size={15} className="text-[#7C4DFF]" aria-hidden="true" />
+                  Application Website URL{' '}
+                  <span className="text-rose-600" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <MandatoryBadge />
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <input
+                  id="websiteUrl"
+                  type="url"
+                  inputMode="url"
+                  required
+                  aria-required="true"
+                  placeholder="https://your-application.vercel.app"
+                  value={projectDetails.websiteUrl || ''}
+                  onChange={(event) => updateProjectField('websiteUrl', event.target.value)}
+                  aria-invalid={Boolean(errors.websiteUrl)}
+                  aria-describedby={errors.websiteUrl ? 'websiteUrl-error' : 'websiteUrl-help'}
+                  className={formControlClass}
+                />
+                {getValidWebsiteUrl(projectDetails.websiteUrl) ? (
+                  <a
+                    href={getValidWebsiteUrl(projectDetails.websiteUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#DDD1FF] bg-[#F5F2FF] px-4 text-sm font-semibold text-[#6838E8] transition hover:border-[#A577FF] hover:bg-[#EDE8FF]"
+                  >
+                    Open Website
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex min-h-11 shrink-0 cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-4 text-sm font-semibold text-slate-400"
+                  >
+                    Open Website
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+
+              <p id="websiteUrl-help" className="mt-2 text-xs leading-5 text-slate-600">
+                Enter the live website URL of your application. Make sure the website is publicly
+                accessible so the evaluation team can visit and test it.
+              </p>
+              {errors.websiteUrl && (
+                <p
+                  id="websiteUrl-error"
+                  role="alert"
+                  className="mt-2 text-xs font-semibold text-rose-700"
+                >
+                  {errors.websiteUrl}
                 </p>
+              )}
+            </div>
+          </section>
+
+          {/* 02 - Demo Video */}
+          <section
+            aria-labelledby="demo-video-section-heading"
+            className="space-y-4 rounded-2xl border border-[#DDD1FF] bg-gradient-to-br from-white to-[#F5F3FF]/70 p-5 shadow-sm sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 items-center rounded-lg bg-[#F5F2FF] px-2.5 text-xs font-bold text-[#6838E8] ring-1 ring-[#DDD1FF]">
+                  02
+                </span>
+                <div>
+                  <h2
+                    id="demo-video-section-heading"
+                    className="text-base font-bold text-[#150A35]"
+                  >
+                    Demo Video <span className="text-rose-600" aria-hidden="true">*</span> — MANDATORY
+                  </h2>
+                  <p className="mt-0.5 text-sm text-slate-600">
+                    Every team must submit their own MP4 project demo video (less than 100 MB) via
+                    Google Drive before completing registration.
+                  </p>
+                </div>
               </div>
               <MandatoryBadge />
             </div>
@@ -644,7 +852,37 @@ function ProjectDetailsPage() {
                   </span>
                 </label>
                 <MandatoryBadge />
+                <span className="inline-flex items-center rounded-full border border-[#DDD1FF] bg-[#F5F2FF] px-2.5 py-0.5 text-[10px] font-semibold text-[#6838E8]">
+                  Anyone with the link · Viewer
+                </span>
               </div>
+
+              <div className="mb-3 rounded-xl border border-[#E5DCFF] bg-[#F5F7FC]/70 p-3.5 text-xs leading-5 text-slate-700">
+                <p className="font-bold text-[#6838E8]">
+                  Google Drive Upload &amp; Sharing Instructions
+                </p>
+                <ol className="mt-1.5 list-decimal space-y-1 pl-4">
+                  <li>
+                    Convert your demo video to MP4 format and ensure the file size is less than
+                    100 MB.
+                  </li>
+                  <li>Open Google Drive and upload your MP4 video.</li>
+                  <li>Once uploaded, right-click the video and select Share.</li>
+                  <li>
+                    Under General access, change Restricted to <strong>Anyone with the link</strong>.
+                  </li>
+                  <li>
+                    Make sure permission is set to <strong>Viewer</strong>.
+                  </li>
+                  <li>Click Copy link and paste the link below.</li>
+                </ol>
+                <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950">
+                  <strong>Important:</strong> Make sure your Google Drive video link is accessible
+                  to <strong>Anyone with the link</strong>. The evaluation team must be able to
+                  view the video without requesting access.
+                </p>
+              </div>
+
               <input
                 id="demoVideoUrl"
                 type="url"
@@ -655,14 +893,9 @@ function ProjectDetailsPage() {
                 value={projectDetails.demoVideoUrl || ''}
                 onChange={(event) => updateProjectField('demoVideoUrl', event.target.value)}
                 aria-invalid={Boolean(errors.demoVideoUrl)}
-                aria-describedby={errors.demoVideoUrl ? 'demoVideoUrl-error' : 'demoVideoUrl-help'}
+                aria-describedby={errors.demoVideoUrl ? 'demoVideoUrl-error' : undefined}
                 className={formControlClass}
               />
-              <p id="demoVideoUrl-help" className="mt-2 text-xs leading-5 text-slate-600">
-                Upload your MP4 demo video (max 100 MB) to your own Google Drive, grant Viewer
-                permission to the evaluation team (keep download/copy enabled), and paste the
-                shareable file link. Folder links are rejected.
-              </p>
               {errors.demoVideoUrl && (
                 <p
                   id="demoVideoUrl-error"
@@ -670,6 +903,148 @@ function ProjectDetailsPage() {
                   className="mt-2 text-xs font-semibold text-rose-700"
                 >
                   {errors.demoVideoUrl}
+                </p>
+              )}
+            </div>
+          </section>
+
+          {/* 03 - Application Documentation */}
+          <section
+            aria-labelledby="documentation-section-heading"
+            className="space-y-4 rounded-2xl border border-[#DDD1FF] bg-gradient-to-br from-white to-[#F5F3FF]/70 p-5 shadow-sm sm:p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 items-center rounded-lg bg-[#F5F2FF] px-2.5 text-xs font-bold text-[#6838E8] ring-1 ring-[#DDD1FF]">
+                  03
+                </span>
+                <div>
+                  <h2
+                    id="documentation-section-heading"
+                    className="text-base font-bold text-[#150A35]"
+                  >
+                    Application Documentation{' '}
+                    <span className="text-rose-600" aria-hidden="true">
+                      *
+                    </span>
+                  </h2>
+                  <p className="mt-0.5 text-sm text-slate-600">
+                    Upload your application&apos;s documentation in DOCX format. The document should
+                    explain your application&apos;s concept, features, functionality, technical
+                    implementation and overall workflow.
+                  </p>
+                </div>
+              </div>
+              <MandatoryBadge />
+            </div>
+
+            <div className="rounded-2xl border border-[#E5DCFF] bg-white p-4 sm:p-5">
+              <input
+                ref={docInputRef}
+                id="documentation"
+                type="file"
+                accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                onChange={handleDocxSelected}
+                className="sr-only"
+              />
+
+              {projectDetails.documentation ? (
+                <div className="flex flex-col gap-3 rounded-xl border border-[#DDD1FF] bg-[#F5F2FF]/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C4DFF] ring-1 ring-[#DDD1FF]">
+                      <FileText size={18} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#150A35]">
+                        {projectDetails.documentation.name}
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                        {formatFileSize(projectDetails.documentation.size) && (
+                          <span className="text-slate-600">
+                            {formatFileSize(projectDetails.documentation.size)}
+                          </span>
+                        )}
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            docUploadStatus.state === 'error'
+                              ? 'bg-rose-100 text-rose-800'
+                              : docUploadStatus.state === 'uploading'
+                                ? 'bg-amber-100 text-amber-800'
+                                : 'bg-emerald-100 text-emerald-800'
+                          }`}
+                        >
+                          {docUploadStatus.state === 'uploading'
+                            ? 'Uploading…'
+                            : docUploadStatus.state === 'error'
+                              ? 'Upload failed'
+                              : docUploadStatus.state === 'uploaded'
+                                ? 'Uploaded'
+                                : 'Ready'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={docUploadStatus.state === 'uploading'}
+                      onClick={() => docInputRef.current?.click()}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#6838E8] transition hover:bg-[#F5F7FC] disabled:opacity-50"
+                    >
+                      <RefreshCw size={13} aria-hidden="true" />
+                      Replace
+                    </button>
+                    <button
+                      type="button"
+                      disabled={docUploadStatus.state === 'uploading'}
+                      onClick={handleRemoveDocx}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
+                    >
+                      <Trash2 size={13} aria-hidden="true" />
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={docUploadStatus.state === 'uploading'}
+                  onClick={() => docInputRef.current?.click()}
+                  className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#DDD1FF] bg-[#F5F7FC]/60 px-4 py-6 text-center transition hover:border-[#A577FF] hover:bg-[#F5F2FF]/60 disabled:opacity-60"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#7C4DFF] shadow-sm ring-1 ring-[#DDD1FF]">
+                    {docUploadStatus.state === 'uploading' ? (
+                      <LoaderCircle size={20} className="animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Upload size={20} aria-hidden="true" />
+                    )}
+                  </span>
+                  <span className="text-sm font-semibold text-[#150A35]">
+                    {docUploadStatus.state === 'uploading'
+                      ? 'Uploading DOCX document…'
+                      : 'Click to upload DOCX documentation'}
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    DOCX format only (max 15 MB)
+                  </span>
+                </button>
+              )}
+
+              {docUploadStatus.message && docUploadStatus.state !== 'idle' && !errors.documentation && (
+                <p
+                  role="status"
+                  className="mt-2 text-xs font-medium text-emerald-700"
+                >
+                  {docUploadStatus.message}
+                </p>
+              )}
+              {errors.documentation && (
+                <p
+                  role="alert"
+                  className="mt-2 text-xs font-semibold text-rose-700"
+                >
+                  {errors.documentation}
                 </p>
               )}
             </div>
@@ -715,8 +1090,7 @@ function ProjectDetailsPage() {
             </p>
           )}
           <p className="rounded-xl border border-[#E0F7FA] bg-[#F5F2FF] px-4 py-3 text-xs leading-5 text-slate-600">
-            Saving a draft stores your form in your account without submitting registration
-            (requires forward migration <code>026_participant_registration_drafts.sql</code>).
+            Your progress is saved as a draft. You can return and complete your registration later.
           </p>
         </form>
       )}

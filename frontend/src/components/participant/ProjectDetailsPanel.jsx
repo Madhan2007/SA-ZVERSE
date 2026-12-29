@@ -227,6 +227,24 @@ function ProjectDetailsPanel({ project, accessToken = null }) {
               )}
               <div className="mt-4">
                 <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                  Application website
+                </h4>
+                {safeWebUrl(project.websiteUrl) ? (
+                  <a
+                    href={safeWebUrl(project.websiteUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex max-w-full items-center gap-1.5 break-all text-sm font-semibold text-[#7C4DFF] transition hover:text-[#A577FF]"
+                  >
+                    <span className="truncate">{safeWebUrl(project.websiteUrl)}</span>
+                    <ExternalLink size={14} className="shrink-0" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <p className="mt-1.5 break-all text-sm text-slate-500">Not provided</p>
+                )}
+              </div>
+              <div className="mt-4">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">
                   Demo video status
                 </h4>
                 <p className="mt-1.5 text-sm font-semibold text-[#150A35]">{demoVideoLabel}</p>

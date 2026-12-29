@@ -145,6 +145,76 @@ def _resolve_leader_id(current_user: dict[str, Any]) -> str:
     return str(user_id)
 
 
+async def _upload_docx_to_supabase_storage(
+    upload: UploadFile,
+    *,
+    file_route_prefix: str = "/api/participant/files",
+    max_bytes: int = MAX_DOCUMENT_UPLOAD_BYTES,
+) -> dict[str, Any]:
+    original_name = Path(upload.filename or "documentation.docx").name
+    if not original_name.lower().endswith(".docx"):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Only .docx files are accepted for application documentation.",
+        )
+    safe_name = "".join(
+        ch if ch.isalnum() or ch in {".", "-", "_"} else "_" for ch in original_name
+    )
+    chunks: list[bytes] = []
+    total_bytes = 0
+    while True:
+        chunk = await upload.read(_UPLOAD_CHUNK_BYTES)
+        if not chunk:
+            break
+        total_bytes += len(chunk)
+        if total_bytes > max_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail="Uploaded documentation exceeds the 15 MB maximum file size.",
+            )
+        chunks.append(chunk)
+
+    if total_bytes == 0:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="The uploaded documentation file is empty.",
+        )
+
+    object_name = f"sb-{uuid.uuid4().hex}_{safe_name}"
+    content_type = (
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    )
+    data = b"".join(chunks)
+    sb = get_supabase_client()
+    try:
+        buckets = sb.storage.list_buckets() or []
+        if not any(getattr(b, "name", None) == "project-documents" for b in buckets):
+            sb.storage.create_bucket("project-documents", options={"public": False})
+    except Exception:
+        pass
+
+    try:
+        sb.storage.from_("project-documents").upload(
+            object_name,
+            data,
+            file_options={"content-type": content_type},
+        )
+    except Exception as exc:
+        logger.exception("Supabase Storage upload failed for %s", object_name)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not store the uploaded documentation file. Please try again.",
+        ) from exc
+
+    return {
+        "fileId": object_name,
+        "name": original_name,
+        "size": total_bytes,
+        "mimeType": content_type,
+        "url": f"{file_route_prefix}/{object_name}",
+    }
+
+
 async def _persist_uploaded_file(
     upload: UploadFile,
     upload_root: Path,
@@ -465,6 +535,15 @@ async def submit_registration(
     created_upload_paths: list[Path] = []
     upload_root: Path | None = None
     try:
+        if is_supabase_mode and not settings.allow_local_uploads and pending_doc_file is not None:
+            uploaded_docs.append(
+                await _upload_docx_to_supabase_storage(
+                    pending_doc_file,
+                    file_route_prefix=file_route_prefix,
+                )
+            )
+            pending_doc_file = None
+
         should_save_demo_file = bool(pending_demo_file and not demo_video_url)
         if (
             pending_arch_file
@@ -576,6 +655,7 @@ async def submit_registration(
                 objectives=parsed.project.objectives,
                 technologies=parsed.project.technologies,
                 github_url=parsed.project.github_url,
+                website_url=parsed.project.website_url or "",
                 demo_video_url=demo_video_url,
                 drive_file_id=drive_file_id,
                 arch_json=arch_json,
@@ -2069,8 +2149,10 @@ async def save_participant_registration_draft(
         "objectives",
         "technologies",
         "githubUrl",
+        "websiteUrl",
         "demoVideoUrl",
         "driveFolderUrl",
+        "documentation",
         "teamDetails",
     }
     sanitized = {k: v for k, v in draft_data.items() if k in allowed_keys}
@@ -2107,6 +2189,50 @@ async def save_participant_registration_draft(
         ) from exc
 
     return {"draft": sanitized, "updatedAt": now, "saved": True}
+
+
+@router.post("/registration-draft/documentation")
+async def upload_draft_documentation(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+    current_user: dict[str, Any] = Depends(require_roles("participant")),
+) -> dict[str, Any]:
+    """Upload a .docx application documentation file for a pre-registration draft."""
+    form = await request.form()
+    upload = form.get("documentation") or form.get("file")
+    if not isinstance(upload, UploadFile) or not upload.filename:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Select a valid .docx documentation file to upload.",
+        )
+
+    is_supabase_mode = settings.auth_mode.lower() == "supabase"
+    file_route_prefix = "/api/participant/files"
+    if is_supabase_mode:
+        uploaded_meta = await _upload_docx_to_supabase_storage(
+            upload,
+            file_route_prefix=file_route_prefix,
+        )
+    elif settings.allow_local_uploads:
+        filename = Path(upload.filename).name.strip()
+        if not filename.lower().endswith(".docx"):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Only .docx files are accepted for application documentation.",
+            )
+        uploaded_meta = await _persist_uploaded_file(
+            upload,
+            settings.upload_path,
+            file_route_prefix=file_route_prefix,
+            max_bytes=MAX_DOCUMENT_UPLOAD_BYTES,
+        )
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Document upload storage is currently unavailable.",
+        )
+
+    return {"file": uploaded_meta, "uploaded": True}
 
 
 @router.delete("/registration-draft")

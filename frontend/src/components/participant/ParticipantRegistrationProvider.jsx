@@ -22,6 +22,7 @@ const createInitialProjectDetails = () => ({
   demoVideo: null,
   demoVideoUrl: '',
   githubUrl: '',
+  websiteUrl: '',
   documentation: null,
   supportingFiles: [],
 })
