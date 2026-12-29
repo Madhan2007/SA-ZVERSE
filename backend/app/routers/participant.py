@@ -1386,6 +1386,10 @@ async def submit_demo_video(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),
             ) from exc
+        adapter.check_video_edit(
+            verified_project_id, source_video_url,
+            copy_retry=drive_playback_service.is_organizer_copy_configured(),
+        )
         stored_file_id = source_file_id
         copied_to_org = False
         copied_file_id: str | None = None

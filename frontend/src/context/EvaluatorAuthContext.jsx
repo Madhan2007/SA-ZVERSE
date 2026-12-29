@@ -1,10 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { initialRequest } from "../utils/initialRequest";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { clearAuthToken, getAuthToken, setAuthToken } from "../services/evaluatorService";
 import { IS_MOCK_MODE, login as repoLogin, logout as repoLogout, getCurrentEvaluator } from "../services/evaluatorRepository";
 import { isSupabaseAuthProviderEnabled, signInWithSupabase } from "../services/supabaseAuthService";
 import { useEntryFlow } from "./useEntryFlow";
 
-const EvaluatorAuthContext = createContext(null);
+import { EvaluatorAuthContext } from "./useEvaluatorAuth";
 
 /**
  * Authentication state is isolated here so screens only consume context values.
@@ -40,11 +41,9 @@ export function EvaluatorAuthProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }, [entrySession?.accessToken, entrySession?.user?.role]);
+  }, [entrySession]);
 
-  useEffect(() => {
-    refreshProfile();
-  }, [refreshProfile]);
+  useEffect(() => initialRequest(refreshProfile), [refreshProfile]);
 
   const login = useCallback(async (identifier, password) => {
     setError(null);
@@ -111,12 +110,4 @@ export function EvaluatorAuthProvider({ children }) {
   );
 
   return <EvaluatorAuthContext.Provider value={value}>{children}</EvaluatorAuthContext.Provider>;
-}
-
-export function useEvaluatorAuth() {
-  const context = useContext(EvaluatorAuthContext);
-  if (!context) {
-    throw new Error("useEvaluatorAuth must be used within EvaluatorAuthProvider");
-  }
-  return context;
 }

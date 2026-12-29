@@ -1,3 +1,4 @@
+import { initialRequest } from "../../utils/initialRequest";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import {
@@ -75,9 +76,7 @@ export default function Level2Ranking() {
     }
   }, []);
 
-  useEffect(() => {
-    loadRankings();
-  }, [loadRankings]);
+  useEffect(() => initialRequest(loadRankings), [loadRankings]);
 
   const handleAdjustRank = async (teamId, payload) => {
     setAdjusting(true);

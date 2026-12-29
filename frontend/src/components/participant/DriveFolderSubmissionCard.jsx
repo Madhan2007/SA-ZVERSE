@@ -8,7 +8,7 @@ import {
   LoaderCircle,
   ShieldCheck,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import DashboardCard from './DashboardCard.jsx'
 import DashboardStatusBadge from './DashboardStatusBadge.jsx'
 import {
@@ -52,16 +52,15 @@ function DriveFolderSubmissionCard({
 }) {
   const existingFolderUrl = project?.driveFolderUrl || project?.driveFolder?.folderUrl || ''
   const existingFolder = project?.driveFolder || null
-  const [folderUrl, setFolderUrl] = useState(existingFolderUrl)
+  const [edit, setEdit] = useState(null)
+  const folderUrl = edit?.original === existingFolderUrl ? edit.value : existingFolderUrl
+  const setFolderUrl = value => setEdit({ original: existingFolderUrl, value })
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [missingFiles, setMissingFiles] = useState([])
   const [successMessage, setSuccessMessage] = useState('')
   const [localResult, setLocalResult] = useState(null)
 
-  useEffect(() => {
-    setFolderUrl(existingFolderUrl)
-  }, [existingFolderUrl])
 
   const activeFolder = localResult || existingFolder
   const savedUrl = activeFolder?.folderUrl || existingFolderUrl

@@ -227,9 +227,9 @@ def _build_store() -> dict[str, list[dict]]:
             {"id": PROJ_3_ID, "team_id": TEAM_3_ID, "hackathon_id": HACK_ID, "domain_id": DOM_1_ID, "project_title": "NoVideo AI"},
         ],
         "project_submissions": [
-            {"id": "sub-1", "project_id": PROJ_1_ID, "submission_status": "submitted", "copy_status": "none"},
-            {"id": "sub-2", "project_id": PROJ_2_ID, "submission_status": "submitted", "copy_status": "none"},
-            {"id": "sub-3", "project_id": PROJ_3_ID, "submission_status": "submitted", "copy_status": "none"},
+            {"id": "sub-1", "project_id": PROJ_1_ID, "submission_status": "draft", "copy_status": "none"},
+            {"id": "sub-2", "project_id": PROJ_2_ID, "submission_status": "draft", "copy_status": "none"},
+            {"id": "sub-3", "project_id": PROJ_3_ID, "submission_status": "draft", "copy_status": "none"},
         ],
         "project_documents": [],
         "project_links": [],

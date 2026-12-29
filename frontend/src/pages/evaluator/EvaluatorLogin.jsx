@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { useEvaluatorAuth } from "../../context/EvaluatorAuthContext";
+import { useEvaluatorAuth } from "../../context/useEvaluatorAuth";
 import { InlineAlert } from "../../components/evaluator/EvaluatorUI";
 
 export default function EvaluatorLogin() {

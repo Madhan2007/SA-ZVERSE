@@ -1,3 +1,4 @@
+import { initialRequest } from "../utils/initialRequest";
 import { useCallback, useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import EvaluatorSidebar from "../components/evaluator/EvaluatorSidebar";
@@ -23,9 +24,7 @@ export default function EvaluatorLayout() {
     if (notificationsResult.status === "fulfilled") setNotifications(notificationsResult.value || []);
   }, []);
 
-  useEffect(() => {
-    loadShellData();
-  }, [loadShellData, refreshKey]);
+  useEffect(() => initialRequest(loadShellData), [loadShellData, refreshKey]);
 
   return (
     <div className="app-backdrop app-grid min-h-screen text-slate-200">

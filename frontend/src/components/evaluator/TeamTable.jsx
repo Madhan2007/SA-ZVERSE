@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -75,10 +75,6 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
     });
   }, [teams, search, domain, submissionStatus, evaluationStatus, sort]);
 
-  useEffect(() => {
-    setPage(1);
-  }, [search, domain, submissionStatus, evaluationStatus, sort]);
-
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
@@ -90,6 +86,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
     evaluationStatus !== "ALL";
 
   const clearFilters = () => {
+    setPage(1);
     setSearch("");
     setDomain("ALL");
     setSubmissionStatus("ALL");
@@ -97,6 +94,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
   };
 
   const toggleSort = (key) => {
+    setPage(1);
     setSort((current) =>
       current.key === key
         ? { key, direction: current.direction === "asc" ? "desc" : "asc" }
@@ -130,7 +128,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             <input
               type="search"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => { setPage(1); setSearch(e.target.value); }}
               placeholder="Search team ID, name, or project..."
               className="input-field pl-9"
               aria-label="Search teams"
@@ -139,7 +137,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-nowrap lg:items-center">
             <select
               value={domain}
-              onChange={(e) => setDomain(e.target.value)}
+              onChange={(e) => { setPage(1); setDomain(e.target.value); }}
               className="input-field py-2 text-xs lg:w-auto lg:min-w-[136px]"
               aria-label="Filter by domain"
             >
@@ -152,7 +150,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             </select>
             <select
               value={submissionStatus}
-              onChange={(e) => setSubmissionStatus(e.target.value)}
+              onChange={(e) => { setPage(1); setSubmissionStatus(e.target.value); }}
               className="input-field py-2 text-xs lg:w-auto lg:min-w-[144px]"
               aria-label="Filter by submission status"
             >
@@ -162,7 +160,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             </select>
             <select
               value={evaluationStatus}
-              onChange={(e) => setEvaluationStatus(e.target.value)}
+              onChange={(e) => { setPage(1); setEvaluationStatus(e.target.value); }}
               className="input-field col-span-2 py-2 text-xs sm:col-span-1 lg:w-auto lg:min-w-[160px]"
               aria-label="Filter by evaluation status"
             >

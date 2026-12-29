@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
   AlertCircle,
@@ -16,7 +16,16 @@ import { formatDateTime } from "../../utils/evaluatorFormat";
 import { cn } from "../../utils/cn";
 import { Modal, StatusBadge } from "./EvaluatorUI";
 
-export default function EvaluationRubric({
+const emptyCriteria = [];
+
+export default function EvaluationRubric(props) {
+  const { evaluation, rubric } = props;
+  const revision = JSON.stringify([evaluation?.id, evaluation?.updatedAt, evaluation?.finalizedAt,
+    evaluation?.scores, evaluation?.comments, rubric?.criteria?.map(item => item.id)]);
+  return <RubricEditor key={revision} {...props} />;
+}
+
+function RubricEditor({
   rubric,
   evaluation,
   saving = false,
@@ -28,7 +37,7 @@ export default function EvaluationRubric({
   onFinalize,
   onRequestCorrection,
 }) {
-  const criteria = rubric?.criteria || [];
+  const criteria = rubric?.criteria || emptyCriteria;
 
   const evaluationStatus = String(
     evaluation?.status || "NOT_STARTED"
@@ -46,8 +55,10 @@ export default function EvaluationRubric({
 
   const editable = !isFinalized;
 
-  const [scores, setScores] = useState({});
-  const [comments, setComments] = useState("");
+  const [scores, setScores] = useState(() => Object.fromEntries(
+    criteria.map(({ id }) => [id, evaluation?.scores?.[id] ?? ""])
+  ));
+  const [comments, setComments] = useState(evaluation?.comments || "");
 
   const [touched, setTouched] = useState({});
 
@@ -59,27 +70,6 @@ export default function EvaluationRubric({
 
   const [actionError, setActionError] = useState("");
   const [actionSuccess, setActionSuccess] = useState("");
-
-  // Initialize evaluation data
-  useEffect(() => {
-    const initialScores = {};
-
-    criteria.forEach((criterion) => {
-      initialScores[criterion.id] =
-        evaluation?.scores?.[criterion.id] ?? "";
-    });
-
-    setScores(initialScores);
-    setComments(evaluation?.comments || "");
-    setTouched({});
-    setActionError("");
-    setActionSuccess("");
-  }, [
-    evaluation?.id,
-    evaluation?.updatedAt,
-    evaluation?.finalizedAt,
-    rubric?.criteria,
-  ]);
 
   // Calculate maximum marks
   const maxTotal = useMemo(() => {

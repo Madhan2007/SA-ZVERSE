@@ -43,14 +43,22 @@ function AuthCallbackPage() {
           throw new Error('Email verification is temporarily unavailable. Please try again later.')
         }
 
-        const pkceCode = queryParams.get('code')
+        const pkceCode = queryParams.get('code')?.trim()
+        const implicitToken = hashParams.get('access_token')
+        if (!pkceCode && !implicitToken) {
+          throw new Error('Open the latest verification link from your email, or sign in to check your account.')
+        }
         if (pkceCode) {
           const supabase = getSupabaseClient()
           const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(pkceCode)
           if (exchangeError) throw exchangeError
         }
 
-        return getCurrentSupabaseSession()
+        const restored = await getCurrentSupabaseSession()
+        if (implicitToken && implicitToken !== restored?.accessToken) {
+          throw new Error('This verification link does not match your session. Request a fresh link.')
+        }
+        return restored
       })()
     }
 
@@ -77,8 +85,8 @@ function AuthCallbackPage() {
           return
         }
 
-        setStatus('confirmed')
-        setMessage('Your email has been verified. Please sign in to continue.')
+        setStatus('error')
+        setMessage('Verification could not be confirmed. Sign in or request a new email link.')
       } catch (err) {
         if (!active) return
         setStatus('error')

@@ -1,5 +1,5 @@
 import { CalendarClock, DoorClosed, DoorOpen, ShieldCheck, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
   isAdminRegistrationControlConfigured,
   updateHackathonRegistrationStatus,
@@ -37,12 +37,6 @@ function AdminRegistrationControlPanel({
   const [busy, setBusy] = useState(false)
   const [feedback, setFeedback] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
-
-  useEffect(() => {
-    if (eventConfiguration) {
-      setLocalConfig(eventConfiguration)
-    }
-  }, [eventConfiguration])
 
   const activeConfig = eventConfiguration || localConfig
   const hackathonId = String(activeConfig?.hackathonId || activeConfig?.id || '').trim()

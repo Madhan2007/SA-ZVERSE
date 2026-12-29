@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "../../utils/cn";
-import { useEvaluatorAuth } from "../../context/EvaluatorAuthContext";
+import { useEvaluatorAuth } from "../../context/useEvaluatorAuth";
 
 const NAV_ITEMS = [
   { to: "/evaluator/dashboard", label: "Dashboard", icon: LayoutDashboard },

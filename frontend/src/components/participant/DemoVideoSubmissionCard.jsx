@@ -1,6 +1,6 @@
 import DriveDemo from '../DriveDemo.jsx'
 import { Video } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import DashboardCard from './DashboardCard.jsx'
 import DashboardStatusBadge from './DashboardStatusBadge.jsx'
 import DemoVideoGuidelines, { MandatoryBadge } from './DemoVideoGuidelines.jsx'
@@ -33,14 +33,13 @@ function DemoVideoSubmissionCard({
     project?.copiedFileUrl || project?.organizerVideoCopy?.copiedFileUrl || ''
   const existingFileId =
     project?.driveFileId || project?.demoVideo?.fileId || extractGoogleDriveFileId(existingUrl)
-  const [videoUrl, setVideoUrl] = useState(existingUrl)
+  const [edit, setEdit] = useState(null)
+  const videoUrl = edit?.original === existingUrl ? edit.value : existingUrl
+  const setVideoUrl = value => setEdit({ original: existingUrl, value })
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [confirmation, setConfirmation] = useState(null)
 
-  useEffect(() => {
-    setVideoUrl(existingUrl)
-  }, [existingUrl])
 
   const endpointReady = isDemoVideoEndpointConfigured()
   const savedUrl = confirmation?.demoVideoUrl || existingUrl

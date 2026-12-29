@@ -1,3 +1,4 @@
+import { initialRequest } from "../../utils/initialRequest";
 import DriveDemo from '../../components/DriveDemo.jsx'
 import { directDemoLink } from '../../utils/driveUrl.js'
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -69,6 +70,10 @@ function InfoTile({ icon: Icon, label, value }) {
 
 export default function Level1Evaluation() {
   const { teamId } = useParams();
+  return <ReviewWorkspace key={teamId || "list"} teamId={teamId} />;
+}
+
+function ReviewWorkspace({ teamId }) {
   const navigate = useNavigate();
   const outletContext = useOutletContext() || {};
   const refreshShell = outletContext.refreshShell;
@@ -104,19 +109,7 @@ export default function Level1Evaluation() {
     };
   }, [streamUrl]);
 
-  useEffect(() => {
-    setStreamError("");
-    setStreamLoading(false);
-    setStreamProgress({ loadedBytes: 0, totalBytes: null });
-    setStreamController((prev) => {
-      if (prev) prev.abort();
-      return null;
-    });
-    setStreamUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return "";
-    });
-  }, [teamId]);
+  useEffect(() => () => streamController?.abort(), [streamController]);
 
   const handleCancelStream = () => {
     if (streamController) {
@@ -267,12 +260,9 @@ export default function Level1Evaluation() {
   // ---------------------------------------------------------------------------
 
   useEffect(() => {
-    if (teamId) {
-      loadReview();
-    } else {
-      loadTeamList();
-    }
+    const cancel = initialRequest(teamId ? loadReview : loadTeamList);
     return () => {
+      cancel();
       if (reviewControllerRef.current) {
         reviewControllerRef.current.abort();
         reviewControllerRef.current = null;

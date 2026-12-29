@@ -297,3 +297,21 @@ def test_link_submission_does_not_use_installed_credentials(copy_env, monkeypatc
     assert sub["copy_status"] == "submitted"
     assert not sub.get("copied_file_id")
     copy.assert_not_called()
+
+
+@pytest.mark.parametrize("phase", ["submitted", "under_review", "evaluated"])
+def test_locked_submission_rejects_link_replacement(copy_env, phase):
+    client, store = copy_env
+    registration = client.post("/api/participant/registration", json=_reg_payload())
+    assert registration.status_code == 201
+    row = store["project_submissions"][0]
+    row["submission_status"] = phase
+    saved = row.copy()
+    links = [item.copy() for item in store["project_links"]]
+    response = client.post("/api/participant/demo-video", json={
+        "team_id": registration.json()["teamId"],
+        "demo_video_url": "https://drive.google.com/file/d/SecondSample12345/view",
+    })
+    assert response.status_code == 409
+    assert row == saved
+    assert store["project_links"] == links

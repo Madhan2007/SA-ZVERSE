@@ -8,7 +8,7 @@ import {
   Menu,
   ShieldCheck,
 } from "lucide-react";
-import { useEvaluatorAuth } from "../../context/EvaluatorAuthContext";
+import { useEvaluatorAuth } from "../../context/useEvaluatorAuth";
 import { formatDateTime } from "../../utils/evaluatorFormat";
 import { StatusBadge } from "./EvaluatorUI";
 import { mockControls } from "../../services/evaluatorRepository";

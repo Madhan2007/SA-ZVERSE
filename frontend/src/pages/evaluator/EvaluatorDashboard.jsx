@@ -1,3 +1,4 @@
+import { initialRequest } from "../../utils/initialRequest";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -52,10 +53,7 @@ export default function EvaluatorDashboard() {
     }
   }, []);
 
-  useEffect(() => {
-    loadSummary();
-    loadTeams();
-  }, [loadSummary, loadTeams]);
+  useEffect(() => initialRequest(() => { loadSummary(); loadTeams(); }), [loadSummary, loadTeams]);
 
   const level2 = summary?.level2Status;
 

@@ -77,7 +77,6 @@ function ParticipantSignUpPage() {
   useEffect(() => {
     const cleaned = form.username.trim()
     if (!cleaned) {
-      setUsernameStatus({ state: 'idle', message: '' })
       return undefined
     }
     if (!usernamePattern.test(cleaned)) {
@@ -87,7 +86,6 @@ function ParticipantSignUpPage() {
       return () => clearTimeout(timer)
     }
     if (participantDemoAuth) {
-      setUsernameStatus({ state: 'idle', message: '' })
       return undefined
     }
     const controller = new AbortController()
@@ -116,6 +114,7 @@ function ParticipantSignUpPage() {
 
   const updateField = (field, value) => {
     const updatedForm = { ...form, [field]: value }
+    if (field === 'username') setUsernameStatus({ state: 'idle', message: '' })
     setForm(updatedForm)
     setErrors((current) => ({
       ...current,

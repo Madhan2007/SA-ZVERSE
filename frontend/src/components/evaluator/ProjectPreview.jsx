@@ -50,19 +50,29 @@ function shouldUseDrivePreview(fileObj) {
 
 export default function ProjectPreview({ project }) {
   const [activeTab, setActiveTab] = useState("architecture");
-  const [imageStatus, setImageStatus] = useState("loading");
+  const revision = JSON.stringify([project?.teamId, project?.id, activeTab,
+    project?.architectureImages?.[0]?.fileId, project?.architectureImageUrl,
+    project?.documentation?.fileId, project?.presentation?.fileId, project?.demoVideo?.fileId,
+    directDemoLink(project)]);
+  return <PreviewPanel key={revision} project={project} activeTab={activeTab} setActiveTab={setActiveTab} />;
+}
+
+function PreviewPanel({ project, activeTab, setActiveTab }) {
+  const hasImage = project?.architectureImages?.[0]?.fileId ||
+    (project?.architectureImageUrl && (IS_MOCK_MODE || !String(project.architectureImageUrl).startsWith("/api/")));
+  const [imageStatus, setImageStatus] = useState(hasImage ? "loading" : "empty");
   const [imageRetry, setImageRetry] = useState(0);
   const [archAuthorizedUrl, setArchAuthorizedUrl] = useState(null);
   const [archIsPreviewFrame, setArchIsPreviewFrame] = useState(false);
-  const [pdfStatus, setPdfStatus] = useState("idle");
+  const [pdfStatus, setPdfStatus] = useState(project?.documentation?.fileId ? "loading" : "idle");
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfError, setPdfError] = useState("");
   const [pdfRetry, setPdfRetry] = useState(0);
-  const [pptStatus, setPptStatus] = useState("idle");
+  const [pptStatus, setPptStatus] = useState(project?.presentation?.fileId ? "loading" : "idle");
   const [pptUrl, setPptUrl] = useState(null);
   const [pptError, setPptError] = useState("");
   const [pptRetry, setPptRetry] = useState(0);
-  const [videoStatus, setVideoStatus] = useState("loading");
+  const [videoStatus, setVideoStatus] = useState(project?.demoVideo?.fileId ? "loading" : "empty");
   const [videoRetry, setVideoRetry] = useState(0);
   const [videoBlobUrl, setVideoBlobUrl] = useState(null);
   const [videoPreviewUrl, setVideoPreviewUrl] = useState(null);
@@ -115,56 +125,21 @@ export default function ProjectPreview({ project }) {
   }, [revokeArchUrl, revokePdfUrl, revokePptUrl, revokeVideoUrl]);
 
   useEffect(() => {
-    setImageStatus(
-      project?.architectureImages?.[0]?.fileId ||
-        (project?.architectureImageUrl &&
-          !String(project.architectureImageUrl).startsWith("/api/"))
-        ? "loading"
-        : "empty"
-    );
-    setArchAuthorizedUrl(null);
-    setArchIsPreviewFrame(false);
-    setVideoStatus(project?.demoVideo?.fileId ? "loading" : "empty");
-    setPdfStatus("idle");
-    setPdfUrl(null);
-    setPdfError("");
-    setPptStatus("idle");
-    setPptUrl(null);
-    setPptError("");
-    setVideoBlobUrl(null);
-    setVideoPreviewUrl(null);
-    setVideoError("");
-    revokeArchUrl();
-    revokePdfUrl();
-    revokePptUrl();
-    revokeVideoUrl();
-  }, [project, revokeArchUrl, revokePdfUrl, revokePptUrl, revokeVideoUrl]);
-
-  useEffect(() => {
-    if (activeTab !== "architecture") return undefined;
-
-    if (!architectureFile?.fileId) {
-      if (!project?.architectureImageUrl) {
-        setImageStatus("empty");
-      } else if (!IS_MOCK_MODE && String(project.architectureImageUrl).startsWith("/api/")) {
-        setImageStatus("empty");
-      } else {
-        setImageStatus("loading");
-      }
-      return undefined;
-    }
+    if (activeTab !== "architecture" || !architectureFile?.fileId) return undefined;
 
     if (IS_MOCK_MODE) {
       return undefined;
     }
     let cancelled = false;
-    setImageStatus("loading");
     revokeArchUrl();
 
     fetchAuthorizedFile(architectureFile.fileId, teamId)
       .then(resolveAuthorizedAsset)
       .then((asset) => {
-        if (cancelled) return;
+        if (cancelled) {
+          if (asset.kind === "blob") URL.revokeObjectURL(asset.url);
+          return;
+        }
         if (asset.kind === "blob") {
           archObjectUrlRef.current = asset.url;
           setArchIsPreviewFrame(false);
@@ -187,19 +162,16 @@ export default function ProjectPreview({ project }) {
   // In API mode, fetch the private video through the authenticated backend endpoint
   useEffect(() => {
     if (driveLink || IS_MOCK_MODE || activeTab !== "demo") return undefined;
-    if (!demoVideo?.fileId) {
-      setVideoStatus("empty");
-      return undefined;
-    }
+    if (!demoVideo?.fileId) return undefined;
     let cancelled = false;
-    setVideoStatus("loading");
-    setVideoError("");
-    setVideoPreviewUrl(null);
     revokeVideoUrl();
     fetchAuthorizedFile(demoVideo.fileId, teamId)
       .then(resolveAuthorizedAsset)
       .then((asset) => {
-        if (cancelled) return;
+        if (cancelled) {
+          if (asset.kind === "blob") URL.revokeObjectURL(asset.url);
+          return;
+        }
         if (asset.kind === "preview") {
           setVideoPreviewUrl(asset.url);
           setVideoStatus("ready");
@@ -221,15 +193,16 @@ export default function ProjectPreview({ project }) {
   useEffect(() => {
     if (activeTab !== "documentation" || !documentation?.fileId) return undefined;
     let cancelled = false;
-    setPdfStatus("loading");
-    setPdfError("");
     revokePdfUrl();
 
     const docMode = shouldUseDrivePreview(documentation) ? { mode: "preview" } : {};
     fetchAuthorizedFile(documentation.fileId, teamId, docMode)
       .then(resolveAuthorizedAsset)
       .then((asset) => {
-        if (cancelled) return;
+        if (cancelled) {
+          if (asset.kind === "blob") URL.revokeObjectURL(asset.url);
+          return;
+        }
         if (asset.kind === "blob") {
           pdfObjectUrlRef.current = asset.url;
         }
@@ -250,8 +223,6 @@ export default function ProjectPreview({ project }) {
   useEffect(() => {
     if (activeTab !== "presentation" || !presentation?.fileId) return undefined;
     let cancelled = false;
-    setPptStatus("loading");
-    setPptError("");
     revokePptUrl();
 
     const pptMode =
@@ -261,7 +232,10 @@ export default function ProjectPreview({ project }) {
     fetchAuthorizedFile(presentation.fileId, teamId, pptMode)
       .then(resolveAuthorizedAsset)
       .then((asset) => {
-        if (cancelled) return;
+        if (cancelled) {
+          if (asset.kind === "blob") URL.revokeObjectURL(asset.url);
+          return;
+        }
         if (asset.kind === "blob") {
           pptObjectUrlRef.current = asset.url;
         }
@@ -448,7 +422,7 @@ export default function ProjectPreview({ project }) {
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => setPdfRetry((n) => n + 1)}
+                  onClick={() => { setPdfStatus("loading"); setPdfRetry((n) => n + 1); }}
                 >
                   <RefreshCw className="h-4 w-4" />
                   Retry access
@@ -507,7 +481,7 @@ export default function ProjectPreview({ project }) {
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => setPptRetry((n) => n + 1)}
+                  onClick={() => { setPptStatus("loading"); setPptRetry((n) => n + 1); }}
                 >
                   <RefreshCw className="h-4 w-4" />
                   Retry access

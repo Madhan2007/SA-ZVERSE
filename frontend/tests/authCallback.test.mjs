@@ -203,7 +203,7 @@ test('StrictMode replay with delayed getCurrentSupabaseSession resolves, adopts 
   let sessionCalls = 0
 
   const h = await createAuthCallbackHarness({
-    hash: '#access_token=tok&type=signup',
+    hash: '#access_token=tok-123&type=signup',
     getCurrentSupabaseSession: () => {
       sessionCalls += 1
       return sessionDeferred.promise
@@ -332,7 +332,7 @@ test('URL error parameter transitions immediately to error state', async () => {
 test('Rejected getCurrentSupabaseSession transitions to error state under StrictMode', async () => {
   const sessionDeferred = deferred()
   const h = await createAuthCallbackHarness({
-    hash: '#access_token=tok&type=signup',
+    hash: '#access_token=tok-123&type=signup',
     getCurrentSupabaseSession: () => sessionDeferred.promise,
   })
 
@@ -347,3 +347,18 @@ test('Rejected getCurrentSupabaseSession transitions to error state under Strict
     h.restore()
   }
 })
+
+for (const [label, options] of [
+  ['empty callback with a pre-existing session', { getCurrentSupabaseSession: async () => ({accessToken: 'old', user: {role: 'participant'}}) }],
+  ['code without a session', { search: '?code=unused' }],
+  ['callback with a mismatched session', { hash: '#access_token=new', getCurrentSupabaseSession: async () => ({accessToken: 'old', user: {role: 'participant'}}) }],
+]) {
+  test(label + ' does not confirm email', async () => {
+    const h = await createAuthCallbackHarness(options)
+    try {
+      h.replayStrictMode()
+      await flushMicrotasks()
+      assert.equal(h.status, 'error')
+    } finally { h.restore() }
+  })
+}

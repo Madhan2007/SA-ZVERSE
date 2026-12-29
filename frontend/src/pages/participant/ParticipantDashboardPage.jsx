@@ -159,7 +159,6 @@ function ParticipantDashboardPage() {
   }
 
   const handleRefresh = () => {
-    setDashboard(null)
     setLoadError('')
     setLoadState(endpointConfigured ? 'loading' : 'unconfigured')
     setRefreshCount((count) => count + 1)
@@ -383,7 +382,7 @@ function ParticipantDashboardPage() {
                 teamId={displayedTeamId}
                 project={project}
                 driveShareEmail={dashboard?.driveShareEmail || ''}
-                demoVideoLocked={effectiveDemoVideoLocked}
+                demoVideoLocked={!dashboardLoaded || effectiveDemoVideoLocked}
                 demoVideoLockReason={dashboard?.demoVideoLockReason || ''}
                 isFinalized={projectFinalized}
                 accessToken={session?.accessToken || null}

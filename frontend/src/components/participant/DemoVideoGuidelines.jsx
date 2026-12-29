@@ -54,7 +54,7 @@ export function MandatoryBadge({ className = '' }) {
   )
 }
 
-function DemoVideoGuidelines({ driveShareEmail = '', showDriveHelp = true }) {
+function DemoVideoGuidelines({ showDriveHelp = true }) {
   return (
     <div className="space-y-4">
       <section

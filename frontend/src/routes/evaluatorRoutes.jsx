@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import { EvaluatorAuthProvider, useEvaluatorAuth } from "../context/EvaluatorAuthContext";
+import { useEvaluatorAuth } from "../context/useEvaluatorAuth";
+import { EvaluatorAuthProvider } from "../context/EvaluatorAuthContext";
 import EvaluatorLayout from "../layouts/EvaluatorLayout";
 import EvaluatorLogin from "../pages/evaluator/EvaluatorLogin";
 import EvaluatorDashboard from "../pages/evaluator/EvaluatorDashboard";
@@ -9,7 +10,7 @@ import Level2Ranking from "../pages/evaluator/Level2Ranking";
 import EvaluationHistory from "../pages/evaluator/EvaluationHistory";
 import "../styles/evaluator.css";
 
-export const EVALUATOR_PATHS = {
+const EVALUATOR_PATHS = {
   login: "/evaluator/login",
   dashboard: "/evaluator/dashboard",
   level1: "/evaluator/level1",

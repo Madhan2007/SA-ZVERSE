@@ -1221,8 +1221,8 @@ class ParticipantSupabaseAdapter:
                     "video_file_id": drive_file_id,
                     "source_video_url": demo_video_url if is_external_drive_video else None,
                     "copy_status": "submitted" if is_external_drive_video else "none",
-                    "submission_status": "submitted",
-                    "submitted_at": now_iso,
+                    "submission_status": "submitted" if has_drive_video else "draft",
+                    "submitted_at": now_iso if has_drive_video else None,
                 }
                 if folder_record:
                     sub_payload["drive_folder_url"] = folder_record.get("folderUrl")
@@ -1825,6 +1825,14 @@ class ParticipantSupabaseAdapter:
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=lock_reason)
         return target_team_id, project_id
 
+    def check_video_edit(self, project_id: str, url: str, *, copy_retry: bool = False):
+        row = self.db.project_submissions.get_by_project(project_id)
+        if row and row.get("submission_status") != "draft":
+            if not (copy_retry and row.get("submission_status") == "submitted"
+                    and row.get("source_video_url") == url):
+                raise HTTPException(status_code=409, detail="This submission is locked. The video link cannot be changed.")
+        return row
+
     def record_demo_video_copy_failure(
         self,
         current_user: dict[str, Any],
@@ -1839,7 +1847,7 @@ class ParticipantSupabaseAdapter:
         _, project_id = self.require_writable_demo_video_target(
             current_user, team_id=team_id
         )
-        existing_sub = self.db.project_submissions.get_by_project(project_id)
+        existing_sub = self.check_video_edit(project_id, demo_video_url, copy_retry=True)
         if existing_sub:
             existing_status = str(existing_sub.get("copy_status") or "").strip().lower()
             has_existing_copy = (
@@ -1850,8 +1858,8 @@ class ParticipantSupabaseAdapter:
             if has_existing_copy:
                 # Preserve the working verified copy if a replacement attempt fails.
                 return
-            self.db.project_submissions.update(
-                str(existing_sub["id"]),
+            self.db.project_submissions.update_video(
+                existing_sub,
                 {
                     "source_video_url": demo_video_url,
                     "copy_status": "failed",
@@ -1906,7 +1914,7 @@ class ParticipantSupabaseAdapter:
         response_updated_at = persisted_copied_at or utc_now_iso()
         effective_stored_file_id = effective_copied_file_id or stored_file_id
 
-        existing_sub = self.db.project_submissions.get_by_project(project_id)
+        existing_sub = self.check_video_edit(project_id, demo_video_url, copy_retry=copied_to_organizer)
         submission_updates: dict[str, Any] = {
             "video_url": demo_video_url,
             "video_file_id": effective_stored_file_id,
@@ -1920,10 +1928,8 @@ class ParticipantSupabaseAdapter:
             submission_updates["copied_file_name"] = str(copied_file_name)
 
         if existing_sub:
-            self.db.project_submissions.update(
-                str(existing_sub["id"]),
-                submission_updates,
-            )
+            if not self.db.project_submissions.update_video(existing_sub, submission_updates):
+                raise HTTPException(status_code=409, detail="Submission changed. Refresh before trying again.")
         else:
             self.db.project_submissions.create(
                 {

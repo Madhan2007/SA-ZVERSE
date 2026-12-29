@@ -1,3 +1,4 @@
+import { initialRequest } from "../../utils/initialRequest";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -93,9 +94,7 @@ export default function EvaluationHistory() {
     }
   }, []);
 
-  useEffect(() => {
-    loadHistory();
-  }, [loadHistory]);
+  useEffect(() => initialRequest(loadHistory), [loadHistory]);
 
   const domains = useMemo(
     () => Array.from(new Set(rows.map((r) => r.domain).filter(Boolean))).sort(),
@@ -120,10 +119,6 @@ export default function EvaluationHistory() {
     });
   }, [rows, search, domain, evalStatus, rankStatus, sort]);
 
-  useEffect(() => {
-    setPage(1);
-  }, [search, domain, evalStatus, rankStatus, sort]);
-
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
@@ -145,6 +140,7 @@ export default function EvaluationHistory() {
   };
 
   const toggleSort = (key) => {
+    setPage(1);
     setSort((current) =>
       current.key === key
         ? { key, direction: current.direction === "asc" ? "desc" : "asc" }
@@ -169,7 +165,7 @@ export default function EvaluationHistory() {
               <input
                 type="search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => { setPage(1); setSearch(e.target.value); }}
                 placeholder="Search team ID, name, or project..."
                 className="input-field pl-9"
                 aria-label="Search history"
@@ -178,7 +174,7 @@ export default function EvaluationHistory() {
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <select
                 value={domain}
-                onChange={(e) => setDomain(e.target.value)}
+                onChange={(e) => { setPage(1); setDomain(e.target.value); }}
                 className="input-field py-2 text-xs"
                 aria-label="Filter history by domain"
               >
@@ -191,7 +187,7 @@ export default function EvaluationHistory() {
               </select>
               <select
                 value={evalStatus}
-                onChange={(e) => setEvalStatus(e.target.value)}
+                onChange={(e) => { setPage(1); setEvalStatus(e.target.value); }}
                 className="input-field py-2 text-xs"
                 aria-label="Filter by evaluation status"
               >
@@ -202,7 +198,7 @@ export default function EvaluationHistory() {
               </select>
               <select
                 value={rankStatus}
-                onChange={(e) => setRankStatus(e.target.value)}
+                onChange={(e) => { setPage(1); setRankStatus(e.target.value); }}
                 className="input-field col-span-2 py-2 text-xs sm:col-span-1"
                 aria-label="Filter by ranking status"
               >
@@ -216,6 +212,7 @@ export default function EvaluationHistory() {
                 <button
                   type="button"
                   onClick={() => {
+                    setPage(1);
                     setSearch("");
                     setDomain("ALL");
                     setEvalStatus("ALL");
@@ -259,6 +256,7 @@ export default function EvaluationHistory() {
                   type="button"
                   className="btn-secondary"
                   onClick={() => {
+                    setPage(1);
                     setSearch("");
                     setDomain("ALL");
                     setEvalStatus("ALL");

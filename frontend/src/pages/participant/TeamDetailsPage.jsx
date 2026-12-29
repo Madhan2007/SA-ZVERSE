@@ -74,7 +74,6 @@ function TeamDetailsPage() {
 
   useEffect(() => {
     if (!session?.accessToken || !isDashboardEndpointConfigured()) {
-      setCheckingExisting(false)
       return undefined
     }
     let active = true
