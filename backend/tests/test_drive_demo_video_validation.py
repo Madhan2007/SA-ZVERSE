@@ -32,10 +32,10 @@ def _make_settings() -> Settings:
         auth_mode="supabase",
         supabase_url="https://mock.supabase.co",
         supabase_service_role_key="fake-service-role-key",
-        google_oauth_client_id="fake-client-id",
-        google_oauth_client_secret="fake-client-secret",
-        google_oauth_refresh_token="fake-refresh-token",
-        google_drive_organizer_folder_id=ORG_FOLDER_ID,
+        GOOGLE_OAUTH_CLIENT_ID="fake-client-id",
+        GOOGLE_OAUTH_CLIENT_SECRET="fake-client-secret",
+        GOOGLE_OAUTH_REFRESH_TOKEN="fake-refresh-token",
+        GOOGLE_DRIVE_ORGANIZER_FOLDER_ID=ORG_FOLDER_ID,
     )
 
 
@@ -73,13 +73,11 @@ class _FakeAsyncClient:
 
 
 def _run_copy(meta_payload: dict) -> tuple[dict | None, HTTPException | None, _FakeAsyncClient]:
-    service = GoogleDrivePlaybackService()
+    service = GoogleDrivePlaybackService(settings=_make_settings())
     fake_client = _FakeAsyncClient(meta_payload)
-    settings = _make_settings()
 
     async def _invoke():
         with (
-            patch("app.services.drive_service.get_settings", return_value=settings),
             patch("app.services.drive_service.httpx.AsyncClient", return_value=fake_client),
         ):
             return await service.copy_file_to_organizer_folder(
