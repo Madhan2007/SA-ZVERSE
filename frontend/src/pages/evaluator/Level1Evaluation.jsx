@@ -1,3 +1,5 @@
+import DriveDemo from '../../components/DriveDemo.jsx'
+import { directDemoLink } from '../../utils/driveUrl.js'
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 
@@ -810,6 +812,8 @@ export default function Level1Evaluation() {
 
             <div className="space-y-2 rounded-lg border border-blue-400/12 bg-white/[0.02] p-3 text-xs">
               {(() => {
+                const directLink = directDemoLink(project);
+                if (directLink) return <DriveDemo url={directLink} />;
                 const isVerifiedCopy =
                   project.demoVideoAccessVerified === true ||
                   project.demoVideo?.accessVerified === true ||

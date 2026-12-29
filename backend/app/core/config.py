@@ -76,6 +76,8 @@ class Settings(BaseSettings):
     )
 
     # Google Drive OAuth 2.0 (free single-organizer account refresh token for files.copy)
+    # Direct participant links are the default even when legacy credentials remain installed.
+    drive_copy_enabled: bool = Field(default=False, alias="DRIVE_COPY_ENABLED")
     google_oauth_client_id: str = Field(
         default="",
         alias="GOOGLE_OAUTH_CLIENT_ID",

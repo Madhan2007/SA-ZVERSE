@@ -1,3 +1,4 @@
+import { directDemoLink } from '../../utils/driveUrl.js'
 import { AlertTriangle, CheckCircle2, Send, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { submitParticipantFinalProject } from '../../services/participantService.js'
@@ -33,10 +34,6 @@ function FinalSubmissionReviewCard({
   }
 
   const demoVideoLabel = getDemoVideoDisplayLabel(project)
-  const isVideoCopied =
-    Boolean(project.copiedToOrganizer) ||
-    String(project.copyStatus || '').trim().toLowerCase() === 'copied'
-
   const checklist = [
     { label: 'Team name', value: team.teamName, required: true, ok: isPresent(team.teamName) },
     { label: 'Project title', value: project.projectTitle, required: true, ok: isPresent(project.projectTitle) },
@@ -63,10 +60,10 @@ function FinalSubmissionReviewCard({
       ok: true,
     },
     {
-      label: 'Demo video (organizer copy)',
+      label: 'Demo video link',
       value: demoVideoLabel,
       required: true,
-      ok: isVideoCopied && isPresent(project.sourceVideoUrl || project.demoVideoUrl),
+      ok: Boolean(directDemoLink(project)),
     },
   ]
 

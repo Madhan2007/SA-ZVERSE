@@ -185,13 +185,13 @@ def _submission_or_assets_match_file(
         if str(submission.get("video_file_id") or "") == file_id:
             return True
         video_url = str(submission.get("video_url") or "")
-        if file_id in video_url:
+        if file_id == _extract_file_id_from_url(video_url):
             return True
     for doc in documents:
         if file_id in str(doc.get("document_url") or ""):
             return True
     for link in links:
-        if file_id in str(link.get("link_url") or ""):
+        if file_id == _extract_file_id_from_url(str(link.get("link_url") or "")):
             return True
     return False
 
@@ -1749,14 +1749,11 @@ class ParticipantSupabaseAdapter:
             has_tech = bool(str(tech_stack or "").strip())
         if not has_tech:
             missing_fields.append("Technologies and tools")
-        has_video_url = bool(
-            str(submission.get("source_video_url") or submission.get("video_url") or "").strip()
-        )
-        if not has_video_url:
+        video_url = str(submission.get("source_video_url") or submission.get("video_url") or "").strip()
+        try:
+            extract_google_drive_file_id(video_url)
+        except ValueError:
             missing_fields.append("Demo video URL")
-        copy_status = str(submission.get("copy_status") or "").strip().lower()
-        if copy_status != "copied" or not str(submission.get("copied_file_id") or "").strip():
-            missing_fields.append("Verified organizer demo video copy")
 
         if missing_fields:
             raise HTTPException(

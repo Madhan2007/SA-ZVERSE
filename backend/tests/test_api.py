@@ -1416,6 +1416,7 @@ def test_organizer_oauth_copy_workflow_and_error_handling() -> None:
     copy_id_2 = "1CopiedVideoTwo00002"
 
     oauth_settings = Settings(
+        DRIVE_COPY_ENABLED=True,
         environment="development",
         jwt_secret_key="",
         google_oauth_client_id="client-id.apps.googleusercontent.com",

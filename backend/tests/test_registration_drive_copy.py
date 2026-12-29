@@ -280,3 +280,20 @@ def test_finalized_evaluation_still_blocks_demo_video_retry(copy_env):
         )
         assert blocked.status_code == 409
         assert never_called.call_count == 0
+
+
+def test_link_submission_does_not_use_installed_credentials(copy_env, monkeypatch):
+    client, store = copy_env
+    svc = participant_router.drive_playback_service
+    monkeypatch.setattr(svc, "has_oauth_credentials", lambda: True)
+    monkeypatch.setattr(svc, "get_organizer_folder_id", lambda: ORG_FOLDER_ID)
+    copy = AsyncMock(side_effect=AssertionError("No copy expected"))
+    monkeypatch.setattr(svc, "copy_file_to_organizer_folder", copy)
+    assert not svc.is_organizer_copy_configured()
+    reg = client.post("/api/participant/registration", json=_reg_payload())
+    assert reg.status_code == 201, reg.text
+    sub = store["project_submissions"][0]
+    assert sub["source_video_url"] == SOURCE_URL
+    assert sub["copy_status"] == "submitted"
+    assert not sub.get("copied_file_id")
+    copy.assert_not_called()

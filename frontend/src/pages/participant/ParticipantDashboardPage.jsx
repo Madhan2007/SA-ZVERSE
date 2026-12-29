@@ -139,11 +139,7 @@ function ParticipantDashboardPage() {
   const demoVideoSubmitted = Boolean(
     project?.sourceVideoUrl || project?.demoVideoUrl || project?.driveFileId,
   )
-  const demoVideoStatus = demoVideoSubmitted
-    ? demoVideoLabel === 'Organizer Copy Failed'
-      ? 'in_progress'
-      : 'completed'
-    : 'pending'
+  const demoVideoStatus = demoVideoSubmitted ? 'completed' : 'pending'
   const projectFinalized = projectStatus === 'completed'
   const effectiveDemoVideoLocked = Boolean(dashboard?.demoVideoLocked)
   const rawUsername = String(session?.user?.username || '').trim()

@@ -358,7 +358,7 @@ function EntryLoginPage() {
             </p>
           </div>
           <footer className="mt-5 space-y-3 text-sm leading-6 text-[#514377]">
-            <p>SA-ZVERSE-AI is a student AI agent hackathon. Teams submit demo links. The SA-ZVERSE-AI Drive Integration copies videos to the organizer’s Google Drive for judging.</p>
+            <p>SA-ZVERSE-AI is a student AI agent hackathon. Teams share a Google Drive link so judges can view the original demo video.</p>
             <PolicyLinks />
           </footer>
         </section>

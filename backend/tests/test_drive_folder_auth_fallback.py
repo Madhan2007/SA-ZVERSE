@@ -328,6 +328,7 @@ def test_registration_with_and_without_drive_folder_url_oauth_only() -> None:
 
     oauth_svc = GoogleDrivePlaybackService(
         Settings(
+            DRIVE_COPY_ENABLED=True,  # Explicit legacy mode for this folder integration test.
             environment="development",
             jwt_secret_key="",
             google_oauth_client_id="fake-cid",

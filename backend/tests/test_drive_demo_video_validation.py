@@ -284,3 +284,19 @@ def test_can_copy_false_rejected_before_copy():
     assert exc.status_code == 422
     assert "copying is disabled" in exc.detail.lower()
     assert client.post_calls == []
+
+
+def test_source_video_endpoint_never_uses_organizer_token_in_direct_mode():
+    from app.services.drive_service import serve_authorized_project_file
+    import json
+
+    settings = _make_settings()
+    assert settings.google_oauth_refresh_token
+    service = GoogleDrivePlaybackService(settings=settings)
+    with patch.object(service, "_get_oauth_access_token", side_effect=AssertionError):
+        result = asyncio.run(serve_authorized_project_file(
+            SOURCE_FILE_ID,
+            {"demo_video_url": f"https://drive.google.com/file/d/{SOURCE_FILE_ID}/view"},
+            settings, mode="stream", playback_service=service,
+        ))
+    assert json.loads(result.body)["mode"] == "preview"

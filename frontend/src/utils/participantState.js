@@ -133,11 +133,8 @@ export function getParticipantDisplayStatusLabel(dashboard) {
 
 export function getDemoVideoDisplayLabel(project) {
   if (!project) return 'Not Submitted'
-  const copyStatus = String(project.copyStatus || '').trim().toLowerCase()
-  if (project.copiedToOrganizer || copyStatus === 'copied') return 'Organizer Copy Verified'
-  if (copyStatus === 'failed') return 'Organizer Copy Failed'
   if (project.sourceVideoUrl || project.demoVideoUrl || project.driveFileId) {
-    return 'Organizer Copy Pending'
+    return 'Link submitted'
   }
   return 'Not Submitted'
 }

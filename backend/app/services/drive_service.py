@@ -391,7 +391,7 @@ class GoogleDrivePlaybackService:
         return folder_id if folder_id and DRIVE_ID_PATTERN.match(folder_id) else ""
 
     def is_organizer_copy_configured(self) -> bool:
-        return self.has_oauth_credentials() and bool(self.get_organizer_folder_id())
+        return self.settings.drive_copy_enabled and self.has_oauth_credentials() and bool(self.get_organizer_folder_id())
 
     def get_share_target_email(self) -> str:
         """Return only the non-secret organizer or service-account email if configured."""
@@ -1006,6 +1006,15 @@ async def serve_authorized_project_file(
 
     demo_video_url = matched_project.get("demo_video_url")
     service = playback_service or drive_playback_service
+    # A submitted Drive URL grants no permission to use the organizer's account.
+    # Keep archived files (different IDs) and non-video attachments on their existing path.
+    if demo_video_url and not settings.drive_copy_enabled:
+        try:
+            source_id = extract_google_drive_file_id(demo_video_url)
+        except ValueError:
+            source_id = None
+        if file_id == source_id:
+            mode = "preview"
     return await service.stream_or_preview(
         file_id,
         demo_video_url=demo_video_url,

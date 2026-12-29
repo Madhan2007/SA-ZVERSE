@@ -1,3 +1,4 @@
+import DriveDemo from '../../components/DriveDemo.jsx'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -896,6 +897,7 @@ function ProjectDetailsPage() {
                 aria-describedby={errors.demoVideoUrl ? 'demoVideoUrl-error' : undefined}
                 className={formControlClass}
               />
+              <DriveDemo url={projectDetails.demoVideoUrl} participant />
               {errors.demoVideoUrl && (
                 <p
                   id="demoVideoUrl-error"

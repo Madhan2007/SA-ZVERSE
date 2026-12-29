@@ -1,3 +1,5 @@
+import DriveDemo from '../../components/DriveDemo.jsx'
+import { directDemoLink } from '../../utils/driveUrl.js'
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ExternalLink,
@@ -73,6 +75,7 @@ export default function ProjectPreview({ project }) {
   const documentation = project?.documentation;
   const presentation = project?.presentation;
   const architectureFile = project?.architectureImages?.[0] || null;
+  const driveLink = directDemoLink(project);
   const demoVideo = project?.demoVideo;
   const teamId = project?.teamId || null;
 
@@ -183,7 +186,7 @@ export default function ProjectPreview({ project }) {
 
   // In API mode, fetch the private video through the authenticated backend endpoint
   useEffect(() => {
-    if (IS_MOCK_MODE || activeTab !== "demo") return undefined;
+    if (driveLink || IS_MOCK_MODE || activeTab !== "demo") return undefined;
     if (!demoVideo?.fileId) {
       setVideoStatus("empty");
       return undefined;
@@ -213,7 +216,7 @@ export default function ProjectPreview({ project }) {
     return () => {
       cancelled = true;
     };
-  }, [activeTab, demoVideo?.fileId, teamId, videoRetry, revokeVideoUrl]);
+  }, [driveLink, activeTab, demoVideo?.fileId, teamId, videoRetry, revokeVideoUrl]);
 
   useEffect(() => {
     if (activeTab !== "documentation" || !documentation?.fileId) return undefined;
@@ -332,10 +335,9 @@ export default function ProjectPreview({ project }) {
         <InlineAlert tone="info" className="mb-4">
           <span className="inline-flex items-center gap-1.5 font-semibold">
             <LockKeyhole className="h-3.5 w-3.5" />
-            Authorized backend file access
+            Project files
           </span>{" "}
-          Private documents and demonstration videos are retrieved through authenticated backend
-          endpoints. Public Google Drive links are never embedded.
+          Demo videos open in Google Drive. Private documents use authorized access.
         </InlineAlert>
 
         {/* Architecture image */}
@@ -529,6 +531,7 @@ export default function ProjectPreview({ project }) {
 
         {/* Demonstration video */}
         {activeTab === "demo" && (() => {
+          if (driveLink) return <DriveDemo url={driveLink} />;
           const externalDemoUrl =
             getDemoVideoExternalUrl(project) || safeWebUrl(videoPreviewUrl);
           const demoStatus = getDemoVideoStatusLabel(project);

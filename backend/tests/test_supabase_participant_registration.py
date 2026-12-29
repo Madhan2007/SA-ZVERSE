@@ -1090,10 +1090,11 @@ def test_final_project_submit_validation_persistence_and_duplicate_guard(env) ->
     assert reg.status_code == 201
     team_id = reg.json()["teamId"]
 
-    # Force draft state without verified organizer copy -> blocked (422)
+    # Force draft state with an invalid link and missing objectives -> blocked (422)
     sub = store["project_submissions"][0]
     sub["submission_status"] = "draft"
     sub["submitted_at"] = None
+    sub["source_video_url"] = "https://drive.google.com/drive/folders/1234567890"
     sub["copy_status"] = "none"
     sub["copied_file_id"] = None
     proj = store["projects"][0]
@@ -1104,15 +1105,14 @@ def test_final_project_submit_validation_persistence_and_duplicate_guard(env) ->
     assert blocked.status_code == 422
     missing = blocked.json()["detail"]["missingFields"]
     assert "Objectives" in missing
-    assert "Verified organizer demo video copy" in missing
+    assert "Demo video URL" in missing
     assert sub["submission_status"] == "draft"
     assert sub["submitted_at"] is None
 
-    # Restore required fields & verified organizer copy -> submit succeeds (200)
+    # Restore required fields with a valid direct link and no organizer copy -> submit succeeds (200)
     proj["objectives"] = orig_objectives
     sub["source_video_url"] = "https://drive.google.com/file/d/1DemoVidAbCdEfGhIj12/view"
-    sub["copy_status"] = "copied"
-    sub["copied_file_id"] = "1CopiedOrgFileId999"
+    assert sub["copied_file_id"] is None
 
     ok = client.post("/api/participant/submit", headers=leader_hdr, json={"team_id": team_id})
     assert ok.status_code == 200

@@ -1,7 +1,9 @@
+import DriveDemo from '../DriveDemo.jsx'
 import { ChevronDown, ChevronUp, ExternalLink, LoaderCircle, PlayCircle, Search, Video, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fetchAdminAuthorizedVideoBlob } from '../../services/adminService.js'
 import {
+  directDemoLink,
   getDemoVideoExternalUrl,
   getDemoVideoStatusLabel,
   safeWebUrl,
@@ -41,6 +43,7 @@ function normalizeWebUrl(value) {
 }
 
 function getAuthorizedCopyFileId(project) {
+  if (directDemoLink(project)) return ''
   if (!project || typeof project !== 'object') return ''
   const isCopied =
     project.demoVideoAccessVerified === true ||
@@ -62,6 +65,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
   }
 
   const repositoryUrl = normalizeWebUrl(project.githubUrl)
+  const directLink = directDemoLink(project)
   const copiedFileId = getAuthorizedCopyFileId(project)
   const demoVideoUrl = getDemoVideoExternalUrl(project)
   const demoVideoStatus = getDemoVideoStatusLabel(project)
@@ -121,53 +125,55 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
             <AdminStatusBadge status={demoVideoStatus} />
           </dt>
           <dd className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5DCFF] bg-white px-3.5 py-2.5 text-xs">
-            <div className="min-w-0 flex-1">
+            {directLink ? <DriveDemo url={directLink} /> : <>
+              <div className="min-w-0 flex-1">
+                {copiedFileId ? (
+                  <>
+                    <p className="font-mono text-[11px] font-medium text-[#150A35]">
+                      Organizer Copy File ID: {copiedFileId}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      Stored privately in organizer Google Drive. Streamed securely via backend OAuth.
+                    </p>
+                  </>
+                ) : demoVideoUrl ? (
+                  <>
+                    <a
+                      href={demoVideoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block break-all font-medium text-[#7C4DFF] hover:underline"
+                    >
+                      {safeWebUrl(project.sourceVideoUrl || project.demoVideoUrl) || demoVideoUrl}
+                    </a>
+                    <p className="mt-0.5 text-[11px] text-slate-500">
+                      Access not automatically verified — reviewer must have Viewer permission in Google Drive.
+                    </p>
+                  </>
+                ) : (
+                  <span className="text-slate-500">No demo video link submitted yet.</span>
+                )}
+              </div>
               {copiedFileId ? (
-                <>
-                  <p className="font-mono text-[11px] font-medium text-[#150A35]">
-                    Organizer Copy File ID: {copiedFileId}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
-                    Stored privately in organizer Google Drive. Streamed securely via backend OAuth.
-                  </p>
-                </>
+                <button
+                  type="button"
+                  onClick={() => onPlayAuthorizedVideo?.({ fileId: copiedFileId, teamId, title: project.projectTitle || 'Demo Video' })}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
+                >
+                  <PlayCircle size={13} aria-hidden="true" />
+                  Play Video
+                </button>
               ) : demoVideoUrl ? (
-                <>
-                  <a
-                    href={demoVideoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block break-all font-medium text-[#7C4DFF] hover:underline"
-                  >
-                    {safeWebUrl(project.sourceVideoUrl || project.demoVideoUrl) || demoVideoUrl}
-                  </a>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
-                    Access not automatically verified — reviewer must have Viewer permission in Google Drive.
-                  </p>
-                </>
-              ) : (
-                <span className="text-slate-500">No demo video link submitted yet.</span>
-              )}
-            </div>
-            {copiedFileId ? (
-              <button
-                type="button"
-                onClick={() => onPlayAuthorizedVideo?.({ fileId: copiedFileId, teamId, title: project.projectTitle || 'Demo Video' })}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
-              >
-                <PlayCircle size={13} aria-hidden="true" />
-                Play Video
-              </button>
-            ) : demoVideoUrl ? (
-              <a
-                href={demoVideoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
-              >
-                Open Video <ExternalLink size={13} aria-hidden="true" />
-              </a>
-            ) : null}
+                <a
+                  href={demoVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C4DFF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6838E8]"
+                >
+                  Open Video <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              ) : null}
+            </>}
           </dd>
         </div>
       </dl>

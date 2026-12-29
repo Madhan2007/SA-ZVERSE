@@ -1549,9 +1549,7 @@ async def submit_demo_video(
             "copiedToOrganizer": False,
             "accessVerified": False,
             "accessibilityNote": (
-                "URL format validated and saved. Automatic copying to the organizer Google "
-                "Drive folder is not configured on the server yet — ensure reviewers have "
-                "Viewer permission in Google Drive."
+                "Link saved. Check that anyone with the link can view the video."
             ),
             "evaluationLocked": False,
             "demoVideo": serialize_demo_video(

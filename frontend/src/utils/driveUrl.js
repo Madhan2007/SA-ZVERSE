@@ -31,7 +31,7 @@ export function extractGoogleDriveFileId(value) {
 
   const host = parsed.hostname.toLowerCase()
   if (
-    parsed.protocol !== 'https:' ||
+    parsed.protocol !== 'https:' || parsed.port ||
     parsed.username ||
     parsed.password ||
     (host !== 'drive.google.com' && host !== 'www.drive.google.com')
@@ -71,6 +71,7 @@ export function buildDrivePreviewUrl(fileId) {
 export function getDemoVideoExternalUrl(project) {
   if (!project || typeof project !== 'object') return ''
   const candidates = [
+    directDemoLink(project),
     project.demoVideoUrl,
     project.demo_video_url,
     typeof project.demoVideo === 'string' ? project.demoVideo : project.demoVideo?.url,
@@ -93,4 +94,21 @@ export function getDemoVideoStatusLabel(project) {
   const hasUrl = Boolean(getDemoVideoExternalUrl(project))
   const hasFileId = Boolean(project.driveFileId || project.drive_file_id || project.demoVideo?.fileId)
   return hasUrl || hasFileId ? 'Submitted' : 'Not submitted'
+}
+
+// Only construct embeds from validated Drive IDs. Preserve link-sharing resource keys.
+export function directDemoLink(project) {
+  const candidates = [project?.sourceVideoUrl, project?.source_video_url,
+    project?.organizerVideoCopy?.sourceVideoUrl, project?.demoVideo?.sourceVideoUrl,
+    project?.demo_video_url, project?.demoVideoUrl,
+    typeof project?.demoVideo === 'string' ? project.demoVideo : project?.demoVideo?.url]
+  for (const value of candidates) {
+    const id = extractGoogleDriveFileId(value)
+    const archiveId = project?.organizerVideoCopy?.copiedFileId || project?.demoVideo?.copiedFileId
+    if (!id || id === archiveId || value === project?.copiedVideoUrl || value === project?.copiedFileUrl) continue
+    const key = new URL(value).searchParams.get('resourcekey')
+    return 'https://drive.google.com/file/d/' + id + '/view' +
+      (key ? '?resourcekey=' + encodeURIComponent(key) : '')
+  }
+  return ''
 }
