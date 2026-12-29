@@ -1,3 +1,4 @@
+import PolicyPage from './pages/public/PolicyPage'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ParticipantRegistrationProvider from './components/participant/ParticipantRegistrationProvider.jsx'
@@ -51,6 +52,8 @@ function App() {
         <EntryFlowProvider>
           <Suspense fallback={<div className="min-h-screen bg-slate-50 p-8 text-sm text-slate-600">Loading SA-ZVERSE-AI workspace…</div>}>
             <Routes>
+              <Route path="/privacy" element={<PolicyPage isPrivacy />} />
+              <Route path="/terms" element={<PolicyPage />} />
               <Route path="/" element={<EntryLoginPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
               <Route

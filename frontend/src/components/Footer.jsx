@@ -1,3 +1,4 @@
+import PolicyLinks from './PolicyLinks'
 import { Mail, MapPin } from 'lucide-react'
 
 function Footer() {
@@ -43,6 +44,7 @@ function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© SA-ZVERSE-AI. All rights reserved.</p>
+          <div className="text-violet-200"><PolicyLinks /></div>
           <a href="#home" className="w-fit transition hover:text-violet-200">
             Back to top ↑
           </a>

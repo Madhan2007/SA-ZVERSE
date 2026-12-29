@@ -1,3 +1,4 @@
+import PolicyLinks from '../../components/PolicyLinks'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, Eye, EyeOff, UserPlus } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -363,6 +364,10 @@ function ParticipantSignUpPage() {
               </Link>
             </p>
           )}
+          <footer className="mt-5 space-y-3 text-sm leading-6 text-[#514377]">
+            <p>SA-ZVERSE-AI is a student AI agent hackathon. Teams submit demo links. The SA-ZVERSE-AI Drive Integration copies videos to the organizer’s Google Drive for judging.</p>
+            <PolicyLinks />
+          </footer>
         </section>
 
         <aside className="hidden lg:col-span-6 lg:block">

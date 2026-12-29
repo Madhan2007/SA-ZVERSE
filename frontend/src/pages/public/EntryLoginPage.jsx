@@ -1,3 +1,4 @@
+import PolicyLinks from '../../components/PolicyLinks'
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -356,6 +357,10 @@ function EntryLoginPage() {
                   : 'Sign in to SA-ZVERSE-AI. Authentication is verified by the configured service.'}
             </p>
           </div>
+          <footer className="mt-5 space-y-3 text-sm leading-6 text-[#514377]">
+            <p>SA-ZVERSE-AI is a student AI agent hackathon. Teams submit demo links. The SA-ZVERSE-AI Drive Integration copies videos to the organizer’s Google Drive for judging.</p>
+            <PolicyLinks />
+          </footer>
         </section>
 
         <aside className="hidden lg:col-span-6 lg:block">
