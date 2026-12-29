@@ -350,7 +350,7 @@ async def generate_admin_supabase_rankings(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Supabase ranking generation RPC requires AUTH_MODE=supabase.",
+            detail="Ranking generation is temporarily unavailable. Please try again later.",
         )
     if not credentials or credentials.scheme.lower() != "bearer" or not credentials.credentials:
         raise HTTPException(
@@ -376,7 +376,7 @@ async def get_hackathon_registration_status(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Hackathon registration control requires AUTH_MODE=supabase.",
+            detail="Registration control is temporarily unavailable. Please try again later.",
         )
     adapter = AdminSupabaseAdapter(TeammateDatabase(get_supabase_client()))
     return adapter.get_hackathon_registration_status(current_user, hackathon_id)
@@ -398,7 +398,7 @@ async def update_hackathon_registration_status(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Hackathon registration control requires AUTH_MODE=supabase.",
+            detail="Registration control is temporarily unavailable. Please try again later.",
         )
     adapter = AdminSupabaseAdapter(TeammateDatabase(get_supabase_client()))
     return adapter.update_hackathon_registration_status(
@@ -424,7 +424,7 @@ async def update_evaluator_access(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Evaluator access control requires AUTH_MODE=supabase.",
+            detail="Evaluator access control is temporarily unavailable. Please try again later.",
         )
     adapter = AdminSupabaseAdapter(TeammateDatabase(get_supabase_client()))
     return adapter.update_evaluator_access(
@@ -450,7 +450,7 @@ async def approve_admin_rankings(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Admin ranking approval requires AUTH_MODE=supabase.",
+            detail="Ranking approval is temporarily unavailable. Please try again later.",
         )
     if not credentials or credentials.scheme.lower() != "bearer" or not credentials.credentials:
         raise HTTPException(
@@ -484,7 +484,7 @@ async def reject_admin_rankings(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Admin ranking rejection requires AUTH_MODE=supabase.",
+            detail="Ranking rejection is temporarily unavailable. Please try again later.",
         )
     if not credentials or credentials.scheme.lower() != "bearer" or not credentials.credentials:
         raise HTTPException(
@@ -518,7 +518,7 @@ async def publish_admin_rankings(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Admin ranking publication requires AUTH_MODE=supabase.",
+            detail="Ranking publication is temporarily unavailable. Please try again later.",
         )
     if not credentials or credentials.scheme.lower() != "bearer" or not credentials.credentials:
         raise HTTPException(

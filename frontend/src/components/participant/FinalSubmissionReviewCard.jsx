@@ -105,7 +105,7 @@ function FinalSubmissionReviewCard({
           <p className="mt-1 text-xs leading-5 text-slate-600">
             {alreadySubmitted
               ? 'Your persisted project submission has been finalized and is locked for evaluation.'
-              : 'All required fields below are verified against your saved Supabase record before final submission.'}
+              : 'All required fields below are verified against your saved registration before final submission.'}
           </p>
         </div>
         {alreadySubmitted ? (

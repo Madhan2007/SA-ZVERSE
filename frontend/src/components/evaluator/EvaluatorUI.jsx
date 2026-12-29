@@ -109,7 +109,7 @@ export function StatCard({ label, value, sublabel, icon: Icon, tone = "blue", on
           <Icon className="h-5 w-5" strokeWidth={1.8} />
         </div>
       </div>
-      {sublabel && <p className="mt-3 truncate text-xs text-slate-400">{sublabel}</p>}
+      {sublabel && <p className="mt-3 text-xs leading-relaxed text-slate-400">{sublabel}</p>}
     </Wrapper>
   );
 }

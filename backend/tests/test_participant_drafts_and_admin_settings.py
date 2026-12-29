@@ -188,7 +188,8 @@ def test_participant_draft_returns_503_when_migration_026_unapplied() -> None:
                 json={"draft": {"projectTitle": "Draft"}},
             )
             assert res.status_code == 503
-            assert "026_participant_registration_drafts.sql" in res.json()["detail"]
+            assert "temporarily unavailable" in res.json()["detail"].lower()
+            assert ".sql" not in res.json()["detail"].lower()
     finally:
         app.dependency_overrides.clear()
 

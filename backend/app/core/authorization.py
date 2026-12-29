@@ -314,10 +314,7 @@ def fail_closed_assignments_unconfigured() -> set[str]:
     """
     raise HTTPException(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-        detail=(
-            "Evaluator assignment authorization cannot run until `evaluator_assignments` "
-            "schema columns are verified."
-        ),
+        detail="Evaluator access is temporarily unavailable. Please contact the event administrator.",
     )
 
 
@@ -326,10 +323,7 @@ def assert_legacy_auth_endpoint_enabled(settings: Any) -> None:
     if str(getattr(settings, "auth_mode", "legacy") or "legacy").strip().lower() == "supabase":
         raise HTTPException(
             status_code=status.HTTP_410_GONE,
-            detail=(
-                "This legacy authentication endpoint is disabled when AUTH_MODE=supabase. "
-                "Authenticate directly with Supabase Auth."
-            ),
+            detail="This sign-in option is unavailable. Please use the main sign-in page.",
         )
 
 
@@ -346,14 +340,9 @@ def assert_supabase_schema_ready(
     """
     if str(getattr(settings, "auth_mode", "legacy") or "legacy").strip().lower() != "supabase":
         return
-    tables_text = ", ".join(sorted(set(unconfirmed_tables)))
     raise HTTPException(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-        detail=(
-            f"{feature} is temporarily disabled in AUTH_MODE=supabase until read-only "
-            f"schema inspection confirms table(s): {tables_text}. "
-            "Run app/repositories/schema_inspector_queries.sql first."
-        ),
+        detail=f"{feature} is temporarily unavailable. Please contact the event administrator.",
     )
 
 

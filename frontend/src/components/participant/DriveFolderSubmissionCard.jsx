@@ -95,7 +95,7 @@ function DriveFolderSubmissionCard({
       return
     }
     if (!endpointReady) {
-      setErrorMessage('Google Drive folder submission endpoint is not configured.')
+      setErrorMessage('Google Drive folder submission is temporarily unavailable.')
       return
     }
 

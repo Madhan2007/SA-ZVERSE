@@ -129,11 +129,11 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
               <div className="min-w-0 flex-1">
                 {copiedFileId ? (
                   <>
-                    <p className="font-mono text-[11px] font-medium text-[#150A35]">
-                      Organizer Copy File ID: {copiedFileId}
+                    <p className="text-xs font-semibold text-[#150A35]">
+                      Private organizer copy available
                     </p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      Stored privately in organizer Google Drive. Streamed securely via backend OAuth.
+                      Stored securely in the organizer Google Drive for authorized review.
                     </p>
                   </>
                 ) : demoVideoUrl ? (
@@ -180,7 +180,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
       {files.length > 0 && (
         <div>
           <h5 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Uploaded files reported by service
+            Uploaded files
           </h5>
           <ul className="mt-2 flex flex-wrap gap-2">
             {files.map((file, index) => (
@@ -373,8 +373,8 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
         </p>
         <p className="mt-1 text-xs leading-5 text-slate-500">
           {loadState === 'loaded'
-            ? 'The configured service did not include a team list.'
-            : 'Records will appear here when an admin dashboard service is configured.'}
+            ? 'No team records are available yet.'
+            : 'Records will appear here once loaded.'}
         </p>
       </div>
     )
@@ -403,7 +403,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
           <select
             value={registrationFilter}
             onChange={(event) => setRegistrationFilter(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white px-3 text-sm text-[#334155] transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] md:w-48"
+            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white pl-3 pr-8 text-sm text-[#334155] transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] md:w-auto md:min-w-56"
           >
             <option value="">All registration statuses</option>
             {registrationStatuses.map((status) => (
@@ -416,7 +416,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
           <select
             value={submissionFilter}
             onChange={(event) => setSubmissionFilter(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white px-3 text-sm text-[#334155] transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] md:w-48"
+            className="min-h-11 w-full rounded-xl border border-[#DDD1FF] bg-white pl-3 pr-8 text-sm text-[#334155] transition focus:border-[#7C4DFF] focus:outline-none focus:ring-4 focus:ring-[#E5DCFF] md:w-auto md:min-w-52"
           >
             <option value="">All project statuses</option>
             {submissionStatuses.map((status) => (
@@ -460,13 +460,13 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
         {filteredTeams.length === 0 && (
           <p className="bg-gradient-to-br from-white to-[#F5F7FC] px-4 py-8 text-center text-sm text-slate-600">
             {registeredTeams.length === 0
-              ? 'The service returned no registered teams.'
+              ? 'No registered teams yet.'
               : 'No teams match these search and filter values.'}
           </p>
         )}
       </div>
       <p className="text-xs text-slate-500">
-        Showing {filteredTeams.length} of {registeredTeams.length} backend records.
+        Showing {filteredTeams.length} of {registeredTeams.length} team records.
       </p>
 
       {videoModal && (
@@ -482,8 +482,8 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
                 <h3 className="truncate text-base font-bold text-[#150A35]">
                   {videoModal.title}
                 </h3>
-                <p className="truncate font-mono text-xs text-slate-500">
-                  Private organizer copy · File ID: {videoModal.fileId}
+                <p className="truncate text-xs text-slate-500">
+                  Private organizer copy
                 </p>
               </div>
               <button

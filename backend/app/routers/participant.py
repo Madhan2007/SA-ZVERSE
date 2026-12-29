@@ -1971,7 +1971,7 @@ async def submit_participant_project(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Final project submission endpoint requires AUTH_MODE=supabase.",
+            detail="Final project submission is temporarily unavailable. Please try again later.",
         )
     team_id = None
     if isinstance(payload, dict):
@@ -2103,10 +2103,7 @@ async def get_participant_registration_draft(
         if _is_missing_draft_table_error(exc):
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=(
-                    "Server-side registration drafts require forward migration "
-                    "026_participant_registration_drafts.sql to be applied first."
-                ),
+                detail="Registration drafts are temporarily unavailable. Please try again later.",
             ) from exc
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -2176,10 +2173,7 @@ async def save_participant_registration_draft(
         if _is_missing_draft_table_error(exc):
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=(
-                    "Server-side registration drafts require forward migration "
-                    "026_participant_registration_drafts.sql to be applied first."
-                ),
+                detail="Registration drafts are temporarily unavailable. Please try again later.",
             ) from exc
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

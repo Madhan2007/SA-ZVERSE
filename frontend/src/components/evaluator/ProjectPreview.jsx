@@ -334,7 +334,7 @@ export default function ProjectPreview({ project }) {
       <div className="p-4 sm:p-5">
         <InlineAlert tone="info" className="mb-4">
           <span className="inline-flex items-center gap-1.5 font-semibold">
-            <LockKeyhole className="h-3.5 w-3.5" />
+            <LockKeyhole className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
             Project files
           </span>{" "}
           Demo videos open in Google Drive. Private documents use authorized access.
@@ -422,7 +422,7 @@ export default function ProjectPreview({ project }) {
                   {documentation?.fileName || "Project documentation"}
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-500">
-                  {documentation?.sizeLabel || "PDF"} · File ID: {documentation?.fileId}
+                  {documentation?.sizeLabel || "Document"}
                 </p>
               </div>
               <button
@@ -479,7 +479,7 @@ export default function ProjectPreview({ project }) {
                   {presentation?.fileName || "Project presentation (PPT)"}
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-500">
-                  File ID: {presentation?.fileId || "—"}
+                  {presentation?.sizeLabel || "Presentation file"}
                 </p>
               </div>
               {pptUrl && (
@@ -628,7 +628,7 @@ export default function ProjectPreview({ project }) {
                     <p className="text-sm font-medium text-rose-200">Video stream unavailable</p>
                     <p className="max-w-md text-xs text-slate-400">
                       {videoError ||
-                        "The authorized stream could not be played. Check backend access permissions or open the link directly in Google Drive."}
+                        "The authorized stream could not be played. Verify access permissions or open the link directly in Google Drive."}
                     </p>
                     <div className="flex flex-wrap justify-center gap-2">
                       {externalDemoUrl && (

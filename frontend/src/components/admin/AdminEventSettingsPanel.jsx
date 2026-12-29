@@ -7,11 +7,80 @@ import {
   createAdminDomain,
 } from '../../services/adminService.js'
 
-function displayValue(value) {
-  if (typeof value === 'string') return value || 'Not provided'
+const hiddenConfigKeys = new Set(['id', 'hackathonId', 'hackathon_id'])
+
+function formatConfigLabel(key) {
+  return key
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+function displayValue(key, value) {
+  if (typeof value === 'string') {
+    if (!value) return 'Not provided'
+    if (key.toLowerCase() === 'status') {
+      return value.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    }
+    return value
+  }
   if (typeof value === 'number' || typeof value === 'boolean') return String(value)
   if (value === null || value === undefined) return 'Not provided'
-  return JSON.stringify(value, null, 2)
+  return 'Configured'
+}
+
+function RubricDisplay({ rubric }) {
+  const criteria = Array.isArray(rubric?.criteria) ? rubric.criteria : []
+  if (criteria.length === 0) {
+    return (
+      <p className="rounded-xl border border-dashed border-[#DDD1FF] bg-[#F5F7FC] px-4 py-4 text-sm text-slate-600">
+        No evaluation criteria details are available yet.
+      </p>
+    )
+  }
+  const totalMarks =
+    rubric?.approvedMaxMarks ??
+    criteria.reduce((sum, item) => sum + Number(item?.maxMarks || 0), 0)
+
+  return (
+    <div className="space-y-3">
+      {rubric?.notice && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-950">
+          {rubric.notice}
+        </p>
+      )}
+      <div className="overflow-x-auto rounded-2xl border border-[#E5DCFF] shadow-sm">
+        <table className="min-w-[520px] w-full border-collapse text-left text-sm">
+          <thead className="bg-[#150A35] text-xs font-semibold uppercase tracking-wide text-[#F5F7FC]">
+            <tr>
+              <th scope="col" className="px-4 py-3">Criterion</th>
+              <th scope="col" className="px-4 py-3">Description</th>
+              <th scope="col" className="px-4 py-3 text-right">Max Marks</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#F5F7FC] bg-white">
+            {criteria.map((criterion, index) => (
+              <tr key={criterion.id || criterion.label || index}>
+                <td className="px-4 py-3 font-semibold text-[#150A35]">
+                  {criterion.label || `Criterion ${index + 1}`}
+                </td>
+                <td className="px-4 py-3 text-xs leading-5 text-slate-600">
+                  {criterion.description || '—'}
+                </td>
+                <td className="px-4 py-3 text-right font-semibold tabular-nums text-[#150A35]">
+                  {criterion.maxMarks ?? '—'}
+                </td>
+              </tr>
+            ))}
+            <tr className="bg-[#F5F2FF] font-bold text-[#150A35]">
+              <td colSpan={2} className="px-4 py-3">Total</td>
+              <td className="px-4 py-3 text-right tabular-nums">{totalMarks}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
 }
 
 function AdminEventSettingsPanel({
@@ -22,7 +91,7 @@ function AdminEventSettingsPanel({
   onSettingsUpdated = null,
 }) {
   const eventEntries = settings?.eventConfiguration
-    ? Object.entries(settings.eventConfiguration)
+    ? Object.entries(settings.eventConfiguration).filter(([key]) => !hiddenConfigKeys.has(key))
     : []
 
   const [showDomainForm, setShowDomainForm] = useState(false)
@@ -122,18 +191,18 @@ function AdminEventSettingsPanel({
               <dl className="grid gap-3 sm:grid-cols-2">
                 {eventEntries.map(([key, value]) => (
                   <div key={key} className="rounded-xl border border-[#E5DCFF] bg-gradient-to-br from-white to-[#F5F7FC] p-3">
-                    <dt className="text-xs font-semibold capitalize text-slate-500">
-                      {key.replace(/[_-]+/g, ' ')}
+                    <dt className="text-xs font-semibold text-slate-500">
+                      {formatConfigLabel(key)}
                     </dt>
                     <dd className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">
-                      {displayValue(value)}
+                      {displayValue(key, value)}
                     </dd>
                   </div>
                 ))}
               </dl>
             ) : (
               <div className="rounded-xl border border-dashed border-[#DDD1FF] bg-[#F5F7FC] px-4 py-5 text-sm text-slate-600">
-                Event configuration was not included by the admin service.
+                Event configuration is not available yet.
               </div>
             )}
           </section>
@@ -218,9 +287,9 @@ function AdminEventSettingsPanel({
               </p>
             )}
             {settings.domains === null ? (
-              <p className="text-sm text-slate-500">Domain settings were not included by the admin service.</p>
+              <p className="text-sm text-slate-500">Domain settings are not available yet.</p>
             ) : settings.domains.length === 0 ? (
-              <p className="text-sm text-slate-500">The service returned no project domains.</p>
+              <p className="text-sm text-slate-500">No project domains have been added yet.</p>
             ) : (
               <ul className="flex flex-wrap gap-2">
                 {settings.domains.map((domain, index) => (
@@ -243,16 +312,14 @@ function AdminEventSettingsPanel({
                   Official evaluation rubric
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
-                  Rubric v1 is locked read-only pending formal organizer approval (`approval_status = proposed`).
+                  Rubric v1 is locked read-only pending formal organizer approval.
                 </p>
               </div>
             </div>
             {settings.rubric ? (
-              <pre className="max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-[#E5DCFF] bg-[#F5F7FC] p-4 text-xs leading-5 text-[#334155]">
-                {JSON.stringify(settings.rubric, null, 2)}
-              </pre>
+              <RubricDisplay rubric={settings.rubric} />
             ) : (
-              <p className="text-sm text-slate-500">Rubric settings were not included by the admin service.</p>
+              <p className="text-sm text-slate-500">Rubric details are not available yet.</p>
             )}
           </section>
 
@@ -363,9 +430,9 @@ function AdminEventSettingsPanel({
               </p>
             )}
             {settings.announcements === null ? (
-              <p className="text-sm text-slate-500">Announcements were not included by the admin service.</p>
+              <p className="text-sm text-slate-500">Announcements are not available yet.</p>
             ) : settings.announcements.length === 0 ? (
-              <p className="text-sm text-slate-500">The service returned no announcements.</p>
+              <p className="text-sm text-slate-500">No announcements have been published yet.</p>
             ) : (
               <ul className="space-y-3">
                 {settings.announcements.map((announcement, index) => (

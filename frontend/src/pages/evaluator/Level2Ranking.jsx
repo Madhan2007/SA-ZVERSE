@@ -300,7 +300,7 @@ export default function Level2Ranking() {
       <SectionHeader
         eyebrow="Level 2 · Ranking Stage"
         title="Provisional Ranking"
-        subtitle="Rank teams using finalized Level 1 marks and backend tie-break rules. Submit the ranking sheet to Admin for review."
+        subtitle="Rank teams using finalized Level 1 marks and official tie-break rules. Submit the ranking sheet to Admin for review."
         actions={
           <div className="flex flex-wrap gap-2">
             {canGenerateOrUpdate && (
@@ -351,15 +351,15 @@ export default function Level2Ranking() {
           . Previous rankings and audit history are preserved.{" "}
           {submittedToAdmin ? (
             <>
-              Because the current ranking sheet is already submitted to Admin and locked by the
-              database RPC, Admin must reject/return the submitted ranking with a reason first; then
-              click <span className="font-semibold">Update Rankings with New Teams</span> to run the
-              authoritative Supabase ranking calculation for all eligible teams.
+              Because the current ranking sheet is already submitted to Admin and locked, Admin must
+              return the submitted ranking with a reason first; then click{' '}
+              <span className="font-semibold">Update Rankings with New Teams</span> to recalculate
+              rankings for all eligible teams.
             </>
           ) : (
             <>
               Click <span className="font-semibold">Generate Provisional Rankings</span> to include
-              all eligible teams using the Supabase ranking calculation.
+              all eligible teams.
             </>
           )}
         </InlineAlert>
@@ -374,10 +374,9 @@ export default function Level2Ranking() {
           }}
         >
           <p className="text-sm text-slate-300">
-            This calculates provisional rankings from finalized Level 1 evaluations using the
-            atomic database RPC. Existing manual rank adjustments and audit history are preserved,
-            finalized evaluation scores are not modified, and rankings are not submitted to Admin
-            or published yet.
+            This calculates provisional rankings from finalized Level 1 evaluations. Existing
+            manual rank adjustments and audit history are preserved, finalized evaluation scores
+            are not modified, and rankings are not submitted to Admin or published yet.
           </p>
           <div className="mt-5 flex justify-end gap-2">
             <button
@@ -446,7 +445,7 @@ export default function Level2Ranking() {
         <div className="glass-panel rounded-xl p-4 sm:p-5">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
             <ShieldAlert className="h-4 w-4 text-purple-400" />
-            Backend Tie-Breaking Rules
+            Tie-Breaking Rules
           </p>
           <ol className="space-y-2">
             {(rankingData.tieBreakRules || []).map((rule, index) => (
@@ -525,8 +524,10 @@ export default function Level2Ranking() {
                       </span>
                     )}
                     {entry.fromRank != null && (
-                      <span className="font-mono text-violet-300">
-                        #{entry.fromRank} → #{entry.toRank}
+                      <span className="inline-flex items-center gap-1 font-mono text-violet-300">
+                        #{entry.fromRank}
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                        #{entry.toRank}
                       </span>
                     )}
                   </div>

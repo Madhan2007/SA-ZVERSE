@@ -1,5 +1,6 @@
 import {
   Activity,
+  ArrowLeft,
   Bell,
   ClipboardCheck,
   RefreshCw,
@@ -240,7 +241,8 @@ function ParticipantDashboardPage() {
                 onClick={() => setActiveSection('dashboard-overview')}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#6838E8] transition hover:bg-[#F5F7FC]"
               >
-                ← Back to Dashboard
+                <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
+                Back to Dashboard
               </button>
               <TeamProfilePanel team={team} teamId={displayedTeamId} />
             </div>
@@ -253,7 +255,8 @@ function ParticipantDashboardPage() {
                 onClick={() => setActiveSection('dashboard-overview')}
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[#DDD1FF] bg-white px-3 text-xs font-semibold text-[#6838E8] transition hover:bg-[#F5F7FC]"
               >
-                ← Back to Dashboard
+                <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
+                Back to Dashboard
               </button>
               <ProjectDetailsPanel project={project} accessToken={session?.accessToken || null} />
             </div>

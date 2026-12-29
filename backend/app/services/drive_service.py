@@ -352,7 +352,7 @@ class GoogleDrivePlaybackService:
             except json.JSONDecodeError as exc:
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                    detail="GOOGLE_SERVICE_ACCOUNT_JSON is not valid JSON.",
+                    detail="Google Drive access is not configured properly. Please contact the event administrator.",
                 ) from exc
 
         file_path = self.settings.google_service_account_file.strip()
@@ -361,14 +361,14 @@ class GoogleDrivePlaybackService:
             if not path.is_file():
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                    detail=f"Google Service Account file not found at '{file_path}'.",
+                    detail="Google Drive credentials could not be loaded. Please contact the event administrator.",
                 )
             try:
                 return json.loads(path.read_text(encoding="utf-8"))
             except json.JSONDecodeError as exc:
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                    detail="Google Service Account key file is not valid JSON.",
+                    detail="Google Drive credentials could not be read. Please contact the event administrator.",
                 ) from exc
 
         return None
@@ -414,9 +414,7 @@ class GoogleDrivePlaybackService:
         if not self.has_oauth_credentials():
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=(
-                    "Google Drive OAuth organizer credentials are not configured on the server."
-                ),
+                detail="Google Drive video storage is temporarily unavailable. Please contact the event administrator.",
             )
 
         try:
@@ -433,12 +431,12 @@ class GoogleDrivePlaybackService:
         except httpx.TimeoutException as exc:
             raise HTTPException(
                 status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                detail="Timed out connecting to Google OAuth2 while refreshing organizer credentials.",
+                detail="Timed out connecting to Google Drive. Please try again.",
             ) from exc
         except httpx.RequestError as exc:
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Could not reach Google OAuth2 to refresh organizer credentials.",
+                detail="Could not reach Google Drive right now. Please try again.",
             ) from exc
 
         if response.status_code != 200:
@@ -451,14 +449,13 @@ class GoogleDrivePlaybackService:
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail=(
-                        "Organizer Google Drive OAuth token has expired or been revoked. "
-                        "Re-authorize the organizer account (if your OAuth consent screen is "
-                        "in Testing mode, refresh tokens expire after 7 days)."
+                        "Organizer Google Drive access needs to be reconnected by the "
+                        "event administrator."
                     ),
                 )
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Failed to refresh organizer Google OAuth2 access token.",
+                detail="Could not connect to Google Drive right now. Please try again later.",
             )
 
         token_data = response.json()
@@ -466,7 +463,7 @@ class GoogleDrivePlaybackService:
         if not access_token:
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Google OAuth2 response did not include an access_token.",
+                detail="Could not connect to Google Drive right now. Please try again later.",
             )
 
         expires_in = int(token_data.get("expires_in", 3600))
@@ -771,7 +768,7 @@ class GoogleDrivePlaybackService:
         if not info:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Google Drive Service Account is not configured.",
+                detail="Google Drive playback is temporarily unavailable. Please contact the event administrator.",
             )
 
         client_email = info.get("client_email")
@@ -780,7 +777,7 @@ class GoogleDrivePlaybackService:
         if not client_email or not private_key:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Google Service Account JSON is missing client_email or private_key.",
+                detail="Google Drive credentials are incomplete. Please contact the event administrator.",
             )
 
         assertion_payload = {
@@ -804,7 +801,7 @@ class GoogleDrivePlaybackService:
         if response.status_code != 200:
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Failed to authenticate with Google OAuth2 for Drive playback.",
+                detail="Could not connect to Google Drive for file playback. Please try again later.",
             )
 
         token_data = response.json()
@@ -812,7 +809,7 @@ class GoogleDrivePlaybackService:
         if not access_token:
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Google OAuth2 response did not include an access_token.",
+                detail="Could not connect to Google Drive for file playback. Please try again later.",
             )
 
         expires_in = int(token_data.get("expires_in", 3600))

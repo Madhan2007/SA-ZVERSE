@@ -1,6 +1,18 @@
 import PolicyLinks from '../../components/PolicyLinks'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, Eye, EyeOff, UserPlus } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  LoaderCircle,
+  MailCheck,
+  RefreshCw,
+  UserPlus,
+  X,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import AuthSplitIllustration from '../../components/AuthSplitIllustration.jsx'
 import {
@@ -8,6 +20,7 @@ import {
   isParticipantDemoAuthEnabled,
   isParticipantSignupConfigured,
   registerParticipantAccount,
+  resendParticipantVerificationEmail,
 } from '../../services/entryService'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -21,8 +34,7 @@ function validateAccount({ fullName, email, username, password, confirmPassword 
   else if (!emailPattern.test(email.trim())) errors.email = 'Enter a valid email address.'
   if (!username.trim()) errors.username = 'Choose a username.'
   else if (!usernamePattern.test(username.trim())) {
-    errors.username =
-      'Use 3–30 characters: letters, numbers, dots, underscores, or hyphens.'
+    errors.username = 'Please enter a valid username.'
   }
   if (!password) errors.password = 'Create a password.'
   else if (!strongPasswordPattern.test(password)) {
@@ -48,25 +60,47 @@ function ParticipantSignUpPage() {
   const [submitError, setSubmitError] = useState('')
   const [created, setCreated] = useState(false)
   const [createdMode, setCreatedMode] = useState('')
+  const [registeredEmail, setRegisteredEmail] = useState('')
+  const [resendBusy, setResendBusy] = useState(false)
+  const [resendFeedback, setResendFeedback] = useState({ type: '', message: '' })
+  const [resendCooldown, setResendCooldown] = useState(0)
   const [usernameStatus, setUsernameStatus] = useState({ state: 'idle', message: '' })
   const participantDemoAuth = isParticipantDemoAuthEnabled()
   const signupConfigured = isParticipantSignupConfigured()
 
   useEffect(() => {
+    if (resendCooldown <= 0) return undefined
+    const timer = setTimeout(() => setResendCooldown((seconds) => seconds - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [resendCooldown])
+
+  useEffect(() => {
     const cleaned = form.username.trim()
-    if (!cleaned || !usernamePattern.test(cleaned) || participantDemoAuth) {
+    if (!cleaned) {
+      setUsernameStatus({ state: 'idle', message: '' })
+      return undefined
+    }
+    if (!usernamePattern.test(cleaned)) {
+      const timer = setTimeout(() => {
+        setUsernameStatus({ state: 'invalid', message: 'Please enter a valid username.' })
+      }, 200)
+      return () => clearTimeout(timer)
+    }
+    if (participantDemoAuth) {
       setUsernameStatus({ state: 'idle', message: '' })
       return undefined
     }
     const controller = new AbortController()
     const timer = setTimeout(() => {
-      setUsernameStatus({ state: 'checking', message: 'Checking username availability…' })
+      setUsernameStatus({ state: 'checking', message: 'Checking availability…' })
       checkParticipantUsernameAvailability(cleaned, { signal: controller.signal })
         .then((res) => {
           if (controller.signal.aborted) return
           setUsernameStatus({
             state: res.available ? 'available' : 'taken',
-            message: res.available ? 'Username is available' : 'Username is not available',
+            message: res.available
+              ? 'Username available.'
+              : 'Username already taken. Please choose another username.',
           })
         })
         .catch(() => {
@@ -107,14 +141,29 @@ function ParticipantSignUpPage() {
 
     if (Object.keys(nextErrors).length > 0) return
     if (usernameStatus.state === 'taken') {
-      setErrors((current) => ({ ...current, username: 'Username is not available.' }))
+      setErrors((current) => ({
+        ...current,
+        username: 'Username already taken. Please choose another username.',
+      }))
+      return
+    }
+    if (usernameStatus.state === 'invalid') {
+      setErrors((current) => ({ ...current, username: 'Please enter a valid username.' }))
+      return
+    }
+    if (usernameStatus.state === 'checking') {
+      setSubmitError('Please wait while we finish checking username availability.')
       return
     }
 
+    const submittedEmail = form.email.trim().toLowerCase()
     setIsSubmitting(true)
     try {
       const result = await registerParticipantAccount(form)
+      setRegisteredEmail(submittedEmail)
       setCreatedMode(result.mode)
+      setResendFeedback({ type: '', message: '' })
+      setResendCooldown(0)
       setCreated(true)
       setForm({
         fullName: '',
@@ -127,6 +176,32 @@ function ParticipantSignUpPage() {
       setSubmitError(error instanceof Error ? error.message : 'Could not create the account.')
     } finally {
       setIsSubmitting(false)
+    }
+  }
+
+  const handleResendVerification = async () => {
+    if (!registeredEmail || resendBusy || resendCooldown > 0) return
+    setResendBusy(true)
+    setResendFeedback({ type: '', message: '' })
+    try {
+      const result = await resendParticipantVerificationEmail(registeredEmail)
+      setResendFeedback({
+        type: 'success',
+        message:
+          result?.message ||
+          'A new verification email has been sent. Please check your inbox and spam folder.',
+      })
+      setResendCooldown(30)
+    } catch (error) {
+      setResendFeedback({
+        type: 'error',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Could not resend the verification email right now. Please try again later.',
+      })
+    } finally {
+      setResendBusy(false)
     }
   }
 
@@ -170,26 +245,107 @@ function ParticipantSignUpPage() {
                 className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-5 text-amber-900"
                 role="status"
               >
-                Account creation is not connected yet. Submitting will not save an account until the
-                participant authentication service is configured.
+                Account creation is temporarily unavailable. Please try again later.
               </p>
             )}
 
             {created ? (
-              <div className="mt-6 space-y-5">
-                <p
-                  className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6 text-emerald-800"
-                  role="status"
-                >
-                  {createdMode === 'demo'
-                    ? 'Your local development participant account was created and stored in this browser. It is not securely stored. Sign in to continue.'
-                    : 'Your account was created by the participant authentication service. Sign in to continue.'}
-                </p>
+              <div className="mt-6 space-y-4">
+                {createdMode === 'demo' ? (
+                  <p
+                    className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6 text-emerald-800"
+                    role="status"
+                  >
+                    Your local development participant account was created in this browser. Sign in
+                    to continue.
+                  </p>
+                ) : (
+                  <div
+                    role="status"
+                    className="space-y-4 rounded-2xl border border-[#DDD1FF] bg-[#F5F2FF]/80 p-5 text-[#150A35]"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C4DFF] shadow-sm ring-1 ring-[#DDD1FF]">
+                        <MailCheck size={20} strokeWidth={1.8} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <h2 className="text-base font-bold text-[#150A35]">
+                          Please verify your email address.
+                        </h2>
+                        <p className="mt-1.5 text-sm leading-6 text-[#5B527A]">
+                          We&apos;ve sent a verification link to your registered email address.
+                          Please check your inbox and click the link to verify your account.
+                        </p>
+                        {registeredEmail && (
+                          <p className="mt-2 inline-block max-w-full truncate rounded-lg border border-[#DDD1FF] bg-white px-2.5 py-1 text-xs font-semibold text-[#6838E8]">
+                            {registeredEmail}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#E5DCFF] bg-white p-4">
+                      <h3 className="text-sm font-semibold text-[#150A35]">
+                        Didn&apos;t receive the email?
+                      </h3>
+                      <p className="mt-1 text-xs leading-5 text-[#6B628A]">
+                        Please check your spam or junk folder. You can request another verification
+                        email if necessary.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleResendVerification}
+                        disabled={resendBusy || resendCooldown > 0 || !registeredEmail}
+                        className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#DDD1FF] bg-[#F5F7FC] px-4 py-2 text-xs font-semibold text-[#6838E8] transition hover:border-[#A577FF] hover:bg-[#F5F2FF] disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        <RefreshCw
+                          size={14}
+                          strokeWidth={1.8}
+                          className={resendBusy ? 'animate-spin' : ''}
+                          aria-hidden="true"
+                        />
+                        {resendBusy
+                          ? 'Sending…'
+                          : resendCooldown > 0
+                            ? `Resend Verification Email (${resendCooldown}s)`
+                            : 'Resend Verification Email'}
+                      </button>
+
+                      {resendFeedback.message && (
+                        <p
+                          role={resendFeedback.type === 'error' ? 'alert' : 'status'}
+                          className={`mt-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-5 font-medium ${
+                            resendFeedback.type === 'error'
+                              ? 'border-rose-200 bg-rose-50 text-rose-800'
+                              : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                          }`}
+                        >
+                          {resendFeedback.type === 'error' ? (
+                            <AlertCircle
+                              size={15}
+                              strokeWidth={1.8}
+                              className="mt-0.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <CheckCircle2
+                              size={15}
+                              strokeWidth={1.8}
+                              className="mt-0.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>{resendFeedback.message}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
                 <Link
                   to="/"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C4DFF] to-[#A577FF] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(124,77,255,0.55)] transition hover:brightness-105"
                 >
-                  <ArrowLeft size={17} aria-hidden="true" />
+                  <ArrowLeft size={17} strokeWidth={1.8} aria-hidden="true" />
                   Return to Login
                 </Link>
               </div>
@@ -238,31 +394,98 @@ function ParticipantSignUpPage() {
                   <label htmlFor="signup-username" className="mb-1 block text-xs font-semibold uppercase tracking-[0.08em] text-[#5B527A]">
                     Username
                   </label>
-                  <input
-                    id="signup-username"
-                    name="username"
-                    autoComplete="username"
-                    required
-                    value={form.username}
-                    onChange={(event) => updateField('username', event.target.value)}
-                    aria-invalid={Boolean(errors.username)}
-                    aria-describedby={errors.username ? 'signup-username-error' : undefined}
-                    className={inputClass}
-                    placeholder="Choose a username"
-                  />
-                  {errors.username && <p id="signup-username-error" className={fieldErrorClass}>{errors.username}</p>}
+                  <div className="relative">
+                    <input
+                      id="signup-username"
+                      name="username"
+                      autoComplete="username"
+                      required
+                      value={form.username}
+                      onChange={(event) => updateField('username', event.target.value)}
+                      aria-invalid={Boolean(
+                        errors.username ||
+                          usernameStatus.state === 'taken' ||
+                          usernameStatus.state === 'invalid',
+                      )}
+                      aria-describedby={
+                        errors.username
+                          ? 'signup-username-error'
+                          : usernameStatus.state !== 'idle'
+                            ? 'signup-username-status'
+                            : undefined
+                      }
+                      className={`${inputClass} pr-10 ${
+                        !errors.username && usernameStatus.state === 'available'
+                          ? 'border-emerald-400 focus:border-emerald-500 focus:ring-emerald-100'
+                          : errors.username ||
+                              usernameStatus.state === 'taken' ||
+                              usernameStatus.state === 'invalid'
+                            ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-100'
+                            : ''
+                      }`}
+                      placeholder="Choose a username"
+                    />
+                    {usernameStatus.state !== 'idle' && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-0 inline-flex w-10 items-center justify-center"
+                      >
+                        {usernameStatus.state === 'checking' && (
+                          <LoaderCircle
+                            size={16}
+                            strokeWidth={1.8}
+                            className="animate-spin text-[#7C4DFF]"
+                          />
+                        )}
+                        {usernameStatus.state === 'available' && (
+                          <Check size={16} strokeWidth={2.2} className="text-emerald-600" />
+                        )}
+                        {(usernameStatus.state === 'taken' ||
+                          usernameStatus.state === 'invalid') && (
+                          <X size={16} strokeWidth={2.2} className="text-rose-600" />
+                        )}
+                      </span>
+                    )}
+                  </div>
+                  {errors.username && (
+                    <p
+                      id="signup-username-error"
+                      className="mt-1 flex items-center gap-1.5 text-xs font-medium text-rose-600"
+                    >
+                      <AlertCircle size={13} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+                      <span>{errors.username}</span>
+                    </p>
+                  )}
                   {!errors.username && usernameStatus.state !== 'idle' && (
                     <p
+                      id="signup-username-status"
                       role="status"
-                      className={`mt-1 text-xs font-medium ${
+                      className={`mt-1 flex items-center gap-1.5 text-xs font-medium ${
                         usernameStatus.state === 'available'
                           ? 'text-emerald-600'
-                          : usernameStatus.state === 'taken'
+                          : usernameStatus.state === 'taken' || usernameStatus.state === 'invalid'
                             ? 'text-rose-600'
                             : 'text-[#6B628A]'
                       }`}
                     >
-                      {usernameStatus.message}
+                      {usernameStatus.state === 'available' && (
+                        <Check size={13} strokeWidth={2.2} className="shrink-0" aria-hidden="true" />
+                      )}
+                      {usernameStatus.state === 'taken' && (
+                        <X size={13} strokeWidth={2.2} className="shrink-0" aria-hidden="true" />
+                      )}
+                      {usernameStatus.state === 'invalid' && (
+                        <AlertCircle size={13} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+                      )}
+                      {usernameStatus.state === 'checking' && (
+                        <LoaderCircle
+                          size={13}
+                          strokeWidth={1.8}
+                          className="shrink-0 animate-spin"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{usernameStatus.message}</span>
                     </p>
                   )}
                 </div>

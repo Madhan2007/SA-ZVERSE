@@ -7,7 +7,6 @@ import {
   LogOut,
   Menu,
   ShieldCheck,
-  UserRound,
 } from "lucide-react";
 import { useEvaluatorAuth } from "../../context/EvaluatorAuthContext";
 import { formatDateTime } from "../../utils/evaluatorFormat";
@@ -250,17 +249,13 @@ export default function EvaluatorNavbar({ onOpenSidebar, notifications = [], sta
                     ))}
                   </div>
                 </div>
-                <div className="mt-2 space-y-1">
-                  <div className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-slate-400">
-                    <UserRound className="h-3.5 w-3.5" />
-                    ID: {evaluator?.id}
-                  </div>
+                <div className="mt-2">
                   <button
                     type="button"
                     onClick={handleLogout}
                     className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-rose-300 transition hover:bg-rose-500/10"
                   >
-                    <LogOut className="h-3.5 w-3.5" />
+                    <LogOut className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                     Logout
                   </button>
                 </div>

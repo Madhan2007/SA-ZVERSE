@@ -294,7 +294,7 @@ export default function Level1Evaluation() {
       const saved = await saveEvaluationDraft(teamId, payload);
 
       if (!saved) {
-        throw new Error("The backend did not return the saved evaluation.");
+        throw new Error("Could not confirm the saved evaluation.");
       }
 
       setEvaluation(saved);
@@ -334,7 +334,7 @@ export default function Level1Evaluation() {
       const finalized = await finalizeEvaluation(teamId, payload);
 
       if (!finalized) {
-        throw new Error("The backend did not return the finalized evaluation.");
+        throw new Error("Could not confirm the finalized evaluation.");
       }
 
       setEvaluation(finalized);
@@ -861,11 +861,11 @@ export default function Level1Evaluation() {
                     </div>
                     {copiedFileId ? (
                       <>
-                        <p className="truncate font-mono text-[10px] text-violet-300/90">
-                          Private organizer copy · File ID: {copiedFileId}
+                        <p className="text-[10px] font-medium text-violet-300/90">
+                          Private organizer copy
                         </p>
                         <p className="text-[10px] text-slate-500">
-                          Streamed securely via authenticated backend OAuth after assignment verification.
+                          Securely available for assigned reviewers.
                         </p>
                         {streamLoading && (
                           <div className="space-y-1.5 rounded-lg border border-purple-400/20 bg-violet-500/5 p-2.5 text-[11px] text-violet-100">

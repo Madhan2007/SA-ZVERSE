@@ -3,12 +3,13 @@ import {
   isSupabaseAuthProviderEnabled,
   isSupabaseAuthReady,
   requestSupabasePasswordReset,
+  resendParticipantVerificationEmail,
   signInParticipantByUsernameWithSupabase,
   signInWithSupabase,
   signUpParticipantWithSupabase,
 } from './supabaseAuthService.js'
 
-export { checkParticipantUsernameAvailability }
+export { checkParticipantUsernameAvailability, resendParticipantVerificationEmail }
 
 const loginEndpoint = import.meta.env.VITE_ENTRY_LOGIN_ENDPOINT?.trim()
 const participantSignupEndpoint = import.meta.env.VITE_PARTICIPANT_SIGNUP_ENDPOINT?.trim()

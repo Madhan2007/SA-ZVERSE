@@ -73,6 +73,18 @@
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
+.evaluator-app .input-field.pl-9 {
+  padding-left: 2.35rem;
+}
+
+.evaluator-app .input-field.pr-9 {
+  padding-right: 2.25rem;
+}
+
+.evaluator-app .input-field.pr-10 {
+  padding-right: 2.5rem;
+}
+
 .evaluator-app .input-field::placeholder {
   color: #8b7fb8;
 }
@@ -196,7 +208,7 @@
 
 .evaluator-app .data-table {
   width: 100%;
-  min-width: 820px;
+  min-width: 720px;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.8125rem;
@@ -204,19 +216,20 @@
 }
 
 .evaluator-app .data-table thead th {
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.75rem;
   color: #b7aadf;
   background: rgba(16, 8, 42, 0.88);
   border-bottom: 1px solid rgba(165, 119, 255, 0.18);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .evaluator-app .data-table tbody td {
-  padding: 0.9rem 1rem;
+  padding: 0.8rem 0.75rem;
   color: #e6e0f8;
   border-bottom: 1px solid rgba(165, 119, 255, 0.1);
   vertical-align: middle;

@@ -3802,7 +3802,7 @@ class EvaluatorSupabaseAdapter:
         if rpc_client is None:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="User-scoped Supabase client is required to generate rankings.",
+                detail="Please sign in again to generate rankings.",
             )
 
         target_hackathon_id = str(hackathon_id or "").strip()
@@ -3949,7 +3949,7 @@ class EvaluatorSupabaseAdapter:
                 ) from exc
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Ranking generation RPC failed.",
+                detail="Could not generate rankings right now. Please try again later.",
             ) from exc
 
         return self.get_rankings(
@@ -4979,7 +4979,7 @@ class AdminSupabaseAdapter:
         if rpc_client is None:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="User-scoped Supabase client is required to execute generate_l1_rankings RPC.",
+                detail="Please sign in again to generate rankings.",
             )
 
         try:
@@ -5022,7 +5022,7 @@ class AdminSupabaseAdapter:
                 ) from exc
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Ranking generation RPC failed.",
+                detail="Could not generate rankings right now. Please try again later.",
             ) from exc
 
         rankings = self.db.list_rankings_with_projects(hackathon_id=hackathon_id)
@@ -5044,7 +5044,7 @@ class AdminSupabaseAdapter:
         if rpc_client is None:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=f"User-scoped Supabase client is required to execute {rpc_name} RPC.",
+                detail="Please sign in again to complete this ranking action.",
             )
         try:
             res = rpc_client.rpc(rpc_name, params).execute()
@@ -5105,7 +5105,7 @@ class AdminSupabaseAdapter:
                 ) from exc
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Admin ranking RPC '{rpc_name}' failed.",
+                detail="Could not complete the ranking action right now. Please try again later.",
             ) from exc
 
         data = getattr(res, "data", None)

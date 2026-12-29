@@ -136,11 +136,11 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
               aria-label="Search teams"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-wrap">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-nowrap lg:items-center">
             <select
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
-              className="input-field py-2 text-xs"
+              className="input-field py-2 text-xs lg:w-auto lg:min-w-[136px]"
               aria-label="Filter by domain"
             >
               <option value="ALL">All domains</option>
@@ -153,7 +153,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             <select
               value={submissionStatus}
               onChange={(e) => setSubmissionStatus(e.target.value)}
-              className="input-field py-2 text-xs"
+              className="input-field py-2 text-xs lg:w-auto lg:min-w-[144px]"
               aria-label="Filter by submission status"
             >
               <option value="ALL">All submissions</option>
@@ -163,7 +163,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             <select
               value={evaluationStatus}
               onChange={(e) => setEvaluationStatus(e.target.value)}
-              className="input-field col-span-2 py-2 text-xs sm:col-span-1"
+              className="input-field col-span-2 py-2 text-xs sm:col-span-1 lg:w-auto lg:min-w-[160px]"
               aria-label="Filter by evaluation status"
             >
               <option value="ALL">All eval statuses</option>
@@ -240,7 +240,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
                     </th>
                   );
                 })}
-                <th className="text-right">Review Action</th>
+                <th className="text-right">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -253,12 +253,12 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
                     <td className="font-mono text-[11px] font-medium text-violet-300">{team.id}</td>
                     <td>
                       <p className="font-medium text-slate-100">{team.name}</p>
-                      <p className="mt-0.5 max-w-[190px] truncate text-[11px] text-slate-500">
+                      <p className="mt-0.5 max-w-[160px] truncate text-[11px] text-slate-500">
                         {team.college}
                       </p>
                     </td>
                     <td>
-                      <p className="max-w-[250px] truncate font-medium text-slate-200" title={team.project?.title}>
+                      <p className="max-w-[190px] truncate font-medium text-slate-200" title={team.project?.title}>
                         {team.project?.title || "—"}
                       </p>
                     </td>
@@ -284,7 +284,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
                           onClick={() => onReview?.(team.id)}
                           className="btn-ghost whitespace-nowrap"
                         >
-                          <ClipboardCheck className="h-3.5 w-3.5" />
+                          <ClipboardCheck className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
                           {team.level1Status === "FINALIZED" ? "View Evaluation" : "Review Project"}
                         </button>
                       ) : (

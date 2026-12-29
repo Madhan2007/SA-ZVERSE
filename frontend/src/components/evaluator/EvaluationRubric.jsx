@@ -471,7 +471,7 @@ export default function EvaluationRubric({
           {criteria.length === 0 ? (
 
             <p className="rounded-xl border border-blue-400/12 p-6 text-center text-xs text-slate-400">
-              No evaluation criteria received from backend.
+              No evaluation criteria are available yet.
             </p>
 
           ) : (
@@ -730,19 +730,12 @@ export default function EvaluationRubric({
 
         {/* METADATA */}
 
-        <div className="grid gap-2 rounded-xl border border-blue-400/10 bg-[#060d1e]/70 p-3.5 text-[11px] text-slate-400 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 rounded-xl border border-blue-400/10 bg-[#060d1e]/70 p-3.5 text-[11px] text-slate-400 sm:grid-cols-3">
 
           <div>
             <p className="text-slate-500">Evaluator</p>
             <p className="mt-0.5 font-medium text-slate-200">
               {evaluation?.evaluatorName || "Not yet recorded"}
-            </p>
-          </div>
-
-          <div>
-            <p className="text-slate-500">Evaluator ID</p>
-            <p className="mt-0.5 font-mono text-slate-200">
-              {evaluation?.evaluatorId || "—"}
             </p>
           </div>
 

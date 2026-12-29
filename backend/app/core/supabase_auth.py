@@ -89,7 +89,7 @@ def verify_supabase_access_token(
     if not issuer:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Supabase Auth issuer is not configured. Set SUPABASE_URL.",
+            detail="Authentication is temporarily unavailable. Please try again later.",
         )
 
     try:
@@ -103,7 +103,7 @@ def verify_supabase_access_token(
         if not jwks_url:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Supabase JWKS URL is not configured.",
+                detail="Authentication is temporarily unavailable. Please try again later.",
             )
         client = jwk_client or _get_cached_jwk_client(jwks_url)
         try:

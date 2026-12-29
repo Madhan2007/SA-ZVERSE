@@ -65,7 +65,7 @@ function AdminSidebar({ activeSection, onSelect }) {
         </nav>
 
         <p className="mt-auto rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-5 text-[#D8CEF4]">
-          Data and permissions are provided by the configured admin service.
+          Manage registrations, evaluations, and official results securely.
         </p>
       </aside>
 

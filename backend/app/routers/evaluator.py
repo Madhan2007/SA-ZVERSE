@@ -1134,7 +1134,7 @@ async def generate_evaluator_rankings(
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Supabase ranking generation RPC requires AUTH_MODE=supabase.",
+            detail="Ranking generation is temporarily unavailable. Please try again later.",
         )
     if (
         not credentials

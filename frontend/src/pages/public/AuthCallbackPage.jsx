@@ -40,7 +40,7 @@ function AuthCallbackPage() {
         }
 
         if (!isSupabaseClientConfigured()) {
-          throw new Error('Supabase Auth is not configured in this environment.')
+          throw new Error('Email verification is temporarily unavailable. Please try again later.')
         }
 
         const pkceCode = queryParams.get('code')
@@ -98,31 +98,31 @@ function AuthCallbackPage() {
   }, [adoptRoleSession, navigate])
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#0B1220] px-4 py-12 text-slate-100">
-      <div className="w-full max-w-md rounded-2xl border border-slate-700/70 bg-slate-900/90 p-7 text-center shadow-2xl">
+    <main className="flex min-h-screen items-center justify-center bg-[#F5F7FC] px-4 py-12 text-[#150A35] [color-scheme:light]">
+      <div className="w-full max-w-md rounded-[24px] border border-[#E5DCFF] bg-white p-7 text-center shadow-[0_24px_60px_-15px_rgba(21,10,53,0.12)]">
         {status === 'verifying' && (
-          <LoaderCircle className="mx-auto h-10 w-10 animate-spin text-purple-400" aria-hidden="true" />
+          <LoaderCircle className="mx-auto h-10 w-10 animate-spin text-[#7C4DFF]" strokeWidth={1.8} aria-hidden="true" />
         )}
         {status === 'confirmed' && (
-          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" aria-hidden="true" />
+          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" strokeWidth={1.8} aria-hidden="true" />
         )}
         {status === 'error' && (
-          <TriangleAlert className="mx-auto h-10 w-10 text-rose-400" aria-hidden="true" />
+          <TriangleAlert className="mx-auto h-10 w-10 text-rose-600" strokeWidth={1.8} aria-hidden="true" />
         )}
 
-        <h1 className="mt-4 text-xl font-bold tracking-tight text-white">
+        <h1 className="mt-4 text-xl font-bold tracking-tight text-[#150A35]">
           {status === 'verifying'
             ? 'Verifying Email'
             : status === 'confirmed'
               ? 'Email Verified'
               : 'Verification Issue'}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-slate-300">{message}</p>
+        <p className="mt-2 text-sm leading-6 text-[#5B527A]">{message}</p>
 
         {status !== 'verifying' && (
           <Link
             to="/"
-            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 text-sm font-semibold text-white transition hover:opacity-95"
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#7C4DFF] to-[#A577FF] px-5 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(124,77,255,0.45)] transition hover:brightness-105"
           >
             Go to Sign In
           </Link>

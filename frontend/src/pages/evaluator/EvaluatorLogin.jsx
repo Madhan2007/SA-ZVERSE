@@ -123,7 +123,7 @@ export default function EvaluatorLogin() {
               {[
                 { icon: ShieldCheck, title: "Unified Evaluator Identity", desc: "One account across Level 1 and Level 2" },
                 { icon: LockKeyhole, title: "Authorized Access", desc: "Verified evaluator authentication" },
-                { icon: Sparkles, title: "Dynamic Rubric & Audit Trail", desc: "Criteria and tie-break rules from backend" },
+                { icon: Sparkles, title: "Dynamic Rubric & Audit Trail", desc: "Official criteria and tie-break rules" },
               ].map(({ icon: Icon, title, desc }) => (
                 <div
                   key={title}

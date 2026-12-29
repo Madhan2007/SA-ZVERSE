@@ -18,8 +18,7 @@ function AdminOverviewChart({ overview }) {
     return (
       <div className="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-[#DDD1FF] bg-gradient-to-br from-[#F5F7FC] to-[#F5F2FF] px-5 text-center">
         <p className="max-w-sm text-sm leading-6 text-[#475569]">
-          Evaluation chart will appear when completed and pending evaluation counts are supplied by
-          the admin service.
+          Evaluation chart will appear when completed and pending evaluation counts are available.
         </p>
       </div>
     )
@@ -41,7 +40,7 @@ function AdminOverviewChart({ overview }) {
       <div className="mb-1 flex items-center gap-2 px-2 pt-1">
         <span className="h-2 w-2 rounded-full bg-[#8B5CF6]" />
         <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#475569]">
-          Backend evaluation snapshot
+          Evaluation snapshot
         </p>
       </div>
       <div className="h-64 w-full">

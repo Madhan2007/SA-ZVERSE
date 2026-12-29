@@ -118,14 +118,14 @@ function AdminRankingPanel({
             title="Recommendations unavailable"
             message={
               loadState === 'loaded'
-                ? 'The admin service did not include Level 2 recommendations.'
-                : 'Recommendations will appear when backend ranking data is configured.'
+                ? 'Level 2 recommendations are not available yet.'
+                : 'Recommendations will appear once ranking data is loaded.'
             }
           />
         ) : recommendations.length === 0 ? (
           <EmptyMessage
-            title="No recommendations returned"
-            message="The configured service returned an empty Level 2 recommendation list."
+            title="No recommendations yet"
+            message="There are no Level 2 ranking recommendations available right now."
           />
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-[#E5DCFF] shadow-sm">
@@ -278,10 +278,10 @@ function AdminRankingPanel({
         {history === null || history === undefined ? (
           <EmptyMessage
             title="Audit history unavailable"
-            message="History must be returned and persisted by the backend to be displayed here."
+            message="Ranking and publication history will appear here once recorded."
           />
         ) : history.length === 0 ? (
-          <EmptyMessage title="No history returned" message="The service returned no audit entries." />
+          <EmptyMessage title="No history yet" message="No ranking or publication events have been recorded." />
         ) : (
           <ol className="space-y-3">
             {history.map((entry) => (

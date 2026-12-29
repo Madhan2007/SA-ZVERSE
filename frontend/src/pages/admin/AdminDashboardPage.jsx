@@ -36,10 +36,10 @@ function metricText(value) {
 }
 
 function metricDetail(value, loadState) {
-  if (value !== null && value !== undefined) return 'Reported by the admin service.'
-  if (loadState === 'loading') return 'Loading backend data…'
+  if (value !== null && value !== undefined) return 'Current total.'
+  if (loadState === 'loading') return 'Loading…'
   if (loadState === 'error') return 'Could not load this value.'
-  return 'Not reported by the admin service.'
+  return 'Not available.'
 }
 
 function AdminDashboardPage() {
@@ -104,8 +104,8 @@ function AdminDashboardPage() {
               </h1>
               <p className="mt-1 text-sm text-slate-600">
                 {loadState === 'loaded'
-                  ? 'Showing data returned by the admin service.'
-                  : 'Operational data requires a configured admin service.'}
+                  ? 'Overview of registrations, evaluations, and event progress.'
+                  : 'Operational data is currently unavailable.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -194,10 +194,10 @@ function AdminDashboardPage() {
                   }`}
                 />
                 {loadState === 'loaded'
-                  ? 'Service data loaded'
+                  ? 'Up to date'
                   : loadState === 'error'
-                    ? 'Service unavailable'
-                    : 'Awaiting service data'}
+                    ? 'Unavailable'
+                    : 'Waiting for data'}
               </div>
             </div>
           </section>
@@ -236,7 +236,7 @@ function AdminDashboardPage() {
               value={resultsPublicationStatus || 'Not reported'}
               detail={
                 resultsPublicationStatus
-                  ? 'Status reported by the admin service.'
+                  ? 'Current publication status.'
                   : 'Publication status is not available.'
               }
               icon={Activity}
@@ -247,7 +247,7 @@ function AdminDashboardPage() {
 
           <AdminCard
             title="Evaluation overview"
-            description="A snapshot of completed and pending evaluation counts reported by the backend."
+            description="A snapshot of completed and pending evaluations."
             icon={Activity}
           >
             <AdminOverviewChart overview={overview} />

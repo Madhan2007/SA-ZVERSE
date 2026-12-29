@@ -1661,7 +1661,8 @@ def test_organizer_oauth_copy_workflow_and_error_handling() -> None:
                     json={"demo_video_url": src_url_1, "team_id": team_id},
                 )
                 assert tok_resp.status_code == 503
-                assert "7 days" in tok_resp.json()["detail"]
+                assert "event administrator" in tok_resp.json()["detail"].lower()
+                assert "7 days" not in tok_resp.json()["detail"].lower()
 
 
 def test_drive_network_errors_and_oauth_playback_wording() -> None:
@@ -1818,7 +1819,7 @@ def test_registration_cleans_up_orphan_team_on_project_failure() -> None:
 
 def test_supabase_missing_or_placeholder_credentials_return_503_with_cors() -> None:
     client = TestClient(app)
-    expected_msg = "Supabase is not configured. Please configure valid credentials."
+    expected_msg = "The service is temporarily unavailable. Please try again later."
 
     for url, key in (
         ("", ""),

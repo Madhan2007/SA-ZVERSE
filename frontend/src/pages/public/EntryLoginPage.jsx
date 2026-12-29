@@ -107,7 +107,7 @@ function EntryLoginPage() {
     if (!emailCandidate) return
     try {
       await requestParticipantPasswordReset(emailCandidate)
-      setMessage('If the account is eligible, password recovery instructions will be sent by the authentication service.')
+      setMessage('If an account matches that email address, password recovery instructions have been sent.')
     } catch (error) {
       setMessage(error.message || 'Could not request a password reset.')
       setMessageIsError(true)
@@ -209,7 +209,7 @@ function EntryLoginPage() {
 
                 {role === 'participant' && !loginAvailable && (
                   <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="status">
-                    Participant sign-in requires the authentication backend. New participants can create an account below.
+                    Participant sign-in is temporarily unavailable. New participants can create an account below.
                   </div>
                 )}
                 {participantDemoAuth && (
@@ -220,7 +220,7 @@ function EntryLoginPage() {
                 )}
                 {role !== 'participant' && !demoLogin && !loginAvailable && (
                   <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="status">
-                    Authentication is unavailable until the official backend endpoint is supplied.
+                    Authentication is temporarily unavailable right now. Please try again later.
                   </div>
                 )}
 
@@ -354,7 +354,7 @@ function EntryLoginPage() {
                 ? 'Admin and Evaluator demo sign-in is local to development.'
                 : participantDemoAuth
                   ? 'Local participant demo authentication is available only in development.'
-                  : 'Sign in to SA-ZVERSE-AI. Authentication is verified by the configured service.'}
+                  : 'Sign in with your SA-ZVERSE-AI account credentials.'}
             </p>
           </div>
           <footer className="mt-5 space-y-3 text-sm leading-6 text-[#514377]">

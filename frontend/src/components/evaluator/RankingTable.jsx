@@ -97,7 +97,7 @@ export default function RankingTable({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-400/12 px-4 py-3.5 sm:px-5">
         <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
           <SlidersHorizontal className="h-3.5 w-3.5 text-purple-400" />
-          Provisional order computed from finalized Level 1 marks and backend tie-break rules
+          Provisional order computed from finalized Level 1 marks and official tie-break rules
         </div>
         <span className="text-[11px] text-slate-500">{rows.length} eligible teams</span>
       </div>

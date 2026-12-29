@@ -18,9 +18,9 @@ function progressText(progress) {
 }
 
 function permissionText(value) {
-  if (value === true) return 'Authorized by backend'
+  if (value === true) return 'Authorized'
   if (value === false) return 'Not authorized'
-  return 'Not reported'
+  return 'Not available'
 }
 
 function AdminEvaluatorPanel({
@@ -123,7 +123,7 @@ function AdminEvaluatorPanel({
             </div>
           ) : (
             <p className="mt-4 text-sm leading-6 text-slate-500">
-              Evaluator account details have not been supplied by the admin service.
+              Evaluator account details are not available yet.
             </p>
           )}
           <div className="mt-5 border-t border-[#E5DCFF] pt-4">
@@ -204,7 +204,7 @@ function AdminEvaluatorPanel({
         <div>
           <h3 className="text-sm font-bold text-[#150A35]">Evaluation progress</h3>
           <p className="mt-1 text-xs leading-5 text-slate-500">
-            Progress values are displayed only when returned by the admin service.
+            Progress updates appear here as evaluations are completed.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <ProgressCard label="Level 1" progress={evaluator?.level1Progress} />

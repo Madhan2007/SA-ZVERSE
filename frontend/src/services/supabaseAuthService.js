@@ -106,7 +106,7 @@ export async function checkParticipantUsernameAvailability(username, { signal } 
   const cleaned = String(username || '').trim()
   if (!cleaned) return { username: '', available: false, message: 'Enter a username.' }
   if (!supabaseUsernameCheckEndpoint) {
-    throw new Error('Username availability check requires VITE_API_BASE_URL.')
+    throw new Error('Username availability check is temporarily unavailable.')
   }
   const url = `${supabaseUsernameCheckEndpoint}?username=${encodeURIComponent(cleaned)}`
   const response = await fetch(url, { signal })
@@ -128,7 +128,7 @@ export async function signUpParticipantWithSupabase({ fullName, username, email,
     throw new Error('Provide a full name, username, email address, and password.')
   }
   if (!supabaseParticipantSignupEndpoint) {
-    throw new Error('Participant signup requires VITE_API_BASE_URL.')
+    throw new Error('Participant registration is temporarily unavailable.')
   }
   const response = await fetch(supabaseParticipantSignupEndpoint, {
     method: 'POST',
@@ -158,7 +158,7 @@ export async function signInParticipantByUsernameWithSupabase({ username, passwo
     throw new Error('Enter your username and password.')
   }
   if (!supabaseParticipantLoginEndpoint) {
-    throw new Error('Participant login requires VITE_API_BASE_URL.')
+    throw new Error('Participant sign-in is temporarily unavailable.')
   }
   const response = await fetch(supabaseParticipantLoginEndpoint, {
     method: 'POST',
@@ -317,6 +317,33 @@ export async function requestSupabasePasswordReset(email, redirectTo = undefined
   }
   return {
     message:
-      'If an account matches that email address, Supabase password recovery instructions have been sent.',
+      'If an account matches that email address, password recovery instructions have been sent.',
+  }
+}
+
+export async function resendParticipantVerificationEmail(email) {
+  const cleaned = String(email || '').trim().toLowerCase()
+  if (!cleaned) {
+    throw new Error('Enter your registered email address.')
+  }
+  const supabase = getSupabaseClient()
+  const redirectTo =
+    typeof window !== 'undefined' && window.location?.origin
+      ? `${window.location.origin}/auth/callback`
+      : undefined
+  const { error } = await supabase.auth.resend({
+    type: 'signup',
+    email: cleaned,
+    options: redirectTo ? { emailRedirectTo: redirectTo } : undefined,
+  })
+  if (error) {
+    const raw = String(error.message || '').toLowerCase()
+    if (raw.includes('rate limit') || raw.includes('too many') || error.status === 429) {
+      throw new Error('Please wait a moment before requesting another verification email.')
+    }
+    throw new Error('Could not resend the verification email right now. Please try again later.')
+  }
+  return {
+    message: 'A new verification email has been sent. Please check your inbox and spam folder.',
   }
 }

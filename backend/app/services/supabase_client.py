@@ -50,7 +50,7 @@ def get_supabase_client() -> Client:
     ):
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Supabase is not configured. Please configure valid credentials.",
+            detail="The service is temporarily unavailable. Please try again later.",
         )
     return _create_cached_client(
         settings.supabase_url,
@@ -69,7 +69,7 @@ def get_user_scoped_supabase_client(access_token: str) -> Client:
     if not cleaned_token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Authentication token is required for user-scoped Supabase access.",
+            detail="Please sign in again to continue.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     settings = get_settings()
@@ -78,7 +78,7 @@ def get_user_scoped_supabase_client(access_token: str) -> Client:
     ):
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Supabase publishable key is not configured for user-scoped RPC execution.",
+            detail="This action is temporarily unavailable. Please try again later.",
         )
     options = ClientOptions(
         headers={"Authorization": f"Bearer {cleaned_token}"},
@@ -107,7 +107,7 @@ def get_ephemeral_public_supabase_client(*, flow_type: str | None = None) -> Cli
     ):
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Supabase publishable key is not configured for participant authentication.",
+            detail="Participant sign-in is temporarily unavailable. Please try again later.",
         )
     option_kwargs: dict[str, object] = {
         "auto_refresh_token": False,

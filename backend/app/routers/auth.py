@@ -335,7 +335,7 @@ def _require_supabase_auth_mode(settings: Settings) -> None:
     if settings.auth_mode.lower() != "supabase":
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Participant username authentication requires AUTH_MODE=supabase.",
+            detail="Participant sign-in is temporarily unavailable. Please try again later.",
         )
 
 

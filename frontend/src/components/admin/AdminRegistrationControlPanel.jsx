@@ -116,7 +116,7 @@ function AdminRegistrationControlPanel({
               {STATUS_DESCRIPTIONS[currentStatus] ||
                 (loadState === 'loading'
                   ? 'Loading hackathon registration status…'
-                  : 'Hackathon registration status has not been supplied by the admin service.')}
+                  : 'Registration status is not available yet.')}
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -229,7 +229,7 @@ function AdminRegistrationControlPanel({
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   {confirmTarget === 'registration_open'
                     ? 'Participants will be allowed to submit new registrations and add team members while within any configured registration start and end dates.'
-                    : 'New team registrations and team-member additions will be blocked immediately (HTTP 409). Existing participants, teams, projects, submissions and evaluations will not be modified or deleted.'}
+                    : 'New team registrations and team-member additions will be blocked immediately. Existing participants, teams, projects, submissions and evaluations will not be modified or deleted.'}
                 </p>
               </div>
               <button

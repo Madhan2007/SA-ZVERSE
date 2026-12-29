@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUp,
   ArrowUpDown,
   Eye,
@@ -489,9 +490,15 @@ export default function EvaluationHistory() {
                       className="rounded-lg border border-blue-400/12 bg-white/[0.02] p-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-medium text-slate-200">
-                          {event.action.replaceAll("_", " ")}
-                          {event.fromRank != null ? ` · #${event.fromRank} → #${event.toRank}` : ""}
+                        <span className="inline-flex flex-wrap items-center gap-1.5 font-medium text-slate-200">
+                          <span>{event.action.replaceAll("_", " ")}</span>
+                          {event.fromRank != null && (
+                            <span className="inline-flex items-center gap-1 text-violet-300">
+                              <span>· #{event.fromRank}</span>
+                              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                              <span>#{event.toRank}</span>
+                            </span>
+                          )}
                         </span>
                         <span className="text-[10px] text-slate-500">
                           {formatDateTime(event.timestamp)}
