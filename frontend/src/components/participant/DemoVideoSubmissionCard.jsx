@@ -67,7 +67,7 @@ function DemoVideoSubmissionCard({
     const cleaned = videoUrl.trim()
     if (!cleaned) {
       setErrorMessage(
-        'A Google Drive demo video URL is required. Submit your own MP4 project demo video (max 100 MB).',
+        'A Google Drive demo video URL is required. Submit your own MP4 project demo video (under 100 MB).',
       )
       return
     }
@@ -110,7 +110,7 @@ function DemoVideoSubmissionCard({
     <DashboardCard
       id="demo-video-submission"
       title="Demo Video * — MANDATORY"
-      description="Submit your own MP4 project demo video (max 100 MB) via Google Drive. The video URL is compulsory for evaluation."
+      description="Submit your own MP4 project demo video (under 100 MB) via Google Drive. The video URL is compulsory for evaluation."
       icon={Video}
       action={
         <div className="flex flex-wrap items-center gap-2">

@@ -554,6 +554,20 @@ export async function submitParticipantRegistration({ teamDetails, projectDetail
   return String(teamId).trim()
 }
 
+export async function verifyDemoVideo(url, accessToken) {
+  const response = await fetch(`${demoVideoEndpoint}/verify`, {
+    method: 'POST',
+    headers: { ...authHeaders(accessToken), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ demo_video_url: url }),
+  })
+  const payload = await readJsonResponse(response)
+  if (!response.ok || !Number.isSafeInteger(payload?.sizeBytes)) {
+    notifyUnauthorized(response)
+    throw new Error(typeof payload?.detail === 'string' ? payload.detail : 'Could not verify the video. Check your Drive link and retry.')
+  }
+  return payload.sizeBytes
+}
+
 export async function fetchParticipantAuthorizedFile(
   fileId,
   accessToken = null,

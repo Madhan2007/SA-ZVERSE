@@ -94,8 +94,7 @@ def _run_copy(meta_payload: dict) -> tuple[dict | None, HTTPException | None, _F
 
 
 def test_max_video_upload_bytes_constant():
-    assert MAX_VIDEO_UPLOAD_BYTES == 100 * 1024 * 1024
-    assert MAX_VIDEO_UPLOAD_BYTES == 104857600
+    assert MAX_VIDEO_UPLOAD_BYTES == 100_000_000
 
 
 @pytest.mark.parametrize(
@@ -103,8 +102,8 @@ def test_max_video_upload_bytes_constant():
     [
         ("demo.mp4", str(50 * 1024 * 1024)),
         ("demo.mp4", str(90 * 1024 * 1024)),
-        ("demo.mp4", str(99 * 1024 * 1024)),
-        ("demo.mp4", str(104857600)),  # Exactly 100 MB -> ACCEPT
+        ("demo.mp4", str(99_000_000)),
+        ("demo.mp4", str(99_999_999)),  # One byte below the limit
         ("DEMO_PROJECT.MP4", str(25 * 1024 * 1024)),  # Uppercase .MP4 -> ACCEPT
     ],
 )
@@ -132,7 +131,8 @@ def test_valid_mp4_within_limit_succeeds_and_copies(name: str, size_value: str):
 @pytest.mark.parametrize(
     "oversize_value",
     [
-        str(104857600 + 1),  # Exactly 100 MB + 1 byte -> REJECT 413
+        str(100_000_000),
+        str(100_000_001),  # Exactly 100 MB + 1 byte -> REJECT 413
         str(150 * 1024 * 1024),  # 150 MB -> REJECT 413
     ],
 )
@@ -151,7 +151,7 @@ def test_mp4_exceeding_100mb_rejected_with_413_before_copy(oversize_value: str):
     assert result is None
     assert exc is not None
     assert exc.status_code == 413
-    assert exc.detail == "Demo video must not exceed 100 MB."
+    assert exc.detail == "Demo video must be less than 100 MB. Compress it and try again."
     assert client.post_calls == []
 
 

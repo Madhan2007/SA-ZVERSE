@@ -25,6 +25,7 @@ from urllib.parse import urlparse
 
 from fastapi import HTTPException, status
 
+from app.core.config import Settings
 from app.core.authorization import (
     assert_can_modify_evaluation,
     assert_evaluator_assigned_to_project,
@@ -46,6 +47,7 @@ from app.repositories.teammate_schema import (
     validate_correction_request_status,
     validate_evaluation_status,
 )
+from app.services.submission_files import check_project_files, uses_hosted_storage
 from app.services.drive_service import build_drive_preview_url, extract_google_drive_file_id
 from app.services.evaluation_logic import (
     EVENT_NAME,
@@ -1693,10 +1695,11 @@ class ParticipantSupabaseAdapter:
             ],
         }
 
-    def submit_final_project(
+    async def submit_final_project(
         self,
         current_user: dict[str, Any],
         *,
+        settings: Settings,
         team_id: str | None = None,
     ) -> dict[str, Any]:
         """
@@ -1766,9 +1769,17 @@ class ParticipantSupabaseAdapter:
                 },
             )
 
+        if uses_hosted_storage(settings):
+            reports = [
+                {"url": doc.get("document_url")}
+                for doc in self.db.project_documents.list_for_project(project_id)
+                if doc.get("document_type") == "report"
+            ]
+            await check_project_files(self.db.client, extract_google_drive_file_id(video_url), reports)
+
         now = utc_now_iso()
-        updated = self.db.project_submissions.update(
-            str(submission["id"]),
+        updated = self.db.project_submissions.update_video(
+            submission,
             {
                 "submission_status": "submitted",
                 "submitted_at": now,
@@ -1777,8 +1788,8 @@ class ParticipantSupabaseAdapter:
         )
         if not updated:
             raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Could not finalize project submission.",
+                status_code=409,
+                detail="Submission changed. Refresh before trying again.",
             )
         return {
             "teamId": target_team_id,

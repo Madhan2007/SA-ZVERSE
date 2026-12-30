@@ -32,6 +32,7 @@ import {
   saveParticipantRegistrationDraft,
   submitParticipantRegistration,
   uploadParticipantDraftDocumentation,
+  verifyDemoVideo,
 } from '../../services/participantService.js'
 import { isValidGoogleDriveFileUrl } from '../../utils/driveUrl.js'
 
@@ -145,6 +146,8 @@ function ProjectDetailsPage() {
   const [domainsError, setDomainsError] = useState('')
   const [errors, setErrors] = useState({})
   const [reviewing, setReviewing] = useState(false)
+  const [checkingVideo, setCheckingVideo] = useState(false)
+  const [videoBytes, setVideoBytes] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [draftSaving, setDraftSaving] = useState(false)
@@ -352,7 +355,7 @@ function ProjectDetailsPage() {
     setErrors((current) => ({ ...current, documentation: undefined }))
   }
 
-  const handleReview = (event) => {
+  const handleReview = async (event) => {
     event.preventDefault()
     const nextErrors = validateProject(projectDetails, domains, {
       docUploading: docUploadStatus.state === 'uploading',
@@ -361,8 +364,19 @@ function ProjectDetailsPage() {
 
     if (Object.keys(nextErrors).length > 0) return
 
-    setReviewing(true)
-    setSubmitError('')
+    if (checkingVideo) return
+    setCheckingVideo(true)
+    try {
+      const bytes = await verifyDemoVideo(projectDetails.demoVideoUrl.trim(), session?.accessToken)
+      setVideoBytes(bytes)
+      setReviewing(true)
+      setSubmitError('')
+    } catch (error) {
+      setErrors({ demoVideoUrl: error.message || 'Video verification failed. Please retry.' })
+      document.getElementById('demoVideoUrl')?.focus()
+    } finally {
+      setCheckingVideo(false)
+    }
   }
 
   const handleSubmission = async () => {
@@ -382,7 +396,7 @@ function ProjectDetailsPage() {
     }
 
     const validationErrors = validateProject(projectDetails, domains)
-    if (validationErrors.demoVideoUrl || Object.keys(validationErrors).length > 0) {
+    if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
       setReviewing(false)
       setSubmitError(
@@ -444,6 +458,11 @@ function ProjectDetailsPage() {
             </div>
           )}
 
+          {videoBytes && (
+            <p role="status" className="text-sm font-semibold text-emerald-800">
+              MP4 verified · {videoBytes.toLocaleString('en-US')} bytes · Under 100 MB
+            </p>
+          )}
           <ReviewSummary
             teamDetails={teamDetails}
             projectDetails={projectDetails}
@@ -530,7 +549,8 @@ function ProjectDetailsPage() {
           </div>
         </div>
       ) : (
-        <form noValidate onSubmit={handleReview} className="space-y-5">
+        <form noValidate onSubmit={handleReview} aria-busy={checkingVideo}>
+          <fieldset disabled={checkingVideo} className="min-w-0 space-y-5">
           <section
             aria-labelledby="project-overview-heading"
             className="rounded-2xl border border-[#E0F7FA] bg-gradient-to-br from-white to-[#F8FAFF] p-5 shadow-sm sm:p-6"
@@ -880,7 +900,7 @@ function ProjectDetailsPage() {
                 <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950">
                   <strong>Important:</strong> Make sure your Google Drive video link is accessible
                   to <strong>Anyone with the link</strong>. The evaluation team must be able to
-                  view the video without requesting access.
+                  view the video without requesting access. Allow downloads so we can verify the original file size. Your submission requires both a DOCX and an MP4 smaller than 100,000,000 bytes.
                 </p>
               </div>
 
@@ -1074,7 +1094,7 @@ function ProjectDetailsPage() {
                 type="submit"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF]"
               >
-                Review registration
+                {checkingVideo ? 'Checking Drive video…' : 'Review registration'}
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
@@ -1094,6 +1114,7 @@ function ProjectDetailsPage() {
           <p className="rounded-xl border border-[#E0F7FA] bg-[#F5F2FF] px-4 py-3 text-xs leading-5 text-slate-600">
             Your progress is saved as a draft. You can return and complete your registration later.
           </p>
+          </fieldset>
         </form>
       )}
     </RegistrationShell>

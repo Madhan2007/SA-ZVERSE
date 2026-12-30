@@ -14,6 +14,10 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 
+from app.services.submission_files import (
+    MAX_DOCUMENT_UPLOAD_BYTES, check_project_files, uses_hosted_storage,
+)
+from app.services.drive_service import verify_public_video
 from app.core.auth import require_roles
 from app.core.authorization import (
     assert_can_accept_team_invitation,
@@ -60,7 +64,7 @@ from app.services.team_membership import (
 router = APIRouter(prefix="/api/participant", tags=["Participant"])
 logger = logging.getLogger(__name__)
 
-MAX_DOCUMENT_UPLOAD_BYTES = 15 * 1024 * 1024
+
 _UPLOAD_CHUNK_BYTES = 1024 * 1024
 
 import threading as _threading
@@ -235,6 +239,8 @@ async def _persist_uploaded_file(
         if not chunk:
             break
         total_bytes += len(chunk)
+        if max_bytes == MAX_VIDEO_UPLOAD_BYTES and total_bytes >= max_bytes:
+            raise HTTPException(413, "Demo video must be less than 100 MB.")
         if total_bytes > max_bytes:
             limit_mb = max_bytes // (1024 * 1024)
             raise HTTPException(
@@ -389,6 +395,16 @@ async def get_domains(
     }
 
 
+@router.post("/demo-video/verify")
+async def check_demo_video(
+    payload: DemoVideoSubmissionRequest,
+    current_user: dict[str, Any] = Depends(require_roles("participant", "admin")),
+) -> dict[str, int]:
+    assert_role(current_user, "participant", "admin")
+    file_id = extract_google_drive_file_id(payload.demo_video_url)
+    return {"sizeBytes": await verify_public_video(file_id)}
+
+
 @router.post("/registration", status_code=status.HTTP_201_CREATED)
 async def submit_registration(
     request: Request,
@@ -511,6 +527,18 @@ async def submit_registration(
             problem_statement=parsed.project.problem_statement,
         )
 
+    if is_supabase_mode and uses_hosted_storage(settings):
+        if parsed.project.drive_folder_url or pending_demo_file:
+            raise HTTPException(422, "Use a direct Google Drive MP4 link and a DOCX upload.")
+        docs = _normalize_json_attachment_input(parsed.project.documentation)
+        await check_project_files(
+            get_supabase_client(), drive_file_id, docs, uploading_doc=pending_doc_file is not None,
+        )
+        if pending_doc_file is None:
+            docs[0]["name"] = docs[0]["url"].split("/")[-1]
+            docs[0].pop("mimeType", None)
+            uploaded_docs = docs
+
     folder_report: dict[str, Any] | None = None
     folder_id: str | None = None
     if parsed.project.drive_folder_url:
@@ -535,7 +563,7 @@ async def submit_registration(
     created_upload_paths: list[Path] = []
     upload_root: Path | None = None
     try:
-        if is_supabase_mode and not settings.allow_local_uploads and pending_doc_file is not None:
+        if is_supabase_mode and uses_hosted_storage(settings) and pending_doc_file is not None:
             uploaded_docs.append(
                 await _upload_docx_to_supabase_storage(
                     pending_doc_file,
@@ -1390,6 +1418,8 @@ async def submit_demo_video(
             verified_project_id, source_video_url,
             copy_retry=drive_playback_service.is_organizer_copy_configured(),
         )
+        if uses_hosted_storage(settings):
+            await verify_public_video(source_file_id)
         stored_file_id = source_file_id
         copied_to_org = False
         copied_file_id: str | None = None
@@ -1983,7 +2013,7 @@ async def submit_participant_project(
         if raw_tid:
             team_id = str(raw_tid).strip()
     adapter = ParticipantSupabaseAdapter(TeammateDatabase(get_supabase_client()))
-    return adapter.submit_final_project(current_user, team_id=team_id)
+    return await adapter.submit_final_project(current_user, team_id=team_id, settings=settings)
 
 
 @router.get("/files/{file_id}")

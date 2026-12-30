@@ -7,7 +7,7 @@ const VIDEO_REQUIREMENTS = [
   },
   {
     title: 'Maximum File Size',
-    detail: '100 MB or less. Videos exceeding 100 MB are not accepted.',
+    detail: 'Under 100 MB. Videos of 100 MB or more are rejected.',
   },
   {
     title: 'Project Introduction',
@@ -126,7 +126,7 @@ function DemoVideoGuidelines({ showDriveHelp = true }) {
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="inline-flex items-center rounded-full border border-[#DDD1FF] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#6838E8]">
-                    Max 100 MB · MP4
+                    Under 100 MB · MP4
                   </span>
                   <span className="inline-flex items-center rounded-full border border-[#DDD1FF] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#6838E8]">
                     Anyone with the link

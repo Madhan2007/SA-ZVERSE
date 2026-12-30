@@ -901,8 +901,8 @@ class ProjectSubmissionsRepository(_BaseConfirmedRepository):
         # Compare the lifecycle state at write time as well as when reading the form.
         query = (self.client.table(self.table_name).update(self._clean(updates))
                  .eq("id", row["id"]).eq("submission_status", row["submission_status"]))
-        if row["submission_status"] != "draft":
-            # Only same-source copy bookkeeping is permitted after registration.
+        if row["submission_status"] != "draft" or updates.get("submission_status") == "submitted":
+            # Bind the final write to the exact video checked before the network call.
             query = query.eq("source_video_url", row["source_video_url"])
         result = query.execute()
         return result.data[0] if result.data else None

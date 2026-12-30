@@ -315,3 +315,82 @@ def test_locked_submission_rejects_link_replacement(copy_env, phase):
     assert response.status_code == 409
     assert row == saved
     assert store["project_links"] == links
+
+
+@pytest.fixture
+def hosted_files(copy_env, monkeypatch):
+    import httpx
+    from unittest.mock import MagicMock
+
+    client, store = copy_env
+    settings = _settings()
+    settings.allow_local_uploads = False
+    app.dependency_overrides[get_settings] = lambda: settings
+    storage = MagicMock()
+    monkeypatch.setattr(_MemSB, "storage", storage, raising=False)
+    storage.from_.return_value.info.return_value = {"metadata": {"size": 1234}}
+    probe = {"size": 99_999_999, "mime": "video/mp4", "status": 206}
+
+    def respond(request):
+        assert request.url.host == "drive.usercontent.google.com"
+        assert request.url.params["id"] == SOURCE_FILE_ID
+        assert request.headers["Range"] == "bytes=0-11"
+        return httpx.Response(probe["status"], headers={
+            "Content-Range": f"bytes 0-11/{probe['size']}",
+            "Content-Type": probe["mime"],
+            "Content-Disposition": 'attachment; filename="test.mp4"',
+        }, content=b"\x00\x00\x00\x18ftypmp42")
+
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kwargs: real_client(
+        transport=httpx.MockTransport(respond), **kwargs))
+    payload = _reg_payload()
+    payload["project"]["documentation"] = [{
+        "url": "/api/participant/files/sb-" + "a"*32 + "_report.docx"
+    }]
+    return client, store, payload, probe, storage
+
+
+@pytest.mark.parametrize("change,expected", [
+    ({"size": 100_000_000}, 413), ({"size": 100_000_001}, 413),
+    ({"size": "*"}, 422), ({"mime": "application/pdf"}, 422),
+    ({"status": 403}, 422), ({"status": 503}, 503),
+])
+def test_hosted_drive_rejection_before_writes(hosted_files, change, expected):
+    client, store, payload, probe, _ = hosted_files
+    probe.update(change)
+    payload["project"]["sizeBytes"] = 1
+    assert client.post("/api/participant/registration", json=payload).status_code == expected
+    assert not store["teams"] and not store["project_submissions"]
+
+
+def test_hosted_requires_both_files_and_real_storage(hosted_files):
+    client, store, payload, _, storage = hosted_files
+    for field in ("documentation", "demoVideoUrl"):
+        value = payload["project"].pop(field)
+        assert client.post("/api/participant/registration", json=payload).status_code == 422
+        payload["project"][field] = value
+    storage.from_.return_value.info.side_effect = RuntimeError("missing")
+    assert client.post("/api/participant/registration", json=payload).status_code == 422
+    assert not store["teams"]
+
+
+def test_hosted_valid_pair_and_draft_recheck(hosted_files):
+    client, store, payload, probe, _ = hosted_files
+    review = client.post("/api/participant/demo-video/verify", json={"demoVideoUrl": SOURCE_URL})
+    assert review.json() == {"sizeBytes": 99_999_999}
+    assert not store["teams"]
+    reg = client.post("/api/participant/registration", json=payload)
+    assert reg.status_code == 201, reg.text
+    sub = store["project_submissions"][0]
+    assert sub["submission_status"] == "submitted"
+    sub["submission_status"] = "draft"
+    probe["size"] = 100_000_000
+    target = {"team_id": reg.json()["teamId"]}
+    assert client.post("/api/participant/submit", json=target).status_code == 413
+    assert client.post("/api/participant/demo-video", json={
+        **target, "demo_video_url": SOURCE_URL
+    }).status_code == 413
+    assert sub["submission_status"] == "draft"
+    probe["size"] = 99_999_999
+    assert client.post("/api/participant/submit", json=target).status_code == 200

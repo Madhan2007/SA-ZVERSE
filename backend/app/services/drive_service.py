@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from email.message import Message
 import json
 import re
 import time
@@ -23,7 +24,7 @@ DRIVE_FOLDER_PATH_PATTERN = re.compile(
 GOOGLE_TOKEN_URI = "https://oauth2.googleapis.com/token"
 GOOGLE_DRIVE_READONLY_SCOPE = "https://www.googleapis.com/auth/drive.readonly"
 GOOGLE_FOLDER_MIME = "application/vnd.google-apps.folder"
-MAX_VIDEO_UPLOAD_BYTES = 100 * 1024 * 1024  # 104857600 bytes
+MAX_VIDEO_UPLOAD_BYTES = 100_000_000  # exclusive, decimal MB
 ALLOWED_DEMO_VIDEO_MIME = "video/mp4"
 
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v"}
@@ -278,7 +279,7 @@ def _validate_demo_video_metadata(meta: dict[str, Any]) -> tuple[str, str, int]:
     - Not a folder
     - MIME type is strictly video/mp4
     - Filename ends with .mp4 (case-insensitive)
-    - Actual size is present, valid, positive, and <= 104857600 bytes (100 MB)
+    - Actual size is present, valid, positive, and < 100000000 bytes (100 MB)
     """
     if meta.get("trashed"):
         raise HTTPException(
@@ -325,13 +326,45 @@ def _validate_demo_video_metadata(meta: dict[str, Any]) -> tuple[str, str, int]:
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Unable to verify demo video size. Please check your Google Drive file.",
         )
-    if file_size_bytes > MAX_VIDEO_UPLOAD_BYTES:
+    if file_size_bytes >= MAX_VIDEO_UPLOAD_BYTES:
         raise HTTPException(
             status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-            detail="Demo video must not exceed 100 MB.",
+            detail="Demo video must be less than 100 MB. Compress it and try again.",
         )
 
     return orig_name, mime, file_size_bytes
+
+
+async def verify_public_video(file_id: str) -> int:
+    """Read only the first bytes of the public original, never the transcoded preview."""
+    try:
+        async with httpx.AsyncClient(timeout=12, follow_redirects=False) as client:
+            async with client.stream(
+                "GET", "https://drive.usercontent.google.com/download",
+                params={"id": file_id, "export": "download", "confirm": "t"},
+                headers={"Range": "bytes=0-11", "Accept-Encoding": "identity"},
+            ) as response:
+                if response.status_code == 429 or response.status_code >= 500:
+                    raise HTTPException(503, "Google Drive is busy. Retry video verification shortly.")
+                mime = response.headers.get("content-type", "").split(";")[0].strip().lower()
+                if response.status_code not in (200, 206) or mime.startswith("text/"):
+                    raise HTTPException(422, "Cannot verify your video. Set Drive sharing to Anyone with the link (Viewer), allow downloads and retry.")
+                if response.status_code == 206:
+                    match = re.fullmatch(r"bytes 0-11/([0-9]+)", response.headers.get("content-range", ""))
+                    size = match.group(1) if match else None
+                else:
+                    size = response.headers.get("content-length")
+                disposition = Message()
+                disposition["Content-Disposition"] = response.headers.get("content-disposition", "")
+                _, _, total = _validate_demo_video_metadata({
+                    "name": disposition.get_filename(), "mimeType": mime, "size": size,
+                })
+                header = await anext(response.aiter_bytes(chunk_size=12), b"")
+                if total < 12 or header[4:8] != b"ftyp":
+                    raise HTTPException(422, "Upload a valid MP4 demo video to Google Drive.")
+                return total
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, "Could not reach Google Drive to check video size. Please retry.") from exc
 
 
 class GoogleDrivePlaybackService:
