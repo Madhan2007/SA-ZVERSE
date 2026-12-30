@@ -60,9 +60,9 @@ function RubricDisplay({ rubric }) {
           </thead>
           <tbody className="divide-y divide-[#F5F7FC] bg-white">
             {criteria.map((criterion, index) => (
-              <tr key={criterion.id || criterion.label || index}>
+              <tr key={criterion.id || criterion.name || criterion.label || index}>
                 <td className="px-4 py-3 font-semibold text-[#150A35]">
-                  {criterion.label || `Criterion ${index + 1}`}
+                  {criterion.name || criterion.label || `Criterion ${index + 1}`}
                 </td>
                 <td className="px-4 py-3 text-xs leading-5 text-slate-600">
                   {criterion.description || '—'}

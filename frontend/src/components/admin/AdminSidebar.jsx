@@ -6,6 +6,7 @@ import {
   Trophy,
   UserRoundCog,
 } from 'lucide-react'
+import { useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 
 const navigationItems = [
@@ -17,7 +18,7 @@ const navigationItems = [
   { id: 'admin-settings', label: 'Event settings', icon: Settings2 },
 ]
 
-function NavigationLinks({ activeSection, onSelect, compact = false }) {
+function NavigationLinks({ activeSection, compact = false }) {
   return navigationItems.map(({ id, label, icon: Icon }) => {
     const active = activeSection === id
     const layout = compact ? 'shrink-0 px-3 py-2.5' : 'w-full px-3 py-3'
@@ -33,7 +34,6 @@ function NavigationLinks({ activeSection, onSelect, compact = false }) {
       <a
         key={id}
         href={`#${id}`}
-        onClick={() => onSelect(id)}
         aria-current={active ? 'location' : undefined}
         className={`inline-flex items-center gap-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${layout} ${state}`}
       >
@@ -44,7 +44,18 @@ function NavigationLinks({ activeSection, onSelect, compact = false }) {
   })
 }
 
-function AdminSidebar({ activeSection, onSelect }) {
+function subscribeToSection(onChange) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+function currentSection() {
+  const hash = window.location.hash.slice(1)
+  return navigationItems.find(({ id }) => id === hash)?.id ?? navigationItems[0].id
+}
+
+function AdminSidebar() {
+  const activeSection = useSyncExternalStore(subscribeToSection, currentSection)
   return (
     <>
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[#2B1B5E] bg-gradient-to-b from-[#150A35] to-[#0E0624] px-4 py-6 lg:flex">
@@ -61,7 +72,7 @@ function AdminSidebar({ activeSection, onSelect }) {
           Admin console
         </p>
         <nav aria-label="Admin dashboard navigation" className="space-y-1.5">
-          <NavigationLinks activeSection={activeSection} onSelect={onSelect} />
+          <NavigationLinks activeSection={activeSection} />
         </nav>
 
         <p className="mt-auto rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-5 text-[#D8CEF4]">
@@ -78,7 +89,7 @@ function AdminSidebar({ activeSection, onSelect }) {
           aria-label="Admin dashboard navigation"
           className="flex gap-1 overflow-x-auto [scrollbar-width:thin]"
         >
-          <NavigationLinks compact activeSection={activeSection} onSelect={onSelect} />
+          <NavigationLinks compact activeSection={activeSection} />
         </nav>
       </div>
     </>

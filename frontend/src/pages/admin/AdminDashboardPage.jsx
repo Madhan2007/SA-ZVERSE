@@ -50,7 +50,6 @@ function AdminDashboardPage() {
   const [loadState, setLoadState] = useState(endpointConfigured ? 'loading' : 'unconfigured')
   const [loadError, setLoadError] = useState('')
   const [refreshCount, setRefreshCount] = useState(0)
-  const [activeSection, setActiveSection] = useState('admin-overview')
 
   useEffect(() => {
     if (!endpointConfigured) return undefined
@@ -90,7 +89,7 @@ function AdminDashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F7FC] text-[#150A35] [color-scheme:light] lg:flex">
-      <AdminSidebar activeSection={activeSection} onSelect={setActiveSection} />
+      <AdminSidebar />
 
       <main className="min-w-0 flex-1">
         <header className="border-b border-[#E5DCFF] bg-white px-5 py-5 sm:px-8 lg:px-10">
