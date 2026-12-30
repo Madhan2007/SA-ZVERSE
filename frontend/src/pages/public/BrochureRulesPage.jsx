@@ -85,11 +85,11 @@ function BrochureRulesPage() {
 
           <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:p-4">
             <img
-              src="/images/sazverse-ai-brochure.jpeg"
-              alt="Supplied SA-ZVERSE-AI brochure showing the challenge, eligibility, domains, development framework, submissions, rules and evaluation criteria"
-              className="mx-auto block h-auto w-full max-w-[768px]"
-              width="768"
-              height="1024"
+              src="/images/sazverse-ai-brochure.webp"
+              alt="Supplied SA-ZVERSE-AI brochure showing the challenge, eligibility, domains, organizing committee, development framework, submissions, rules and evaluation criteria"
+              className="mx-auto block h-auto w-full max-w-[830px]"
+              width="830"
+              height="1248"
             />
             <figcaption className="flex flex-col items-start justify-between gap-3 px-2 pb-2 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center">
               <span>Supplied SA-ZVERSE-AI brochure image</span>
