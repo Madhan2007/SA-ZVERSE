@@ -6,6 +6,7 @@ import RegistrationShell from '../../components/participant/RegistrationShell.js
 import useParticipantRegistration from '../../components/participant/useParticipantRegistration.js'
 import { useEntryFlow } from '../../context/useEntryFlow.js'
 import {
+  checkTeamName,
   getParticipantDashboard,
   isDashboardEndpointConfigured,
 } from '../../services/participantService.js'
@@ -72,6 +73,29 @@ function TeamDetailsPage() {
   )
   const [existingTeamName, setExistingTeamName] = useState('')
 
+  const [nameCheck, setNameCheck] = useState(null)
+  const name = teamDetails.teamName.trim().replace(/\s+/g, ' ')
+  const checked = nameCheck?.name === name ? nameCheck : null
+  const nameError = errors.teamName || checked?.error
+
+  useEffect(() => {
+    if (!name || !session?.accessToken || checkingExisting) return undefined
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+      try {
+        const result = await checkTeamName(name, session.accessToken, controller.signal)
+        if (!controller.signal.aborted) {
+          setNameCheck({ name, error: result.available ? '' : result.message })
+        }
+      } catch {
+        if (!controller.signal.aborted) setNameCheck({ name, retry: true })
+      }
+    }, 450)
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [name, session?.accessToken, checkingExisting])
   useEffect(() => {
     if (!session?.accessToken || !isDashboardEndpointConfigured()) {
       return undefined
@@ -138,6 +162,8 @@ function TeamDetailsPage() {
   const handleSubmit = (event) => {
     event.preventDefault()
     const nextErrors = validateTeam(teamDetails)
+    if (checked?.error) nextErrors.teamName = checked.error
+    if (name && !checked && session?.accessToken) return
     setErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) return
@@ -146,6 +172,7 @@ function TeamDetailsPage() {
     const expectedMembers = Math.min(Math.max(size - 1, 0), MAX_ADDITIONAL_MEMBERS)
     setTeamDetails((current) => ({
       ...current,
+      teamName: name,
       teamSize: String(size),
       members: current.members.slice(0, expectedMembers),
     }))
@@ -189,18 +216,26 @@ function TeamDetailsPage() {
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
-            <FormField id="teamName" label="Team name" required error={errors.teamName}>
+            <FormField id="teamName" label="Team name" required error={nameError}
+              helpText="Choose a unique name. Capitalization and extra spaces don’t count.">
               <input
                 id="teamName"
                 name="teamName"
                 autoComplete="organization-title"
                 value={teamDetails.teamName}
                 onChange={(event) => updateTeamField('teamName', event.target.value)}
-                aria-invalid={Boolean(errors.teamName)}
-                aria-describedby={errors.teamName ? 'teamName-error' : undefined}
+                aria-invalid={Boolean(nameError)}
+                aria-describedby={nameError ? 'teamName-help teamName-error' : 'teamName-help'}
                 className={formControlClass}
                 required
               />
+              {name && !nameError && session?.accessToken && (
+                <p role="status" className="mt-1 text-xs font-medium text-slate-700">
+                  {!checked ? 'Checking team name…' : checked.retry
+                    ? 'Name availability will be checked at final submission.'
+                    : 'Team name available.'}
+                </p>
+              )}
             </FormField>
             <FormField
               id="teamSize"
@@ -410,6 +445,7 @@ function TeamDetailsPage() {
           </Link>
           <button
             type="submit"
+            disabled={Boolean(name && session?.accessToken && (!checked || checked.error))}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#A577FF] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,58,237,0.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(6,182,212,0.25)] focus:outline-none focus:ring-4 focus:ring-[#E9D5FF]"
           >
             Continue to project details

@@ -554,6 +554,21 @@ export async function submitParticipantRegistration({ teamDetails, projectDetail
   return String(teamId).trim()
 }
 
+export async function checkTeamName(name, accessToken, signal) {
+  const url = registrationEndpoint.replace(/\/registration\/?$/, '/team-name-availability')
+  const response = await fetch(`${url}?${new URLSearchParams({ name })}`, {
+    headers: authHeaders(accessToken),
+    signal,
+    cache: 'no-store',
+  })
+  const result = await readJsonResponse(response)
+  if (!response.ok || typeof result?.available !== 'boolean') {
+    notifyUnauthorized(response)
+    throw new Error('Could not check the team name. Please try again.')
+  }
+  return result
+}
+
 export async function verifyDemoVideo(url, accessToken) {
   const response = await fetch(`${demoVideoEndpoint}/verify`, {
     method: 'POST',

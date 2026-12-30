@@ -99,6 +99,11 @@ class _ThreadSafeQuery:
     def order(self, *_args, **_kwargs):
         return self
 
+    def range(self, start: int, end: int):
+        self._start = start
+        self._limit = end - start + 1
+        return self
+
     def limit(self, n: int):
         self._limit = n
         return self
@@ -121,7 +126,8 @@ class _ThreadSafeQuery:
             if self._op == "select":
                 matched = [dict(r) for r in rows if self._matches(r)]
                 if self._limit is not None:
-                    matched = matched[: self._limit]
+                    start = getattr(self, "_start", 0)
+                    matched = matched[start:start + self._limit]
                 return SimpleNamespace(data=matched)
             if self._op == "insert":
                 items = self._payload if isinstance(self._payload, list) else [self._payload]
@@ -495,19 +501,21 @@ def test_registration_endpoint_allows_1_or_2_and_rejects_over_limit() -> None:
         assert r_solo.json()["team_size"] == 1
         assert len(store["team_members"]) == 0
 
-        # Valid pair (1 leader + 1 member) by a different leader
+        pair = _reg_payload(
+            2,
+            [{"name": "Partner", "email": "partner@example.com", "phone": "9999999999"}],
+            leader_email="member2@sazverse.dev",
+        )
+        headers = {"Authorization": f"Bearer {second_token}"}
+        duplicate = client.post("/api/participant/registration", headers=headers, json=pair)
+        assert duplicate.status_code == 409
+        assert "already taken" in duplicate.json()["detail"]
+
+        pair["team"]["teamName"] = "Second Team"
         r_pair = client.post(
             "/api/participant/registration",
-            headers={"Authorization": f"Bearer {second_token}"},
-            data={
-                "registration": json.dumps(
-                    _reg_payload(
-                        2,
-                        [{"name": "Partner", "email": "partner@example.com", "phone": "9999999999"}],
-                        leader_email="member2@sazverse.dev",
-                    )
-                )
-            },
+            headers=headers,
+            data={"registration": json.dumps(pair)},
         )
         assert r_pair.status_code == 201
         assert r_pair.json()["team_size"] == 2

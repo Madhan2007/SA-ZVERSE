@@ -47,6 +47,7 @@ from app.repositories.teammate_schema import (
     validate_correction_request_status,
     validate_evaluation_status,
 )
+from app.services.team_names import NAME_TAKEN, name_conflict, named_team, require_available_name
 from app.services.submission_files import check_project_files, uses_hosted_storage
 from app.services.drive_service import STORED_DOCUMENT_ID, build_drive_preview_url, extract_google_drive_file_id
 from app.services.evaluation_logic import (
@@ -503,6 +504,8 @@ def _safe_registration_http_error(exc: Exception, *, default_detail: str) -> HTT
         return exc
     if isinstance(exc, TeamSizeLimitError):
         return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
+    if name_conflict(exc):
+        return HTTPException(409, NAME_TAKEN)
     raw = str(exc).lower()
     if "team is full" in raw or "maximum 2 participants" in raw:
         return HTTPException(
@@ -953,6 +956,7 @@ class ParticipantSupabaseAdapter:
                     detail="You have already registered a team.",
                 )
 
+        require_available_name(self.db.client, team_name)
         validated_members: list[tuple[str, dict[str, Any] | None, str]] = []
         for member in members:
             member_email = str(member.get("email") or "").strip().lower()
@@ -1153,7 +1157,7 @@ class ParticipantSupabaseAdapter:
 
                 team_row = self.db.teams.create(
                     {
-                        "team_name": team_name.strip(),
+                        **named_team(team_name),
                         "college_name": college_name.strip(),
                         "department": department.strip(),
                         "registration_code": reg_code,

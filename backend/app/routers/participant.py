@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 
+from app.services.team_names import NAME_TAKEN, name_available, name_conflict, named_team, require_available_name
 from app.services.submission_files import (
     MAX_DOCUMENT_UPLOAD_BYTES, check_project_files, uses_hosted_storage,
 )
@@ -385,6 +386,16 @@ async def get_domains(
             for row in rows
         ]
     }
+
+
+@router.get("/team-name-availability")
+def check_team_name(
+    name: str = Query(min_length=1),
+    current_user: dict[str, Any] = Depends(require_roles("participant", "admin")),
+) -> dict[str, Any]:
+    assert_role(current_user, "participant", "admin")
+    available = name_available(get_supabase_client(), name)
+    return {"available": available, "message": "" if available else NAME_TAKEN}
 
 
 @router.post("/demo-video/verify")
@@ -774,11 +785,12 @@ async def submit_registration(
                     detail="You have already registered a team.",
                 )
 
+            require_available_name(supabase, parsed.team.team_name)
             team_insert = (
                 supabase.table("teams")
                 .insert(
                     {
-                        "team_name": parsed.team.team_name,
+                        **named_team(parsed.team.team_name),
                         "leader_id": leader_id,
                         "domain_id": str(domain_row["id"]),
                         "stage_status": "pending",
@@ -875,8 +887,10 @@ async def submit_registration(
             "drive_file_id": drive_file_id,
             "stage_status": team_row.get("stage_status", "pending"),
         }
-    except Exception:
+    except Exception as exc:
         _cleanup_created_upload_files(created_upload_paths, upload_root)
+        if name_conflict(exc):
+            raise HTTPException(409, NAME_TAKEN) from exc
         raise
 
 

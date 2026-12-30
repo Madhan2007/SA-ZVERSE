@@ -431,3 +431,39 @@ def test_top_level_document_size(hosted_files, size, expected):
     client, _, payload, _, storage = hosted_files
     storage.from_.return_value.info.return_value = {"size": size}
     assert client.post("/api/participant/registration", json=payload).status_code == expected
+
+
+@pytest.mark.parametrize("name", ["Team Orion", "TEAM ORION", "  team  Orion ", "Team\tORION"])
+def test_team_name_unique_across_leaders(copy_env, name):
+    client, store = copy_env
+    store["teams"].append({"id": str(uuid.uuid4()), "team_name": "Team Orion"})
+    check = client.get("/api/participant/team-name-availability", params={"name": name})
+    assert check.status_code == 200 and check.json()["available"] is False
+    payload = _reg_payload()
+    payload["team"]["teamName"] = name
+    result = client.post("/api/participant/registration", json=payload)
+    assert result.status_code == 409
+    assert "already taken" in result.json()["detail"]
+    assert len(store["teams"]) == 1 and not store["projects"]
+
+
+def test_new_team_name_and_racing_insert(copy_env, monkeypatch):
+    from app.services.team_names import named_team
+    from app.repositories.teammate_schema import TeamsRepository
+
+    client, store = copy_env
+    payload = _reg_payload()
+    payload["team"]["teamName"] = "  Team   Orion "
+    assert client.get("/api/participant/team-name-availability",
+                      params={"name": "Team Orion"}).json()["available"]
+    assert named_team("team orion")["id"] != named_team("Team Orion 2")["id"]
+
+    def race(self, record):
+        assert record["id"] == named_team("team orion")["id"]
+        assert record["team_name"] == "Team Orion"
+        raise RuntimeError('23505 duplicate key value violates unique constraint "teams_pkey"')
+
+    monkeypatch.setattr(TeamsRepository, "create", race)
+    result = client.post("/api/participant/registration", json=payload)
+    assert result.status_code == 409 and "already taken" in result.json()["detail"]
+    assert not store["teams"] and not store["projects"]

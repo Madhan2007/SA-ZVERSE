@@ -103,6 +103,11 @@ class _FakeQuery:
     def order(self, *_args, **_kwargs):
         return self
 
+    def range(self, start: int, end: int):
+        self._start = start
+        self._limit = end - start + 1
+        return self
+
     def limit(self, n: int):
         self._limit = n
         return self
@@ -121,7 +126,8 @@ class _FakeQuery:
         if self._op == "select":
             matched = [r for r in rows if self._matches(r)]
             if self._limit is not None:
-                matched = matched[: self._limit]
+                start = getattr(self, "_start", 0)
+                matched = matched[start:start + self._limit]
             return SimpleNamespace(data=matched)
         if self._op == "insert":
             items = self._payload if isinstance(self._payload, list) else [self._payload]
