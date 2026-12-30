@@ -53,6 +53,32 @@ export function MandatoryBadge({ className = '' }) {
   )
 }
 
+export function DriveSharingGuide() {
+  return (
+    <section className="rounded-xl border border-[#E5DCFF] bg-[#F5F7FC]/70 p-3.5 text-xs leading-5 text-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-bold text-[#6838E8]">Google Drive Upload &amp; Sharing</h3>
+        <span className="rounded-full border border-[#DDD1FF] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#6838E8]">
+          Under 100 MB · MP4
+        </span>
+      </div>
+      <ol className="mt-2 list-decimal space-y-1 pl-5">
+        <li>Save your video in <strong>MP4 format</strong> and keep it <strong>under 100 MB</strong>.</li>
+        <li>Upload your MP4 video to Google Drive.</li>
+        <li>Right-click the uploaded video and select <strong>Share</strong>.</li>
+        <li>Under <strong>General access</strong>, change <strong>Restricted</strong> to <strong>Anyone with the link</strong>.</li>
+        <li>Set the permission to <strong>Viewer</strong> and allow downloads so we can verify the file size.</li>
+        <li>Click <strong>Copy link</strong> and paste the link below.</li>
+      </ol>
+      <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-950">
+        <strong>Important</strong> — Submit a direct link to the video file. Folder links
+        are not accepted. Keep <strong>Anyone with the link</strong> enabled so evaluators
+        can watch without requesting access.
+      </p>
+    </section>
+  )
+}
+
 function DemoVideoGuidelines() {
   return (
     <div className="space-y-4">
@@ -120,6 +146,9 @@ function DemoVideoGuidelines() {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-3.5">
+          <DriveSharingGuide />
         </div>
       </section>
 
