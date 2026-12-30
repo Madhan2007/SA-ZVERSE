@@ -9,14 +9,23 @@ export default function ParticipantRemoval({ teamId, accessToken }) {
   const [error, setError] = useState('')
   const [receipt, setReceipt] = useState(null)
   const member = members[index]
+  const force = member?.force
+  const [phrase, setPhrase] = useState('')
+  const [reviewed, setReviewed] = useState(false)
+  function resetConfirmation() {
+    setEmail('')
+    setReviewed(false)
+    setPhrase('')
+  }
 
   async function request(deleting) {
-    if (busy || (deleting && (!member || member.blocked || email !== member.email))) return
+    if (busy || (deleting && (!member || (member.blocked && !force) || email !== member.email ||
+      (force && (!reviewed || phrase !== 'FORCE DELETE'))))) return
     setBusy(true)
     setError('')
     try {
       const data = await participantRemoval(teamId, accessToken, deleting ? {
-        action: 'delete', participant_id: member.id, email, revision: member.revision,
+        action: force ? 'force_delete' : 'delete', phrase: force ? phrase : null, participant_id: member.id, email, revision: member.revision,
       } : { action: 'preview' })
       if (deleting && data?.deleted) {
         setReceipt(data)
@@ -30,7 +39,7 @@ export default function ParticipantRemoval({ teamId, accessToken }) {
     } catch (err) {
       setError(err.message || 'Refresh the dashboard to check the current team.')
       setMembers([])
-      setEmail('')
+      resetConfirmation()
     } finally {
       setBusy(false)
     }
@@ -55,28 +64,46 @@ export default function ParticipantRemoval({ teamId, accessToken }) {
           <h4 className="font-bold">Permanently delete participant?</h4>
           {members.length > 1 && (
             <select aria-label="Participant to delete" value={index} className="w-full rounded border bg-white p-2"
-              onChange={event => { setIndex(Number(event.target.value)); setEmail('') }}>
+              onChange={event => { setIndex(Number(event.target.value)); resetConfirmation() }}>
               {members.map((item, i) => <option key={item.id} value={i}>{item.name} ({item.email})</option>)}
             </select>
           )}
           <p className="break-words">{member.name} · {member.team}<br /><strong className="break-all">{member.email}</strong></p>
-          {member.blocked ? <p role="alert">{member.blocked}</p> : (
+          {member.blocked && !force ? <p role="alert">{member.blocked}</p> : (
             <>
               <p>This removes the login, profile, registration, invitations and team membership. This cannot be undone.</p>
               <p>{member.solo
                 ? `The last member’s team will also be deleted, including projects (${member.projects.join(', ') || 'none'}), submissions (${member.submissions}), documents (${member.documents}) and assignments (${member.assignments}).`
                 : 'The other members, team and projects will remain.'} Google Drive files stay untouched.</p>
+              {force && (
+                <p className="font-semibold">Force Delete also removes evaluations ({force.evaluations}), marks ({force.scores}), provisional rankings ({force.rankings}) and ranking history ({force.history}), including related feedback and corrections.</p>
+              )}
               <label className="block">Type the participant’s email to confirm
-                <input autoComplete="off" spellCheck="false" value={email} onChange={event => setEmail(event.target.value)}
+                <input readOnly={reviewed} autoComplete="off" spellCheck="false" value={email} onChange={event => setEmail(event.target.value)}
                   className="mt-1 w-full rounded-lg border border-red-300 bg-white p-2" />
               </label>
-              <button type="button" disabled={!member.email || email !== member.email} onClick={() => request(true)}
-                className="mr-3 rounded-lg bg-red-700 px-3 py-2 font-semibold text-white disabled:opacity-50">
-                {busy ? 'Deleting…' : 'Permanently delete'}
-              </button>
+              {force && !reviewed ? (
+                <button type="button" disabled={!member.email || email !== member.email} onClick={() => setReviewed(true)}
+                  className="mr-3 rounded-lg bg-red-700 px-3 py-2 font-semibold text-white disabled:opacity-50">
+                  Continue to Force Delete
+                </button>
+              ) : (
+                <>
+                  {force && (
+                    <label className="block">Final confirmation. Type <strong>FORCE DELETE</strong> to permanently erase these records.
+                      <input autoComplete="off" spellCheck="false" value={phrase} onChange={event => setPhrase(event.target.value)}
+                        className="mt-1 w-full rounded-lg border border-red-300 bg-white p-2" />
+                    </label>
+                  )}
+                  <button type="button" disabled={!member.email || email !== member.email || Boolean(force && phrase !== 'FORCE DELETE')} onClick={() => request(true)}
+                    className="mr-3 rounded-lg bg-red-700 px-3 py-2 font-semibold text-white disabled:opacity-50">
+                    {busy ? 'Deleting…' : force ? 'Force Delete permanently' : 'Permanently delete'}
+                  </button>
+                </>
+              )}
             </>
           )}
-          <button type="button" className="underline" onClick={() => { setMembers([]); setEmail('') }}>Cancel</button>
+          <button type="button" className="underline" onClick={() => { setMembers([]); resetConfirmation() }}>Cancel</button>
         </fieldset>
       )}
       {error && <p role="alert" className="mt-2 text-red-700">{error}</p>}

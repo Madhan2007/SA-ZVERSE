@@ -18,6 +18,8 @@ def test_removal_requires_preview_and_handles_storage(monkeypatch):
 
     with pytest.raises(HTTPException):
         call(action="delete", participant_id=pid)
+    with pytest.raises(HTTPException):
+        call(action="force_delete", participant_id=pid, email="test@example.org", revision="rev", phrase="DELETE")
     client.rpc.assert_not_called()
     client.table.return_value.select.return_value.eq.return_value.execute.return_value.data = [{"participant_id":str(pid)}]
     rpc = client.rpc.return_value.execute.return_value
@@ -34,6 +36,9 @@ def test_removal_requires_preview_and_handles_storage(monkeypatch):
     remove.side_effect = None
     remove.return_value = [{"name":key}]
     assert not call(**args)["cleanupPending"]
+    assert not call(**{**args, "action":"force_delete", "phrase":"FORCE DELETE"})["cleanupPending"]
+    assert client.rpc.call_args.args[0] == "admin_force_delete_participant"
+    assert client.rpc.call_args.args[1]["phrase"] == "FORCE DELETE"
     remove.reset_mock()
     rpc.data["files"] = ["../external"]
     assert call(**args)["cleanupPending"]

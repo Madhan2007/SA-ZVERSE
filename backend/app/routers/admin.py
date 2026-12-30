@@ -700,7 +700,8 @@ async def approve_evaluation_correction(
 
 
 class ParticipantRemoval(BaseModel):
-    action: Literal["preview", "delete"]
+    action: Literal["preview", "delete", "force_delete"]
+    phrase: str | None = None
     participant_id: UUID | None = None
     email: str | None = None
     revision: str | None = None
@@ -722,12 +723,18 @@ def participant_removal(
         if payload.action == "preview":
             rows = client.table("team_members").select("participant_id").eq("team_id", str(team_id)).execute().data
             return {"members": [
-                client.rpc("admin_delete_participant", {**args, "pid": row["participant_id"]}).execute().data
+                client.rpc("admin_force_delete_participant", {**args, "pid": row["participant_id"]}).execute().data
                 for row in rows
             ]}
         if not payload.participant_id or not payload.email or not payload.revision:
             raise HTTPException(422, "Review the participant and type their email to confirm.")
-        result = client.rpc("admin_delete_participant", {
+        rpc = "admin_delete_participant"
+        if payload.action == "force_delete":
+            if payload.phrase != "FORCE DELETE":
+                raise HTTPException(422, "Type FORCE DELETE to confirm.")
+            rpc = "admin_force_delete_participant"
+            args["phrase"] = payload.phrase
+        result = client.rpc(rpc, {
             **args, "pid": str(payload.participant_id),
             "confirmation": payload.email, "revision": payload.revision,
         }).execute().data
