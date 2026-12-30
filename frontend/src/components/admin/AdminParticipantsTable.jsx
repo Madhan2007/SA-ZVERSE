@@ -1,3 +1,4 @@
+import ParticipantRemoval from './ParticipantRemoval.jsx'
 import DriveDemo from '../DriveDemo.jsx'
 import { ChevronDown, ChevronUp, ExternalLink, LoaderCircle, PlayCircle, Search, Video, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -198,7 +199,7 @@ function ProjectDetails({ project, teamId, onPlayAuthorizedVideo }) {
   )
 }
 
-function TeamDetails({ team, onPlayAuthorizedVideo }) {
+function TeamDetails({ accessToken, team, onPlayAuthorizedVideo }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <div>
@@ -213,6 +214,7 @@ function TeamDetails({ team, onPlayAuthorizedVideo }) {
           <DataItem label="Team size" value={team.teamSize} />
           <DataItem label="Department" value={team.department} />
         </dl>
+        <ParticipantRemoval teamId={team.teamId} accessToken={accessToken} />
         {team.members?.length > 0 && (
           <div className="mt-5">
             <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -446,6 +448,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
                 const expanded = expandedTeam === rowId
                 return (
                   <FragmentRow
+                    accessToken={accessToken}
                     key={rowId}
                     team={team}
                     expanded={expanded}
@@ -555,7 +558,7 @@ function AdminParticipantsTable({ teams, loadState, accessToken = null }) {
   )
 }
 
-function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
+function FragmentRow({ accessToken, team, expanded, onToggle, onPlayAuthorizedVideo }) {
   const copiedFileId = getAuthorizedCopyFileId(team.project)
   const demoVideoUrl = getDemoVideoExternalUrl(team.project)
   const demoVideoStatus = getDemoVideoStatusLabel(team.project)
@@ -623,7 +626,7 @@ function FragmentRow({ team, expanded, onToggle, onPlayAuthorizedVideo }) {
       {expanded && (
         <tr>
           <td colSpan={7} className="bg-[#F5F7FC] px-4 py-5">
-            <TeamDetails team={team} onPlayAuthorizedVideo={onPlayAuthorizedVideo} />
+            <TeamDetails accessToken={accessToken} team={team} onPlayAuthorizedVideo={onPlayAuthorizedVideo} />
           </td>
         </tr>
       )}

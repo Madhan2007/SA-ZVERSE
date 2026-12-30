@@ -1,6 +1,11 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
+from uuid import UUID
+
+from pydantic import BaseModel
+from postgrest.exceptions import APIError
+from app.services.drive_service import STORED_DOCUMENT_ID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.security import HTTPAuthorizationCredentials
@@ -692,3 +697,53 @@ async def approve_evaluation_correction(
         "note": payload.note.strip(),
         "updatedAt": now,
     }
+
+
+class ParticipantRemoval(BaseModel):
+    action: Literal["preview", "delete"]
+    participant_id: UUID | None = None
+    email: str | None = None
+    revision: str | None = None
+
+
+@router.post("/teams/{team_id}/participant-removal")
+def participant_removal(
+    team_id: UUID,
+    payload: ParticipantRemoval,
+    settings: Settings = Depends(get_settings),
+    current_user: dict[str, Any] = Depends(require_roles("admin")),
+):
+    assert_role(current_user, "admin")
+    if settings.auth_mode.lower() != "supabase":
+        raise HTTPException(409, "Participant removal requires Supabase.")
+    client = get_supabase_client()
+    args = {"actor": str(current_user["id"]), "tid": str(team_id)}
+    try:
+        if payload.action == "preview":
+            rows = client.table("team_members").select("participant_id").eq("team_id", str(team_id)).execute().data
+            return {"members": [
+                client.rpc("admin_delete_participant", {**args, "pid": row["participant_id"]}).execute().data
+                for row in rows
+            ]}
+        if not payload.participant_id or not payload.email or not payload.revision:
+            raise HTTPException(422, "Review the participant and type their email to confirm.")
+        result = client.rpc("admin_delete_participant", {
+            **args, "pid": str(payload.participant_id),
+            "confirmation": payload.email, "revision": payload.revision,
+        }).execute().data
+    except APIError as exc:
+        raise HTTPException(409, "Deletion unavailable. Refresh and check the team, roles and evaluation status.") from exc
+    if not result or result.get("deleted") is not True:
+        raise HTTPException(502, "Could not confirm deletion. Refresh the dashboard.")
+    files = result.get("files") or []
+    pending = bool(files)
+    if files and all(STORED_DOCUMENT_ID.fullmatch(key) for key in files):
+        try:
+            removed = client.storage.from_("project-documents").remove(files)
+            if {item["name"] for item in removed} == set(files):
+                client.table("participant_deletion_log").update({"pending_files": []}).eq("id", result["receipt"]).execute()
+                pending = False
+        except Exception:
+            # Storage is outside the SQL transaction. Keep the receipt for manual retry.
+            pending = True
+    return {"deleted": True, "cleanupPending": pending, "receipt": result["receipt"]}

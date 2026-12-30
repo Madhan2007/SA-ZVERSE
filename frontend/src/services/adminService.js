@@ -992,3 +992,19 @@ export async function createAdminAnnouncement(
   }
   return payload
 }
+
+export async function participantRemoval(teamId, accessToken, body) {
+  const url = adminDashboardEndpoint?.replace(/\/dashboard\/?$/, '/teams/' + encodeURIComponent(teamId) + '/participant-removal')
+  if (!accessToken || !url || url === adminDashboardEndpoint) throw new Error('Sign in again to manage participants.')
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const data = await readJsonResponse(response)
+  if (!response.ok) {
+    notifyUnauthorized(response)
+    throw new Error(typeof data?.detail === 'string' ? data.detail : 'Refresh the dashboard and try again.')
+  }
+  return data
+}
