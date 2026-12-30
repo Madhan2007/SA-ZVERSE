@@ -38,16 +38,11 @@ import {
 import { isValidGoogleDriveFileUrl } from '../../utils/driveUrl.js'
 
 const githubUrlPattern = /^https:\/\/(www\.)?github\.com\/[^/\s]+\/[^/\s]+\/?$/i
-const MAX_DOCX_UPLOAD_BYTES = 15 * 1024 * 1024
+const MAX_DOCUMENT_UPLOAD_BYTES = 15 * 1024 * 1024
 const architectureImageTypes = {
   extensions: ['.png', '.jpg', '.jpeg', '.webp'],
   mimeTypes: ['image/png', 'image/jpeg', 'image/webp'],
 }
-const documentationTypes = {
-  extensions: ['.docx'],
-  mimeTypes: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
-}
-
 function getValidWebsiteUrl(value) {
   const cleaned = String(value || '').trim()
   if (!cleaned) return ''
@@ -103,13 +98,12 @@ function validateProject(project, domains, { docUploading = false } = {}) {
     if (error) errors.architectureImage = error
   }
   if (docUploading) {
-    errors.documentation = 'Please wait for your DOCX documentation upload to finish.'
+    errors.documentation = 'Please wait for your documentation upload to finish.'
   } else if (!project.documentation) {
-    errors.documentation = 'Application documentation in DOCX format is required.'
+    errors.documentation = 'Application documentation is required.'
   } else if (project.documentation instanceof File) {
-    const error = validateSelectedFile(project.documentation, documentationTypes, 'DOCX')
-    if (error) errors.documentation = error
-    else if (project.documentation.size > MAX_DOCX_UPLOAD_BYTES) {
+    if (!project.documentation.size) errors.documentation = 'Choose a non-empty file.'
+    else if (project.documentation.size > MAX_DOCUMENT_UPLOAD_BYTES) {
       errors.documentation = 'Documentation file must be 15 MB or smaller.'
     }
   }
@@ -296,21 +290,16 @@ function ProjectDetailsPage() {
     setErrors((current) => ({ ...current, [field]: error || undefined }))
   }
 
-  const handleDocxSelected = async (event) => {
+  const handleDocumentSelected = async (event) => {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
 
-    const formatError = validateSelectedFile(file, documentationTypes, 'DOCX')
-    if (formatError) {
-      setErrors((current) => ({
-        ...current,
-        documentation: 'Unsupported file format. Please upload a .docx file.',
-      }))
-      setDocUploadStatus({ state: 'error', message: 'Only .docx files are accepted.' })
+    if (!file.size) {
+      setErrors((current) => ({ ...current, documentation: 'Choose a non-empty file.' }))
       return
     }
-    if (file.size > MAX_DOCX_UPLOAD_BYTES) {
+    if (file.size > MAX_DOCUMENT_UPLOAD_BYTES) {
       setErrors((current) => ({
         ...current,
         documentation: 'File size exceeds the 15 MB maximum limit.',
@@ -350,7 +339,7 @@ function ProjectDetailsPage() {
     }
   }
 
-  const handleRemoveDocx = () => {
+  const handleRemoveDocument = () => {
     setProjectDetails((current) => ({ ...current, documentation: null }))
     setDocUploadStatus({ state: 'idle', message: '' })
     setErrors((current) => ({ ...current, documentation: undefined }))
@@ -930,7 +919,7 @@ function ProjectDetailsPage() {
                     </span>
                   </h2>
                   <p className="mt-0.5 text-sm text-slate-600">
-                    Upload your application&apos;s documentation in DOCX format. The document should
+                    Upload your application&apos;s documentation. The document should
                     explain your application&apos;s concept, features, functionality, technical
                     implementation and overall workflow.
                   </p>
@@ -944,8 +933,7 @@ function ProjectDetailsPage() {
                 ref={docInputRef}
                 id="documentation"
                 type="file"
-                accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                onChange={handleDocxSelected}
+                onChange={handleDocumentSelected}
                 className="sr-only"
               />
 
@@ -999,7 +987,7 @@ function ProjectDetailsPage() {
                     <button
                       type="button"
                       disabled={docUploadStatus.state === 'uploading'}
-                      onClick={handleRemoveDocx}
+                      onClick={handleRemoveDocument}
                       className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
                     >
                       <Trash2 size={13} aria-hidden="true" />
@@ -1023,11 +1011,11 @@ function ProjectDetailsPage() {
                   </span>
                   <span className="text-sm font-semibold text-[#150A35]">
                     {docUploadStatus.state === 'uploading'
-                      ? 'Uploading DOCX document…'
-                      : 'Click to upload DOCX documentation'}
+                      ? 'Uploading documentation…'
+                      : 'Click to upload documentation'}
                   </span>
                   <span className="text-xs text-slate-500">
-                    DOCX format only (max 15 MB)
+                    Any file type · Up to 15 MB
                   </span>
                 </button>
               )}

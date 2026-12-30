@@ -7,7 +7,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 import httpx
 import jwt
@@ -15,6 +15,13 @@ from fastapi import HTTPException, status
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 
 from app.core.config import Settings, get_settings
+
+STORED_DOCUMENT_ID = re.compile(r"sb-[0-9a-f]{32}_[\w.-]{1,255}")
+
+
+def valid_project_file_id(file_id: str) -> bool:
+    return bool(STORED_DOCUMENT_ID.fullmatch(file_id) or re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", file_id))
+
 
 DRIVE_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_-]{10,}$")
 DRIVE_FILE_PATH_PATTERN = re.compile(r"^/file/d/([a-zA-Z0-9_-]{10,})(?:/.*)?$")
@@ -992,7 +999,7 @@ async def serve_authorized_project_file(
 ) -> Any:
     """Serve an authorized local upload, Supabase Storage object, or Google Drive file for a verified project."""
     if file_id.startswith("sb-"):
-        if "/" in file_id or "\\" in file_id or ".." in file_id:
+        if not STORED_DOCUMENT_ID.fullmatch(file_id):
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid file identifier.")
         from app.services.supabase_client import get_supabase_client
 
@@ -1005,15 +1012,13 @@ async def serve_authorized_project_file(
                 detail="Uploaded document not found.",
             ) from exc
         raw_name = file_id.split("_", 1)[-1] if "_" in file_id else file_id
-        media_type = (
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            if raw_name.lower().endswith(".docx")
-            else "application/octet-stream"
-        )
         return Response(
             content=data,
-            media_type=media_type,
-            headers={"Content-Disposition": f'attachment; filename="{raw_name}"'},
+            media_type="application/octet-stream",
+            headers={
+                "Content-Disposition": f"attachment; filename*=UTF-8''{quote(raw_name)}",
+                "X-Content-Type-Options": "nosniff",
+            },
         )
 
     if file_id.startswith("local-"):

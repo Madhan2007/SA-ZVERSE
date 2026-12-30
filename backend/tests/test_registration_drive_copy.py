@@ -394,3 +394,40 @@ def test_hosted_valid_pair_and_draft_recheck(hosted_files):
     assert sub["submission_status"] == "draft"
     probe["size"] = 99_999_999
     assert client.post("/api/participant/submit", json=target).status_code == 200
+
+
+@pytest.mark.parametrize("filename", [
+    "JARVIS Local AI Assistant Architecture.docx", "report.pdf", "specs.pptx",
+    "diagram.png", "project.zip", "README", "sample.html",
+])
+def test_document_upload_registration_and_download(hosted_files, filename):
+    client, store, payload, _, storage = hosted_files
+    content = b"sample project documentation"
+    bucket = storage.from_.return_value
+    bucket.info.side_effect = AttributeError("no info endpoint")
+    bucket.download.return_value = content
+    upload = client.post("/api/participant/registration-draft/documentation",
+                         files={"documentation": (filename, content, "application/octet-stream")})
+    assert upload.status_code == 200, upload.text
+    doc = upload.json()["file"]
+    payload["project"]["documentation"] = [doc]
+    reg = client.post("/api/participant/registration", json=payload)
+    assert reg.status_code == 201, reg.text
+    bucket.download.assert_called_once_with(doc["fileId"])
+    assert store["project_documents"][0]["document_type"] == "report"
+    dashboard = client.get("/api/participant/dashboard").json()
+    assert dashboard["project"]["documentation"][0]["fileId"] == doc["fileId"]
+    with patch("app.services.supabase_client.get_supabase_client", return_value=_MemSB(store)):
+        response = client.get(doc["url"])
+        assert response.status_code == 200, response.text
+        assert response.content == content
+        assert response.headers["content-disposition"].startswith("attachment")
+        assert response.headers["x-content-type-options"] == "nosniff"
+        assert client.get(doc["url"] + ".other").status_code in {403, 404}
+
+
+@pytest.mark.parametrize("size,expected", [(0, 422), (15*1024*1024, 201), (15*1024*1024+1, 422)])
+def test_top_level_document_size(hosted_files, size, expected):
+    client, _, payload, _, storage = hosted_files
+    storage.from_.return_value.info.return_value = {"size": size}
+    assert client.post("/api/participant/registration", json=payload).status_code == expected

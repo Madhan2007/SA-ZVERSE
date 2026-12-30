@@ -62,7 +62,7 @@ function ReviewSummary({ teamDetails, projectDetails, domainLabel, teamId }) {
           value={projectDetails.architectureImage?.name}
         />
         <SummaryItem
-          label="Application documentation (DOCX)"
+          label="Application documentation"
           value={projectDetails.documentation?.name}
         />
         <SummaryItem

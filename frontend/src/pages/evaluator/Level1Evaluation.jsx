@@ -790,8 +790,8 @@ function ReviewWorkspace({ teamId }) {
                 <FileText className="h-4 w-4 shrink-0 text-purple-400" />
 
                 <span className="truncate font-medium text-slate-200">
-                  {project.documentation?.fileName ||
-                    "Project Documentation PDF"}
+                  {project.documentation?.fileName || project.documentation?.[0]?.name ||
+                    "Project Documentation"}
                 </span>
               </span>
 

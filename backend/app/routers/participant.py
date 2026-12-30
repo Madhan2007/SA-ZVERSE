@@ -37,6 +37,7 @@ from app.models.participant import (
     TeamMemberInput,
 )
 from app.services.drive_service import (
+    valid_project_file_id,
     MAX_VIDEO_UPLOAD_BYTES,
     build_drive_preview_url,
     drive_playback_service,
@@ -149,21 +150,14 @@ def _resolve_leader_id(current_user: dict[str, Any]) -> str:
     return str(user_id)
 
 
-async def _upload_docx_to_supabase_storage(
+async def _upload_document_to_supabase_storage(
     upload: UploadFile,
     *,
     file_route_prefix: str = "/api/participant/files",
     max_bytes: int = MAX_DOCUMENT_UPLOAD_BYTES,
 ) -> dict[str, Any]:
-    original_name = Path(upload.filename or "documentation.docx").name
-    if not original_name.lower().endswith(".docx"):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Only .docx files are accepted for application documentation.",
-        )
-    safe_name = "".join(
-        ch if ch.isalnum() or ch in {".", "-", "_"} else "_" for ch in original_name
-    )
+    original_name = Path(upload.filename or "documentation").name
+    safe_name = re.sub(r"[^a-zA-Z0-9._-]", "_", original_name)[-200:] or "documentation"
     chunks: list[bytes] = []
     total_bytes = 0
     while True:
@@ -185,9 +179,7 @@ async def _upload_docx_to_supabase_storage(
         )
 
     object_name = f"sb-{uuid.uuid4().hex}_{safe_name}"
-    content_type = (
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    )
+    content_type = "application/octet-stream"
     data = b"".join(chunks)
     sb = get_supabase_client()
     try:
@@ -529,7 +521,7 @@ async def submit_registration(
 
     if is_supabase_mode and uses_hosted_storage(settings):
         if parsed.project.drive_folder_url or pending_demo_file:
-            raise HTTPException(422, "Use a direct Google Drive MP4 link and a DOCX upload.")
+            raise HTTPException(422, "Use a direct Google Drive MP4 link and a documentation file.")
         docs = _normalize_json_attachment_input(parsed.project.documentation)
         await check_project_files(
             get_supabase_client(), drive_file_id, docs, uploading_doc=pending_doc_file is not None,
@@ -565,7 +557,7 @@ async def submit_registration(
     try:
         if is_supabase_mode and uses_hosted_storage(settings) and pending_doc_file is not None:
             uploaded_docs.append(
-                await _upload_docx_to_supabase_storage(
+                await _upload_document_to_supabase_storage(
                     pending_doc_file,
                     file_route_prefix=file_route_prefix,
                 )
@@ -2030,7 +2022,7 @@ async def get_participant_authorized_file(
     Never exposes evaluator routes or other teams' files.
     """
     assert_role(current_user, "participant", "admin")
-    if not re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", file_id):
+    if not valid_project_file_id(file_id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Requested file was not found.",
@@ -2223,29 +2215,23 @@ async def upload_draft_documentation(
     settings: Settings = Depends(get_settings),
     current_user: dict[str, Any] = Depends(require_roles("participant")),
 ) -> dict[str, Any]:
-    """Upload a .docx application documentation file for a pre-registration draft."""
+    """Upload an application documentation file for a pre-registration draft."""
     form = await request.form()
     upload = form.get("documentation") or form.get("file")
     if not isinstance(upload, UploadFile) or not upload.filename:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Select a valid .docx documentation file to upload.",
+            detail="Select a valid documentation file to upload.",
         )
 
     is_supabase_mode = settings.auth_mode.lower() == "supabase"
     file_route_prefix = "/api/participant/files"
     if is_supabase_mode:
-        uploaded_meta = await _upload_docx_to_supabase_storage(
+        uploaded_meta = await _upload_document_to_supabase_storage(
             upload,
             file_route_prefix=file_route_prefix,
         )
     elif settings.allow_local_uploads:
-        filename = Path(upload.filename).name.strip()
-        if not filename.lower().endswith(".docx"):
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                detail="Only .docx files are accepted for application documentation.",
-            )
         uploaded_meta = await _persist_uploaded_file(
             upload,
             settings.upload_path,

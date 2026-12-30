@@ -611,7 +611,7 @@ export async function fetchParticipantAuthorizedFile(
 
 export async function uploadParticipantDraftDocumentation({ file, accessToken = null }) {
   if (!(file instanceof File)) {
-    throw new Error('Select a valid .docx documentation file.')
+    throw new Error('Select a valid documentation file.')
   }
   const base = requireEndpoint(
     apiBaseUrl || registrationEndpoint.replace(/\/registration\/?$/, ''),

@@ -22,7 +22,7 @@ import { InlineAlert } from "./EvaluatorUI";
 
 const TABS = [
   { id: "architecture", label: "Architecture", icon: ImageIcon },
-  { id: "documentation", label: "Documentation PDF", icon: FileText },
+  { id: "documentation", label: "Documentation", icon: FileText },
   { id: "presentation", label: "PPT / Presentation", icon: FileText },
   { id: "demo", label: "Demo Video", icon: Video },
 ];
@@ -39,7 +39,7 @@ async function resolveAuthorizedAsset(blob) {
 
 function shouldUseDrivePreview(fileObj) {
   const fileId = String(fileObj?.fileId || "");
-  if (!fileId || fileId.startsWith("local-")) return false;
+  if (!fileId || fileId.startsWith("sb-") || fileId.startsWith("local-")) return false;
   const label = `${fileObj?.fileName || ""} ${fileObj?.name || ""}`;
   const mime = String(fileObj?.mimeType || "");
   return (
@@ -52,7 +52,7 @@ export default function ProjectPreview({ project }) {
   const [activeTab, setActiveTab] = useState("architecture");
   const revision = JSON.stringify([project?.teamId, project?.id, activeTab,
     project?.architectureImages?.[0]?.fileId, project?.architectureImageUrl,
-    project?.documentation?.fileId, project?.presentation?.fileId, project?.demoVideo?.fileId,
+    (project?.documentation?.[0] ?? project?.documentation)?.fileId, project?.presentation?.fileId, project?.demoVideo?.fileId,
     directDemoLink(project)]);
   return <PreviewPanel key={revision} project={project} activeTab={activeTab} setActiveTab={setActiveTab} />;
 }
@@ -64,7 +64,7 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
   const [imageRetry, setImageRetry] = useState(0);
   const [archAuthorizedUrl, setArchAuthorizedUrl] = useState(null);
   const [archIsPreviewFrame, setArchIsPreviewFrame] = useState(false);
-  const [pdfStatus, setPdfStatus] = useState(project?.documentation?.fileId ? "loading" : "idle");
+  const [pdfStatus, setPdfStatus] = useState((project?.documentation?.[0] ?? project?.documentation)?.fileId ? "loading" : "idle");
   const [pdfUrl, setPdfUrl] = useState(null);
   const [pdfError, setPdfError] = useState("");
   const [pdfRetry, setPdfRetry] = useState(0);
@@ -82,7 +82,8 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
   const pptObjectUrlRef = useRef(null);
   const videoObjectUrlRef = useRef(null);
 
-  const documentation = project?.documentation;
+  const documentation = Array.isArray(project?.documentation) ? project.documentation[0] : project?.documentation;
+  const downloadOnly = documentation?.fileId?.startsWith("sb-");
   const presentation = project?.presentation;
   const architectureFile = project?.architectureImages?.[0] || null;
   const driveLink = directDemoLink(project);
@@ -255,6 +256,13 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
 
   const openPdf = () => {
     if (!pdfUrl) return;
+    if (downloadOnly) {
+      const link = document.createElement("a");
+      link.href = pdfUrl;
+      link.download = documentation.name || documentation.fileName || "documentation";
+      link.click();
+      return;
+    }
     const newWindow = window.open(pdfUrl, "_blank", "noopener,noreferrer");
     if (!newWindow) {
       const link = document.createElement("a");
@@ -295,7 +303,7 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
                 {id === "architecture"
                   ? "Diagram"
                   : id === "documentation"
-                    ? "PDF"
+                    ? "Docs"
                     : id === "presentation"
                       ? "PPT"
                       : "Video"}
@@ -387,13 +395,13 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
           </div>
         )}
 
-        {/* Documentation PDF */}
+        {/* Documentation */}
         {activeTab === "documentation" && (
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate text-xs font-medium text-slate-200">
-                  {documentation?.fileName || "Project documentation"}
+                  {documentation?.fileName || documentation?.name || "Project documentation"}
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-500">
                   {documentation?.sizeLabel || "Document"}
@@ -406,7 +414,7 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
                 className="btn-secondary"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                Open PDF
+                {downloadOnly ? "Download file" : "Open document"}
               </button>
             </div>
             {pdfStatus === "loading" && (
@@ -429,7 +437,7 @@ function PreviewPanel({ project, activeTab, setActiveTab }) {
                 </button>
               </div>
             )}
-            {pdfStatus === "ready" && pdfUrl && (
+            {pdfStatus === "ready" && pdfUrl && !downloadOnly && (
               <iframe
                 title="Authorized project documentation preview"
                 src={pdfUrl}

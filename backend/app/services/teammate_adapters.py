@@ -48,7 +48,7 @@ from app.repositories.teammate_schema import (
     validate_evaluation_status,
 )
 from app.services.submission_files import check_project_files, uses_hosted_storage
-from app.services.drive_service import build_drive_preview_url, extract_google_drive_file_id
+from app.services.drive_service import STORED_DOCUMENT_ID, build_drive_preview_url, extract_google_drive_file_id
 from app.services.evaluation_logic import (
     EVENT_NAME,
     EVENT_SUBTITLE,
@@ -183,6 +183,12 @@ def _submission_or_assets_match_file(
     documents: list[dict[str, Any]],
     links: list[dict[str, Any]],
 ) -> bool:
+    if STORED_DOCUMENT_ID.fullmatch(file_id):
+        return any(
+            doc.get("document_url") == f"/api/participant/files/{file_id}"
+            and doc.get("document_type") in {"report", "abstract", "ppt"}
+            for doc in documents
+        )
     if submission:
         if str(submission.get("video_file_id") or "") == file_id:
             return True
@@ -206,6 +212,9 @@ def _extract_file_id_from_url(url: str) -> str:
     cleaned = str(url or "").strip()
     if not cleaned:
         return ""
+    stored_key = cleaned.removeprefix("/api/participant/files/")
+    if stored_key != cleaned and STORED_DOCUMENT_ID.fullmatch(stored_key):
+        return stored_key
     local_match = _LOCAL_FILE_URL_PATTERN.search(cleaned)
     if local_match:
         return local_match.group(1)
@@ -482,6 +491,8 @@ def _is_uuid_value(value: str) -> bool:
 def _classify_document_type(entry: dict[str, Any], *, default_type: str) -> str:
     name = str(entry.get("name") or entry.get("fileName") or entry.get("url") or "").lower()
     mime = str(entry.get("mimeType") or "").lower()
+    if default_type == "report":
+        return "report"
     if name.endswith((".ppt", ".pptx")) or "presentation" in mime or "powerpoint" in mime:
         return "ppt"
     return default_type

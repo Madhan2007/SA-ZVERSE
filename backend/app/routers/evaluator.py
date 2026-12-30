@@ -25,6 +25,7 @@ from app.models.evaluator import (
     SubmitRankingsPayload,
 )
 from app.services.drive_service import (
+    valid_project_file_id,
     drive_playback_service,
     serve_authorized_project_file,
 )
@@ -1262,7 +1263,7 @@ async def get_authorized_file(
     """
     assert_role(current_user, "evaluator", "admin")
     if settings.auth_mode.lower() == "supabase":
-        if not re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", file_id):
+        if not valid_project_file_id(file_id):
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Requested file was not found.",
@@ -1284,7 +1285,7 @@ async def get_authorized_file(
         feature="Authorized project file playback",
         unconfirmed_tables=("evaluator_assignments", "project_documents", "project_links"),
     )
-    if not re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", file_id):
+    if not valid_project_file_id(file_id):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Requested file was not found.",
