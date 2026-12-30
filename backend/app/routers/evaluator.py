@@ -1205,6 +1205,7 @@ async def get_evaluation_history(
             {
                 "teamId": tid,
                 "teamName": team.get("team_name", ""),
+                "department": team.get("department", ""),
                 "projectTitle": project.get("project_title", "—"),
                 "domain": snap["domains_by_id"]
                 .get(str(team.get("domain_id", "")), {})

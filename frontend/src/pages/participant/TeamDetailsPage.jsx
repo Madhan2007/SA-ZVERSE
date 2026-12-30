@@ -1,3 +1,4 @@
+import { DEPARTMENTS, departmentCode } from '../../utils/departments.js'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Users } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -34,7 +35,7 @@ function validateTeam(team) {
     errors.teamSize = 'Maximum team size is 2 participants (1 leader + 1 member).'
   }
   if (!team.collegeName.trim()) errors.collegeName = 'Enter your college name.'
-  if (!team.department.trim()) errors.department = 'Enter your department.'
+  if (!departmentCode(team.department)) errors.department = 'Select your department.'
   if (!team.leaderName.trim()) errors.leaderName = 'Enter the team leader name.'
   if (!emailPattern.test(team.leaderEmail.trim())) {
     errors.leaderEmail = 'Enter a valid email address.'
@@ -173,6 +174,7 @@ function TeamDetailsPage() {
     setTeamDetails((current) => ({
       ...current,
       teamName: name,
+      department: departmentCode(teamDetails.department),
       teamSize: String(size),
       members: current.members.slice(0, expectedMembers),
     }))
@@ -273,17 +275,19 @@ function TeamDetailsPage() {
               />
             </FormField>
             <FormField id="department" label="Department" required error={errors.department}>
-              <input
+              <select
                 id="department"
                 name="department"
-                autoComplete="organization-title"
-                value={teamDetails.department}
+                value={departmentCode(teamDetails.department)}
                 onChange={(event) => updateTeamField('department', event.target.value)}
                 aria-invalid={Boolean(errors.department)}
                 aria-describedby={errors.department ? 'department-error' : undefined}
                 className={formControlClass}
                 required
-              />
+              >
+                <option value="" disabled>Select department</option>
+                {DEPARTMENTS.map((code) => <option key={code} value={code}>{code}</option>)}
+              </select>
             </FormField>
           </div>
         </section>

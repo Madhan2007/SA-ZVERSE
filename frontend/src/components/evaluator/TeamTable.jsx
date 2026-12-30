@@ -1,3 +1,5 @@
+import DepartmentFilter from "./DepartmentFilter";
+import { departmentCode, matchesDepartment } from "../../utils/departments.js";
 import { useMemo, useState } from "react";
 import {
   ArrowDown,
@@ -33,6 +35,7 @@ const SORT_COLUMNS = [
 
 export default function TeamTable({ teams = [], loading = false, error = null, onRetry, onReview }) {
   const [search, setSearch] = useState("");
+  const [department, setDepartment] = useState("ALL");
   const [domain, setDomain] = useState("ALL");
   const [submissionStatus, setSubmissionStatus] = useState("ALL");
   const [evaluationStatus, setEvaluationStatus] = useState("ALL");
@@ -51,6 +54,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
         const haystack = [
           team.id,
           team.name,
+          departmentCode(team.department) || team.department,
           team.project?.title || "",
           team.project?.domain || "",
         ]
@@ -58,6 +62,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
           .toLowerCase();
         if (!haystack.includes(term)) return false;
       }
+      if (!matchesDepartment(team.department, department)) return false;
       if (domain !== "ALL" && team.project?.domain !== domain) return false;
       if (submissionStatus !== "ALL" && team.submissionStatus !== submissionStatus) return false;
       if (evaluationStatus !== "ALL" && team.level1Status !== evaluationStatus) return false;
@@ -73,14 +78,14 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
       const comparison = compareValues(getter(a), getter(b));
       return sort.direction === "asc" ? comparison : -comparison;
     });
-  }, [teams, search, domain, submissionStatus, evaluationStatus, sort]);
+  }, [teams, search, department, domain, submissionStatus, evaluationStatus, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const hasActiveFilters =
-    Boolean(search) ||
+    Boolean(search) || department !== "ALL" ||
     domain !== "ALL" ||
     submissionStatus !== "ALL" ||
     evaluationStatus !== "ALL";
@@ -88,6 +93,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
   const clearFilters = () => {
     setPage(1);
     setSearch("");
+    setDepartment("ALL");
     setDomain("ALL");
     setSubmissionStatus("ALL");
     setEvaluationStatus("ALL");
@@ -122,8 +128,8 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
     <div className="glass-panel overflow-hidden rounded-xl">
       {/* Toolbar */}
       <div className="border-b border-blue-400/12 p-4 sm:p-5">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1 lg:max-w-sm">
+        <div className="flex flex-col gap-3">
+          <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
             <input
               type="search"
@@ -134,11 +140,12 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
               aria-label="Search teams"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:flex-nowrap lg:items-center">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-[repeat(4,minmax(0,1fr))_auto]">
+            <DepartmentFilter rows={teams} value={department} onChange={(value) => { setPage(1); setDepartment(value); }} />
             <select
               value={domain}
               onChange={(e) => { setPage(1); setDomain(e.target.value); }}
-              className="input-field py-2 text-xs lg:w-auto lg:min-w-[136px]"
+              className="input-field py-2 text-xs min-w-0"
               aria-label="Filter by domain"
             >
               <option value="ALL">All domains</option>
@@ -151,7 +158,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             <select
               value={submissionStatus}
               onChange={(e) => { setPage(1); setSubmissionStatus(e.target.value); }}
-              className="input-field py-2 text-xs lg:w-auto lg:min-w-[144px]"
+              className="input-field py-2 text-xs min-w-0"
               aria-label="Filter by submission status"
             >
               <option value="ALL">All submissions</option>
@@ -161,7 +168,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
             <select
               value={evaluationStatus}
               onChange={(e) => { setPage(1); setEvaluationStatus(e.target.value); }}
-              className="input-field col-span-2 py-2 text-xs sm:col-span-1 lg:w-auto lg:min-w-[160px]"
+              className="input-field min-w-0 py-2 text-xs min-w-0"
               aria-label="Filter by evaluation status"
             >
               <option value="ALL">All eval statuses</option>
@@ -174,7 +181,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
               <button
                 type="button"
                 onClick={clearFilters}
-                className="btn-secondary col-span-2 px-3 py-2 text-xs sm:col-span-3 lg:col-span-1"
+                className="btn-secondary col-span-2 px-3 py-2 text-xs md:col-span-4 xl:col-span-1"
               >
                 <FilterX className="h-3.5 w-3.5" />
                 Clear
@@ -252,7 +259,7 @@ export default function TeamTable({ teams = [], loading = false, error = null, o
                     <td>
                       <p className="font-medium text-slate-100">{team.name}</p>
                       <p className="mt-0.5 max-w-[160px] truncate text-[11px] text-slate-500">
-                        {team.college}
+                        {departmentCode(team.department) || team.department || "Unspecified"} · {team.college}
                       </p>
                     </td>
                     <td>

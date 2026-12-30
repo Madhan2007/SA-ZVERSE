@@ -923,6 +923,7 @@ export async function getEvaluationHistory(query = {}) {
       return {
         teamId: team.id,
         teamName: team.name,
+        department: team.department,
 
         projectTitle:
           team.project?.title || "—",

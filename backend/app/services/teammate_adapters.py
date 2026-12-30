@@ -4034,6 +4034,7 @@ class EvaluatorSupabaseAdapter:
                 {
                     "teamId": tid,
                     "teamName": str(team.get("team_name") or ""),
+                    "department": str(team.get("department") or ""),
                     "projectTitle": str(proj.get("project_title") or "—"),
                     "domain": domain_name,
                     "level1Marks": (

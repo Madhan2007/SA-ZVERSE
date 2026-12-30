@@ -1,3 +1,5 @@
+import DepartmentFilter from "../../components/evaluator/DepartmentFilter";
+import { departmentCode, matchesDepartment } from "../../utils/departments.js";
 import { initialRequest } from "../../utils/initialRequest";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -62,6 +64,7 @@ export default function EvaluationHistory() {
   const [error, setError] = useState(null);
 
   const [search, setSearch] = useState("");
+  const [department, setDepartment] = useState("ALL");
   const [domain, setDomain] = useState("ALL");
   const [evalStatus, setEvalStatus] = useState("ALL");
   const [rankStatus, setRankStatus] = useState("ALL");
@@ -105,9 +108,10 @@ export default function EvaluationHistory() {
     const term = search.trim().toLowerCase();
     const result = rows.filter((row) => {
       if (term) {
-        const haystack = `${row.teamId} ${row.teamName} ${row.projectTitle}`.toLowerCase();
+        const haystack = `${row.teamId} ${row.teamName} ${departmentCode(row.department) || row.department || ""} ${row.projectTitle}`.toLowerCase();
         if (!haystack.includes(term)) return false;
       }
+      if (!matchesDepartment(row.department, department)) return false;
       if (domain !== "ALL" && row.domain !== domain) return false;
       if (evalStatus !== "ALL" && row.evaluationStatus !== evalStatus) return false;
       if (rankStatus !== "ALL" && row.rankingStatus !== rankStatus) return false;
@@ -117,13 +121,13 @@ export default function EvaluationHistory() {
       const comparison = compareValues(a[sort.key], b[sort.key]);
       return sort.direction === "asc" ? comparison : -comparison;
     });
-  }, [rows, search, domain, evalStatus, rankStatus, sort]);
+  }, [rows, search, department, domain, evalStatus, rankStatus, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const hasFilters =
-    Boolean(search) || domain !== "ALL" || evalStatus !== "ALL" || rankStatus !== "ALL";
+    Boolean(search) || department !== "ALL" || domain !== "ALL" || evalStatus !== "ALL" || rankStatus !== "ALL";
 
   const openDetail = async (teamId) => {
     setDetailOpen(true);
@@ -159,8 +163,8 @@ export default function EvaluationHistory() {
       <div className="glass-panel overflow-hidden rounded-xl">
         {/* Filters */}
         <div className="border-b border-blue-400/12 p-4 sm:p-5">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative flex-1 lg:max-w-sm">
+          <div className="flex flex-col gap-3">
+            <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
               <input
                 type="search"
@@ -171,8 +175,9 @@ export default function EvaluationHistory() {
                 aria-label="Search history"
               />
             </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              <select
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-[repeat(4,minmax(0,1fr))_auto]">
+              <DepartmentFilter rows={rows} value={department} onChange={(value) => { setPage(1); setDepartment(value); }} />
+            <select
                 value={domain}
                 onChange={(e) => { setPage(1); setDomain(e.target.value); }}
                 className="input-field py-2 text-xs"
@@ -199,7 +204,7 @@ export default function EvaluationHistory() {
               <select
                 value={rankStatus}
                 onChange={(e) => { setPage(1); setRankStatus(e.target.value); }}
-                className="input-field col-span-2 py-2 text-xs sm:col-span-1"
+                className="input-field min-w-0 py-2 text-xs"
                 aria-label="Filter by ranking status"
               >
                 <option value="ALL">All ranking statuses</option>
@@ -214,11 +219,12 @@ export default function EvaluationHistory() {
                   onClick={() => {
                     setPage(1);
                     setSearch("");
+                    setDepartment("ALL");
                     setDomain("ALL");
                     setEvalStatus("ALL");
                     setRankStatus("ALL");
                   }}
-                  className="btn-secondary col-span-2 px-3 py-2 text-xs sm:col-span-3"
+                  className="btn-secondary col-span-2 px-3 py-2 text-xs md:col-span-4 xl:col-span-1"
                 >
                   <FilterX className="h-3.5 w-3.5" />
                   Clear
@@ -258,6 +264,7 @@ export default function EvaluationHistory() {
                   onClick={() => {
                     setPage(1);
                     setSearch("");
+                    setDepartment("ALL");
                     setDomain("ALL");
                     setEvalStatus("ALL");
                     setRankStatus("ALL");
@@ -310,7 +317,7 @@ export default function EvaluationHistory() {
                         <td className="font-mono text-[11px] font-medium text-violet-300">
                           {row.teamId}
                         </td>
-                        <td className="font-medium text-slate-100">{row.teamName}</td>
+                        <td className="font-medium text-slate-100">{row.teamName}<div className="text-xs text-slate-400">{departmentCode(row.department) || row.department || "Unspecified"}</div></td>
                         <td>
                           <p className="max-w-[230px] truncate" title={row.projectTitle}>
                             {row.projectTitle}
