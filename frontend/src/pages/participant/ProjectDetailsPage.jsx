@@ -878,31 +878,9 @@ function ProjectDetailsPage() {
                 </span>
               </div>
 
-              <div className="mb-3 rounded-xl border border-[#E5DCFF] bg-[#F5F7FC]/70 p-3.5 text-xs leading-5 text-slate-700">
-                <p className="font-bold text-[#6838E8]">
-                  Google Drive Upload &amp; Sharing Instructions
-                </p>
-                <ol className="mt-1.5 list-decimal space-y-1 pl-4">
-                  <li>
-                    Convert your demo video to MP4 format and ensure the file size is less than
-                    100 MB.
-                  </li>
-                  <li>Open Google Drive and upload your MP4 video.</li>
-                  <li>Once uploaded, right-click the video and select Share.</li>
-                  <li>
-                    Under General access, change Restricted to <strong>Anyone with the link</strong>.
-                  </li>
-                  <li>
-                    Make sure permission is set to <strong>Viewer</strong>.
-                  </li>
-                  <li>Click Copy link and paste the link below.</li>
-                </ol>
-                <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-950">
-                  <strong>Important:</strong> Make sure your Google Drive video link is accessible
-                  to <strong>Anyone with the link</strong>. The evaluation team must be able to
-                  view the video without requesting access. Allow downloads so we can verify the original file size. Your submission requires both a DOCX and an MP4 smaller than 100,000,000 bytes.
-                </p>
-              </div>
+              <p className="mb-3 text-xs leading-5 text-slate-700">
+                Allow downloads so we can verify the video size.
+              </p>
 
               <input
                 id="demoVideoUrl"
