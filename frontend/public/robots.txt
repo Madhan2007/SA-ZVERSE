@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /evaluator
+Disallow: /participant
+Disallow: /auth/callback

@@ -1,0 +1,9 @@
+# SA-ZVERSE-AI
+
+> Official web portal for the SA-ZVERSE-AI AI Agent Hackathon.
+
+## Public Information
+- [Home](https://sa-zverse.vercel.app/): Event login and portal entry for participants, evaluators, and organizers.
+
+## Scope
+- Authenticated participant, evaluator, and administrator workspaces are restricted and require sign-in.
