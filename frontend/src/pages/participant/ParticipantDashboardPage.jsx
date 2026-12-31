@@ -17,6 +17,7 @@ import FinalSubmissionReviewCard from '../../components/participant/FinalSubmiss
 import NotificationsPanel from '../../components/participant/NotificationsPanel.jsx'
 import OfficialResultsCard from '../../components/participant/OfficialResultsCard.jsx'
 import ParticipantSidebar from '../../components/participant/ParticipantSidebar.jsx'
+import ParticipantSupportContact from '../../components/participant/ParticipantSupportContact.jsx'
 import ProjectDetailsPanel from '../../components/participant/ProjectDetailsPanel.jsx'
 import SubmissionTimeline from '../../components/participant/SubmissionTimeline.jsx'
 import TeamProfilePanel from '../../components/participant/TeamProfilePanel.jsx'
@@ -405,6 +406,8 @@ function ParticipantDashboardPage() {
               </DashboardCard>
             </>
           )}
+
+          <ParticipantSupportContact />
         </div>
       </main>
     </div>

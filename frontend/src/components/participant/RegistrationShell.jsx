@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Atom, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import ParticipantSupportContact from './ParticipantSupportContact.jsx'
 
 const registrationSteps = [
   { number: 1, label: 'Team details' },
@@ -124,10 +125,10 @@ function RegistrationShell({ step, title, description, children }) {
           <div className="p-4 sm:p-7 lg:p-8">{children}</div>
         </section>
 
-        <div className="mt-5 flex items-center justify-between gap-3 text-xs text-slate-500">
-          <span>Need help? Organizer contact details will be shared here when available.</span>
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <ParticipantSupportContact variant="inline" />
           {step === 1 ? null : (
-            <span className="hidden items-center gap-1 font-medium text-slate-400 sm:inline-flex">
+            <span className="hidden items-center gap-1 text-xs font-medium text-slate-400 sm:inline-flex">
               Project details <ArrowRight size={13} aria-hidden="true" />
             </span>
           )}
