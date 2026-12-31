@@ -349,7 +349,7 @@ function EntryLoginPage() {
                 </Link>
               </p>
             )}
-            <p className="text-xs leading-5 text-[#8A81A6]">
+            <p className="text-xs leading-5 text-[#5B527A]">
               {demoLogin
                 ? 'Admin and Evaluator demo sign-in is local to development.'
                 : participantDemoAuth
