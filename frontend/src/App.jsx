@@ -11,6 +11,7 @@ import Home from './pages/public/Home.jsx'
 import ParticipantSignUpPage from './pages/public/ParticipantSignUpPage.jsx'
 import ParticipantDashboardPage from './pages/participant/ParticipantDashboardPage.jsx'
 import ProjectDetailsPage from './pages/participant/ProjectDetailsPage.jsx'
+import RegistrationSuccessPage from './pages/participant/RegistrationSuccessPage.jsx'
 import TeamDetailsPage from './pages/participant/TeamDetailsPage.jsx'
 
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage.jsx'))
@@ -124,6 +125,16 @@ function App() {
                   <RequireRole role="participant">
                     <RequireEntryAcceptance>
                       <ProjectDetailsPage />
+                    </RequireEntryAcceptance>
+                  </RequireRole>
+                }
+              />
+              <Route
+                path="/participant/register/success"
+                element={
+                  <RequireRole role="participant">
+                    <RequireEntryAcceptance>
+                      <RegistrationSuccessPage />
                     </RequireEntryAcceptance>
                   </RequireRole>
                 }

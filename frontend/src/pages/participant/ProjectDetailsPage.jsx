@@ -407,7 +407,7 @@ function ProjectDetailsPage() {
       })
       setTeamId(createdTeamId)
       deleteParticipantRegistrationDraft(session?.accessToken || null).catch(() => {})
-      navigate('/participant/dashboard')
+      navigate('/participant/register/success', { state: { teamId: createdTeamId } })
     } catch (error) {
       setSubmitError(
         error instanceof Error ? error.message : 'Registration could not be submitted.',
